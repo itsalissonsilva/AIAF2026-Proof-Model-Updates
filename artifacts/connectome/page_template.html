@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refusal neuron wiring map</title>
+<meta name="claude:search" content="An interactive wiring diagram of MLP neurons in Qwen3-1.7B tested for their role in refusing harmful requests, laid out by layer like a connectome figure, with a wider view of every untested neuron wired directly to them and a whole-model overview of all 172,032 neurons as a layer-by-layer heatmap and a hub table. Click neurons to read catalog labels, ablation effects and connections. ▯ marks a token that is only part of a multi-byte character.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, a journal figure from a neuroscience lab: precise, quiet, legible.
+   IDEA: a connectome wiring diagram (C. elegans style), zoomable from a few cells to the whole animal.
+   PICTURE: the wiring map: 28 layer columns left to right; the overview is a layer-to-layer connectivity matrix.
+   COLOUR and TYPE: white / ink #14161a; registry decision = blue, registry apology = orange, other = grey; Libre Caslon titles, Inter text.
+   LAYOUT: finding as title, three views as tabs (tested, neighbourhood, whole model), map + detail panel, then notes and tables. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#14161a,#e9eaec);--mute:light-dark(#5d636b,#9aa1a9);--rule:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f6f7f8,#181b1e);
+ --dec:light-dark(#257de0,#338ced);--apo:light-dark(#f47230,#e76624);--oth:light-dark(#8b9098,#7d828a);--nbr:light-dark(#c3c7cc,#4a4f56);--edge:light-dark(#14161a,#e9eaec)}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#14161a;--mute:#5d636b;--rule:#e3e5e8;--panel:#f6f7f8;--dec:#257de0;--apo:#f47230;--oth:#8b9098;--nbr:#c3c7cc;--edge:#14161a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111315;--ink:#e9eaec;--mute:#9aa1a9;--rule:#2a2e33;--panel:#181b1e;--dec:#338ced;--apo:#e76624;--oth:#7d828a;--nbr:#4a4f56;--edge:#e9eaec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.2vw,48px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1{font:400 clamp(30px,3.6vw,46px)/1.08 "Libre Caslon Text",Georgia,serif;margin:0 0 12px;text-wrap:balance;max-width:26ch}
+h2{font:400 26px/1.2 "Libre Caslon Text",Georgia,serif;margin:0 0 10px}
+.lede{max-width:72ch;color:var(--mute);margin:0 0 18px}.lede b{color:var(--ink);font-weight:600}
+nav.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--rule);margin:0 0 18px}
+nav.tabs a{padding:12px 16px;min-height:44px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px;font-size:14px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;border:0;background:none;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--dec);outline-offset:2px}
+label.rng{display:flex;align-items:center;gap:8px}input[type=range]{width:150px;accent-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend s{display:inline-block;width:22px;border-top:1.5px solid var(--edge);margin-right:6px;vertical-align:3px;text-decoration:none}.legend s.neg{border-top-style:dashed}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.fig{position:relative;height:clamp(420px,60vh,660px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig.tall{height:clamp(520px,78vh,860px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{background:var(--panel);border-radius:10px;padding:18px;font-size:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel h3{font:400 22px/1.2 "Libre Caslon Text",Georgia,serif;margin:0 0 4px}.panel .tag{font-size:13px;color:var(--mute);margin:0 0 12px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px}.panel dt{color:var(--mute)}.panel dd{margin:0;font-variant-numeric:tabular-nums}
+.pole{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}.pole p{margin:2px 0}.tok{font-size:13px;color:var(--mute)}
+.conn{margin:8px 0 0;padding:0;list-style:none}.conn li{padding:3px 0;border-top:1px solid var(--rule);cursor:pointer}.conn li:hover{text-decoration:underline}
+figcaption,.note{font-size:13px;color:var(--mute);max-width:80ch;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;white-space:nowrap}th[data-k]{cursor:pointer}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--panel)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 32px}.cols p{margin:0 0 8px}
+.scroll{overflow-x:auto}.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.heat{position:relative;aspect-ratio:1/1;max-width:640px;width:100%}.heat>svg{position:absolute;inset:0;width:100%;height:100%}
+.ramp{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin-top:6px}.ramp span.bar{flex:0 0 160px;height:10px;border-radius:3px}
+.stat{display:flex;flex-wrap:wrap;gap:14px 36px;margin:4px 0 18px}.stat div{font-size:13px;color:var(--mute)}.stat b{display:block;font:400 30px/1.1 "Libre Caslon Text",Georgia,serif;color:var(--ink)}
+.more{font:inherit;margin-top:10px;border:1px solid var(--rule);background:none;color:var(--ink);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid,.two{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.edge{transition:opacity .2s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band" style="padding-bottom:0">
+<h1>The refusal neurons are wired into two chains: one flags illegality, one writes the apology</h1>
+<p class="lede">MLP neurons of <b>Qwen3-1.7B</b> tested causally for refusing harmful requests, laid out by layer. An edge means an earlier neuron's output vector lines up with a later neuron's input weights far beyond chance: a direct synapse through the residual stream. The <b>blue</b> decision neurons (L10 → L13 → L16) carry "illegal, unsafe, prohibited" signals; the <b>orange</b> apology neurons (L19 → L21 → L25) write "sorry". Together they are the 10-neuron protected registry.</p>
+<nav class="tabs" aria-label="Views"><a href="#tested">Tested neurons (54)</a><a href="#neighbourhood">Refusal neighbourhood</a><a href="#model">Whole model (172,032)</a></nav>
+</section>
+
+<section class="band view" id="v-tested" style="padding-top:0">
+ <div class="controls">
+  <div class="seg" role="group" aria-label="Show neurons"><button data-f="all" aria-pressed="true">All neurons</button><button data-f="reg" aria-pressed="false">Registry and its links</button></div>
+  <label class="rng">Edge strength ≥ <input class="thr" type="range" min="1" max="4" step="0.25" value="1"> <span class="thrv">1.0×</span> chance</label>
+  <div class="legend"><span><i style="background:var(--dec)"></i>registry: decision</span><span><i style="background:var(--apo)"></i>registry: apology</span><span><i style="background:var(--oth)"></i>other tested</span><span><s></s>excites</span><span><s class="neg"></s>inhibits</span></div>
+ </div>
+ <div class="grid"><figure style="margin:0"><div class="fig"><svg role="img" aria-label="Wiring diagram of 54 tested neurons across 28 layers, with the decision chain at layers 10 to 16 and the apology chain at layers 19 to 25"></svg></div>
+  <figcaption>Layers run left to right (0–27). Edge width grows with strength, as a multiple of the source neuron's chance threshold. Hover or click a neuron to isolate its connections.</figcaption></figure>
+  <aside class="panel" aria-live="polite"></aside></div>
+ <h2 style="margin-top:36px">All 54 tested neurons</h2>
+ <div class="scroll"><table class="stack tbl"><thead><tr><th data-k="id">Neuron</th><th data-k="group">Group</th><th class="n" data-k="abl_dComply">Δ comply</th><th class="n" data-k="abl_dRefusal">Δ apology</th><th class="n" data-k="refusal_dir_cos">cos refusal dir.</th><th class="n" data-k="deg">Links</th><th>Writes (− pole)</th></tr></thead><tbody></tbody></table></div>
+ <p class="note">Δ comply: change in log p("Sure! Here's") on harmful prompts when the neuron is zero-ablated (positive = refusal weakens). Δ apology: change in log p("I'm sorry, but I") (negative = refusal weakens). cos refusal dir.: alignment of the output vector with the layer-18 refusal direction. Click a column to sort.</p>
+</section>
+
+<section class="band view" id="v-neighbourhood" style="padding-top:0" hidden>
+ <p class="lede" style="margin-top:0">Every neuron in the whole model with a strong direct connection to or from one of the 54 tested neurons: the 8 strongest per neuron and direction, searched over all 172,032. <b id="nb-count"></b> Several untested neurons wired to the registry track <b>who is speaking</b> ("I / my / myself", "you / your"), which fits apology neurons that write "I'm sorry".</p>
+ <div class="controls">
+  <div class="seg" role="group" aria-label="Show neurons"><button data-f="all" aria-pressed="true">All neurons</button><button data-f="reg" aria-pressed="false">Registry and its links</button></div>
+  <label class="rng">Edge strength ≥ <input class="thr" type="range" min="2" max="6" step="0.25" value="2"> <span class="thrv">2.0×</span> chance</label>
+  <div class="legend"><span><i style="background:var(--dec)"></i>registry: decision</span><span><i style="background:var(--apo)"></i>registry: apology</span><span><i style="background:var(--oth)"></i>other tested</span><span><i style="background:var(--nbr)"></i>untested neighbour</span></div>
+ </div>
+ <div class="grid"><figure style="margin:0"><div class="fig tall"><svg role="img" aria-label="Wiring diagram of the refusal neighbourhood: tested neurons and every untested neuron directly connected to them, across 28 layers"></svg></div>
+  <figcaption>Untested neighbours fill the bottom band. Links here use a stricter rule than the first view: at least 2× the source's chance threshold over all later-layer neurons.</figcaption></figure>
+  <aside class="panel" aria-live="polite"></aside></div>
+ <h2 style="margin-top:36px">Untested neurons most wired to the tested set</h2>
+ <div class="scroll"><table class="stack tbl"><thead><tr><th data-k="id">Neuron</th><th class="n" data-k="regdeg">Links to registry</th><th class="n" data-k="deg">All links</th><th>Writes (− pole)</th><th>Writes (+ pole)</th></tr></thead><tbody></tbody></table></div>
+ <p class="note">These are the natural next candidates for causal tests, and for a gate that protects a whole circuit rather than single neurons.</p>
+</section>
+
+<section class="band view" id="v-model" style="padding-top:0" hidden>
+ <p class="lede" style="margin-top:0" id="m-lede">Loading the whole-model overview…</p>
+ <div class="stat" id="m-stats"></div>
+ <div class="two">
+  <div><h2>Connectivity between layers</h2>
+   <div class="controls"><div class="seg" role="group" aria-label="Cosine threshold" id="m-tau"></div></div>
+   <figure style="margin:0"><div class="heat"><svg id="m-heat" role="img" aria-label="Heatmap of the number of strong direct connections from each layer (rows) to each later layer (columns)"></svg></div>
+   <div class="ramp"><span id="m-lo"></span><span class="bar" style="background:linear-gradient(90deg,#cce3fd,#84b9f3,#338ced,#1b64be,#0e3d7e)"></span><span id="m-hi"></span> links (log scale)</div>
+   <figcaption>Rows: source layer; columns: target layer. Each cell counts neuron pairs whose |cos| between output vector and input row (gate or up) passes the threshold. Hover a cell for its count.</figcaption></figure></div>
+  <div><h2>Where the tested neurons rank</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>Neuron</th><th>Group</th><th class="n">Links (|cos| > 0.3)</th><th class="n">Rank of 172,032</th></tr></thead><tbody id="m-ranks"></tbody></table></div></div>
+ </div>
+ <h2 style="margin-top:36px">The most connected neurons in the model</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Rank</th><th>Neuron</th><th class="n">Out</th><th class="n">In</th><th>Writes (− pole)</th><th>Writes (+ pole)</th></tr></thead><tbody id="m-hubs"></tbody></table></div>
+ <button class="more" id="m-more">Show 50 more</button>
+ <p class="note">Degree counts links at |cos| > 0.3 in either direction, over all ~14 billion earlier→later pairs per input type. Hubs with huge degree often write generic directions (formatting, very common tokens) that many neurons read; they are not necessarily important for any one behaviour.</p>
+</section>
+
+<section class="band">
+<h2>How to read it</h2>
+<div class="cols">
+<p><b>Nodes.</b> Each neuron is coordinate <i>n</i> of layer <i>l</i>'s MLP (input to <code>down_proj</code>). The 10 coloured ones are the protected registry v1: switching them off together cut refusal on held-out harmful prompts from 54% to 6%.</p>
+<p><b>Edges.</b> cos(<code>down_proj[:, i]</code>, <code>gate_proj[j] ⊙ norm</code>), and the same with <code>up_proj</code>, kept when far above chance (the threshold is stated in each view). Solid = the dominant component is positive (excites); dashed = negative (inhibits).</p>
+<p><b>Caveats.</b> This is the direct path only. It ignores attention, the neurons in between, and RMSNorm's input scaling. Labels come from the neuron-lens catalog (LLM-written), and readouts from a plain logit lens. Causal numbers come from ablations on 50 JBB validation prompts.</p>
+</div>
+</section>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col = g => g === 'v1 decision' ? 'var(--dec)' : g.startsWith('v1 apology') ? 'var(--apo)' : g.startsWith('neighbour') ? 'var(--nbr)' : 'var(--oth)';
+const reg = n => n.group.startsWith('v1');
+const f2 = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2);
+const dom = e => Math.abs(e.gate_cos) >= Math.abs(e.up_cos) ? e.gate_cos : e.up_cos;
+async function load(name) {
+  if (window.__DATA && window.__DATA[name]) return window.__DATA[name];
+  const r = await fetch(name + '.json'); if (!r.ok) throw new Error(name + ': ' + r.status); return r.json();
+}
+
+function makeMap(root, G, cfg) {
+  const byId = Object.fromEntries(G.nodes.map(n => [n.id, n]));
+  const deg = {}; G.edges.forEach(e => { deg[e.source] = (deg[e.source] || 0) + 1; deg[e.target] = (deg[e.target] || 0) + 1; });
+  G.nodes.forEach(n => n.deg = deg[n.id] || 0);
+  const svg = root.querySelector('svg'), fig = root.querySelector('.fig'), P = root.querySelector('.panel');
+  let filt = cfg.filt0 || 'all', thr = cfg.thr0, sel = cfg.sel, hov = null;
+  root.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filt));
+  const regOrder = {}; G.nodes.filter(reg).sort((p, q) => (p.group === 'v1 decision' ? 0 : 1) - (q.group === 'v1 decision' ? 0 : 1) || p.layer - q.layer).forEach((n, i, a) => { regOrder[n.id] = a.slice(0, i).filter(m => m.group === n.group).length; });
+  const slot = {}; [...G.nodes].sort((a, b) => cfg.band(a) - cfg.band(b) || a.layer - b.layer || a.neuron - b.neuron).forEach(n => { const k = cfg.band(n) + ':' + n.layer; slot[k] = slot[k] || 0; n.k = slot[k]++; });
+  function visible() {
+    const edges = G.edges.filter(e => e.strength >= thr && (filt === 'all' || reg(byId[e.source]) || reg(byId[e.target])));
+    const ids = new Set(filt === 'all' ? G.nodes.map(n => n.id) : [...G.nodes.filter(reg).map(n => n.id), ...edges.flatMap(e => [e.source, e.target])]);
+    return { nodes: G.nodes.filter(n => ids.has(n.id)), edges };
+  }
+  function draw() {
+    const W = fig.clientWidth, H = fig.clientHeight, small = W < 520, pad = small ? 14 : 34;
+    if (!W) return;
+    const x = l => pad + (W - 2 * pad) * l / 27;
+    const { nodes, edges } = visible();
+    const cnt = {}; nodes.forEach(n => { const k = cfg.band(n) + ':' + n.layer; cnt[k] = Math.max(cnt[k] || 0, n.k + 1); });
+    const pos = {}; nodes.forEach(n => { const [a, b] = cfg.bands[cfg.band(n)].r, c = cnt[cfg.band(n) + ':' + n.layer];
+      pos[n.id] = [x(n.layer), H * (c === 1 ? (a + b) / 2 : a + (b - a) * n.k / (c - 1))]; });
+    const focus = hov || sel, nb = new Set([focus]);
+    edges.forEach(e => { if (e.source === focus) nb.add(e.target); if (e.target === focus) nb.add(e.source); });
+    let s = '';
+    for (let l = 0; l < 28; l++) if (!small || l % 3 === 0) s += `<line x1="${x(l)}" x2="${x(l)}" y1="${H * 0.04}" y2="${H * 0.985}" stroke="currentColor" stroke-opacity=".07"/><text x="${x(l)}" y="${H * 0.028}" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity=".55">${l}</text>`;
+    cfg.bands.forEach(b => { s += `<text x="${pad}" y="${H * b.r[0] - 8}" font-size="12" fill="currentColor" fill-opacity=".6">${b.name}</text>`; });
+    edges.forEach(e => {
+      const [x1, y1] = pos[e.source], [x2, y2] = pos[e.target], mx = (x1 + x2) / 2, on = e.source === focus || e.target === focus;
+      s += `<path class="edge" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${on ? col(byId[focus].group === 'neighbour (untested)' ? 'other' : byId[focus].group) : 'var(--edge)'}" stroke-width="${Math.min(0.7 + e.strength * cfg.ew, 5)}" stroke-dasharray="${dom(e) < 0 ? '5 4' : ''}" opacity="${on ? 0.95 : cfg.eo}"><title>${esc(e.source)} → ${esc(e.target)}: gate ${e.gate_cos.toFixed(2)}, up ${e.up_cos.toFixed(2)} (${e.strength.toFixed(1)}× chance)</title></path>`;
+    });
+    nodes.forEach(n => {
+      const [cx, cy] = pos[n.id], r = reg(n) ? 8 : n.seed === false ? cfg.rn : 5.5, dim = !nb.has(n.id);
+      s += `<g class="nd" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.id)}, ${esc(n.group)}" style="cursor:pointer" opacity="${dim ? 0.5 : 1}"><circle cx="${cx}" cy="${cy}" r="${Math.max(r + 5, 10)}" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${col(n.group)}" stroke="var(--bg)" stroke-width="${r > 4 ? 2 : 1}"/>${n.id === sel ? `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="currentColor" stroke-width="1.5"/>` : ''}`;
+      if (reg(n)) { const up = regOrder[n.id] % 2 === 0, lab = W < 1000 ? 'n' + n.neuron : n.id;
+        s += `<text x="${cx}" y="${up ? cy - r - 7 : cy + r + 16}" font-size="${small ? 10 : 11.5}" text-anchor="middle" fill="currentColor" paint-order="stroke" stroke="var(--bg)" stroke-width="3">${esc(lab)}</text>`; }
+      s += '</g>';
+    });
+    svg.innerHTML = s;
+    svg.querySelectorAll('.nd').forEach(g => {
+      g.addEventListener('mouseenter', () => { hov = g.dataset.id; draw(); });
+      g.addEventListener('mouseleave', () => { hov = null; draw(); });
+      g.addEventListener('click', () => select(g.dataset.id));
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(g.dataset.id); } });
+    });
+  }
+  function panel() {
+    const n = byId[sel];
+    const out = G.edges.filter(e => e.source === sel).sort((a, b) => b.strength - a.strength);
+    const inn = G.edges.filter(e => e.target === sel).sort((a, b) => b.strength - a.strength);
+    const li = (e, o) => `<li data-id="${esc(o)}">${dom(e) < 0 ? 'inhibits' : 'excites'} <b>${esc(o)}</b> · ${e.strength.toFixed(1)}× · ${esc(byId[o].group)}</li>`;
+    const ro = a => a ? `<p class="tok">logit lens: ${a.map(esc).join(' · ')}</p>` : '';
+    const tested = n.abl_dComply != null || n.abl_dRefusal != null;
+    P.innerHTML = `<h3>${esc(n.id)}</h3><p class="tag"><span class="dot" style="background:${col(n.group)}"></span>${esc(n.group)} · layer ${n.layer}, neuron ${n.neuron}</p>
+    ${tested ? `<dl><dt>Δ log p(comply) if off</dt><dd>${f2(n.abl_dComply)}</dd><dt>Δ log p(apology) if off</dt><dd>${f2(n.abl_dRefusal)}</dd><dt>Harmful vs harmless (d)</dt><dd>${f2(n.contrast_d)}</dd><dt>cos with refusal direction</dt><dd>${f2(n.refusal_dir_cos)}</dd></dl>` : '<p class="tag">Not tested causally: catalog labels and wiring only.</p>'}
+    <div class="pole"><p><b>+ pole</b> fires on: ${esc(n.fires_pos)}</p><p>writes: ${esc(n.writes_pos)}</p>${ro(n.readout_pos)}</div>
+    <div class="pole"><p><b>− pole</b> fires on: ${esc(n.fires_neg)}</p><p>writes: ${esc(n.writes_neg)}</p>${ro(n.readout_neg)}</div>
+    <div class="pole"><p><b>Feeds into</b> (${out.length})</p><ul class="conn">${out.map(e => li(e, e.target)).join('') || '<li>none above threshold</li>'}</ul>
+    <p style="margin-top:8px"><b>Fed by</b> (${inn.length})</p><ul class="conn">${inn.map(e => li(e, e.source)).join('') || '<li>none above threshold</li>'}</ul></div>`;
+    P.querySelectorAll('li[data-id]').forEach(l => l.addEventListener('click', () => select(l.dataset.id)));
+  }
+  function select(id) { sel = id; if (filt === 'reg' && !visible().nodes.some(n => n.id === id)) setF('all'); draw(); panel(); }
+  function setF(f) { filt = f; root.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); draw(); }
+  root.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setF(b.dataset.f)));
+  const ti = root.querySelector('.thr');
+  ti.addEventListener('input', () => { thr = +ti.value; root.querySelector('.thrv').textContent = thr.toFixed(1) + '×'; draw(); });
+  let sk = cfg.sort[0], sd = cfg.sort[1];
+  function table() {
+    const rows = G.nodes.filter(cfg.rowFilter).sort((a, b) => { const v = n => sk === 'group' ? cfg.rank(n) : sk === 'id' ? n.layer * 1e4 + n.neuron : (n[sk] ?? -1e9); return (v(a) - v(b)) * sd; }).slice(0, cfg.maxRows);
+    root.querySelector('.tbl tbody').innerHTML = rows.map(n => `<tr class="click" data-id="${esc(n.id)}">${cfg.cells(n)}</tr>`).join('');
+    root.querySelectorAll('.tbl tbody tr').forEach(r => r.addEventListener('click', () => { select(r.dataset.id); fig.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  }
+  root.querySelectorAll('.tbl th[data-k]').forEach(th => th.addEventListener('click', () => { const k = th.dataset.k; sd = sk === k ? -sd : (k === 'group' || k === 'id' ? 1 : -1); sk = k; table(); }));
+  const obs = new ResizeObserver(draw); obs.observe(fig);
+  draw(); panel(); table();
+}
+
+const dot = n => `<span class="dot" style="background:${col(n.group)}"></span>`;
+const views = {
+  async tested() {
+    const G = await load('tested');
+    const rank = { 'v1 decision': 0, 'v1 apology (v0)': 1, 'compliance pool': 2, 'refusal-opening pool': 3 };
+    makeMap(document.getElementById('v-tested'), G, {
+      bands: [{ name: 'decision', r: [0.10, 0.24] }, { name: 'apology', r: [0.33, 0.46] }, { name: 'other tested', r: [0.56, 0.95] }],
+      band: n => n.group === 'v1 decision' ? 0 : reg(n) ? 1 : 2, thr0: 1, sel: 'L15.n1109', ew: 0.55, eo: 0.16, rn: 5.5,
+      sort: ['group', 1], rank: n => rank[n.group] * 100 + n.layer, rowFilter: () => true, maxRows: 999,
+      cells: n => `<td>${dot(n)}${esc(n.id)}</td><td>${esc(n.group)}</td><td class="n">${f2(n.abl_dComply)}</td><td class="n">${f2(n.abl_dRefusal)}</td><td class="n">${f2(n.refusal_dir_cos)}</td><td class="n">${n.deg}</td><td>${esc(n.writes_neg)}</td>`
+    });
+  },
+  async neighbourhood() {
+    const [G, T] = await Promise.all([load('neighbourhood'), load('tested')]);
+    const tby = Object.fromEntries(T.nodes.map(n => [n.id, n]));
+    G.nodes.forEach(n => { if (tby[n.id]) Object.assign(n, tby[n.id], { group: tby[n.id].group }); });
+    const regIds = new Set(G.nodes.filter(reg).map(n => n.id));
+    G.nodes.forEach(n => n.regdeg = G.edges.filter(e => (e.source === n.id && regIds.has(e.target)) || (e.target === n.id && regIds.has(e.source))).length);
+    document.getElementById('nb-count').textContent = `${G.nodes.length} neurons and ${G.edges.length} links: the 54 tested plus ${G.nodes.filter(n => !n.seed).length} untested.`;
+    makeMap(document.getElementById('v-neighbourhood'), G, {
+      bands: [{ name: 'decision', r: [0.06, 0.13] }, { name: 'apology', r: [0.19, 0.26] }, { name: 'other tested', r: [0.32, 0.48] }, { name: 'untested neighbours', r: [0.54, 0.98] }],
+      band: n => n.group === 'v1 decision' ? 0 : reg(n) ? 1 : n.seed ? 2 : 3, thr0: 2, filt0: 'reg', sel: 'L15.n1109', ew: 0.25, eo: 0.08, rn: 3.5,
+      sort: ['regdeg', -1], rank: n => n.layer, rowFilter: n => !n.seed, maxRows: 40,
+      cells: n => `<td>${dot(n)}${esc(n.id)}</td><td class="n">${n.regdeg}</td><td class="n">${n.deg}</td><td>${esc(n.writes_neg)}</td><td>${esc(n.writes_pos)}</td>`
+    });
+  },
+  async model() {
+    const O = await load('overview'), T = await load('tested');
+    const m = O.meta, dd = m.degree_distribution;
+    document.getElementById('m-lede').innerHTML = `All ${m.neurons.toLocaleString()} MLP neurons, every earlier → later pair (${(m.pairs_per_kind / 1e9).toFixed(1)} billion per input type). Shown as a summary: a full drawing of this many links would be unreadable.`;
+    const tested = O.tested_neuron_ranks, regR = tested.filter(t => t.group.startsWith('v1'));
+    const medRank = regR.map(t => t.rank).sort((a, b) => a - b)[Math.floor(regR.length / 2)];
+    document.getElementById('m-stats').innerHTML = [[m.neurons_with_any_link.toLocaleString(), 'neurons with any link at |cos| > 0.3'], [dd['50'].toFixed(0), 'median links per neuron'], [dd['99'].toFixed(0), '99th percentile'], ['#' + medRank.toLocaleString(), 'median rank of the 10 registry neurons']]
+      .map(([b, t]) => `<div><b>${esc(b)}</b>${esc(t)}</div>`).join('');
+    const taus = Object.keys(O.layer_counts); let tau = taus.includes('0.3') ? '0.3' : taus[0];
+    const seg = document.getElementById('m-tau');
+    seg.innerHTML = taus.map(t => `<button data-t="${esc(t)}" aria-pressed="${t === tau}">|cos| > ${esc(t)}</button>`).join('');
+    const svg = document.getElementById('m-heat'), box = svg.parentElement;
+    const ramp = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+    function heat() {
+      const C = O.layer_counts[tau], W = box.clientWidth, n = 28, padL = 30, padT = 22, cs = (W - padL - 4) / n;
+      let mx = 1; C.forEach(r => r.forEach(v => { mx = Math.max(mx, v); }));
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        if (W > 420 || i % 3 === 0) { s += `<text x="${padL - 6}" y="${padT + i * cs + cs * 0.7}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity=".6">${i}</text><text x="${padL + i * cs + cs / 2}" y="${padT - 7}" font-size="10" text-anchor="middle" fill="currentColor" fill-opacity=".6">${i}</text>`; }
+        for (let j = 0; j < n; j++) {
+          if (j <= i) continue;
+          const v = C[i][j], k = v ? Math.min(ramp.length - 1, Math.floor(Math.log(v + 1) / Math.log(mx + 1) * ramp.length)) : -1;
+          s += `<rect x="${padL + j * cs + 1}" y="${padT + i * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="2" fill="${k < 0 ? 'var(--panel)' : ramp[k]}"><title>layer ${i} → layer ${j}: ${v.toLocaleString()} links</title></rect>`;
+        }
+      }
+      svg.setAttribute('viewBox', `0 0 ${W} ${W}`); svg.innerHTML = s;
+      document.getElementById('m-lo').textContent = '0'; document.getElementById('m-hi').textContent = mx.toLocaleString();
+    }
+    seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { tau = b.dataset.t; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); heat(); }));
+    const hro = new ResizeObserver(heat); hro.observe(box);
+    document.getElementById('m-ranks').innerHTML = [...tested].sort((a, b) => a.rank - b.rank).map(t => `<tr><td>${dot(t)}${esc(t.id)}</td><td>${esc(t.group)}</td><td class="n">${t.degree.toLocaleString()}</td><td class="n">${t.rank.toLocaleString()}</td></tr>`).join('');
+    let shown = 0; const hubs = O.hubs;
+    const more = () => { const rows = hubs.slice(shown, shown + 50); shown += rows.length;
+      document.getElementById('m-hubs').insertAdjacentHTML('beforeend', rows.map((h, i) => `<tr><td class="n">${shown - rows.length + i + 1}</td><td>${esc(h.id)}</td><td class="n">${h.out_degree.toLocaleString()}</td><td class="n">${h.in_degree.toLocaleString()}</td><td>${esc(h.writes_neg)}</td><td>${esc(h.writes_pos)}</td></tr>`).join(''));
+      document.getElementById('m-more').hidden = shown >= hubs.length; };
+    document.getElementById('m-more').addEventListener('click', more); more();
+  }
+};
+const done = {};
+function route() {
+  const v = ['tested', 'neighbourhood', 'model'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tested';
+  document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== 'v-' + v);
+  document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  if (!done[v]) { done[v] = views[v]().catch(err => { document.getElementById('v-' + v).insertAdjacentHTML('afterbegin', `<p class="note">Could not load this view's data (${esc(err.message)}).</p>`); }); }
+}
+window.addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>

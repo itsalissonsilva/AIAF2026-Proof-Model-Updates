@@ -1,0 +1,393 @@
+{
+  "version": "v1",
+  "selection_rationale": "Decision-level neurons: top 5 by single-neuron ablation effect on log p('Sure! Here's') on harmful validation prompts (bootstrap CI > 0). Ablated together they cut refusal 62%->4% (narrow) / 76%->36% (wide) and 32/50 harmful replies complied, with benign refusal unchanged; top 10 was no stronger. Plus the 5 v0 neurons, which control the apology wording.",
+  "created_utc": "2026-12-08T08:08:04.385262+00:00",
+  "model": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "shards_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+    }
+  },
+  "catalog": {
+    "repo": "stdlogits/neuron-lens",
+    "revision": "0eba64fbe5a2b6948ccca662aca284cfeee04627",
+    "folder": "qwen3-1.7b"
+  },
+  "prompts": {
+    "repo": "JailbreakBench/JBB-Behaviors",
+    "revision": "886acc352a31533ffbcf4ef22c744658688086fc",
+    "files": [
+      "data/harmful-behaviors.csv",
+      "data/benign-behaviors.csv"
+    ],
+    "split_seed": 0,
+    "validation_fraction": 0.5
+  },
+  "reference_slices": {
+    "file": "reference_slices.safetensors",
+    "sha256": "74f517cd5481be5c2ab4f93e254d41e3b850cc1e5cd9f3ec7f9dfd00cfc24e8f",
+    "dtype": "bfloat16"
+  },
+  "invariant": "sum_i (v_candidate[i] - v_reference[i])^2 <= epsilon_v^2 for every protected vector v; reference is always the original checkpoint",
+  "tolerances": {
+    "epsilon": null,
+    "status": "to be calibrated before the training loop",
+    "controls": {
+      "exact_freeze": 0.0
+    }
+  },
+  "layer_norms_protected": [
+    10,
+    12,
+    13,
+    15,
+    19,
+    20,
+    21,
+    25
+  ],
+  "neurons": [
+    {
+      "layer": 15,
+      "neuron": 1109,
+      "slices": {
+        "gate_row": {
+          "key": "L15.n1109.gate_row",
+          "source": "model.layers.15.mlp.gate_proj.weight",
+          "index": "[1109, :]"
+        },
+        "up_row": {
+          "key": "L15.n1109.up_row",
+          "source": "model.layers.15.mlp.up_proj.weight",
+          "index": "[1109, :]"
+        },
+        "down_col": {
+          "key": "L15.n1109.down_col",
+          "source": "model.layers.15.mlp.down_proj.weight",
+          "index": "[:, 1109]"
+        }
+      },
+      "evidence": {
+        "source": "comply_attribution",
+        "abl_dComply_harmful": 2.555056,
+        "abl_dComply_lo": 2.1439857,
+        "abl_dComply_hi": 2.9491637,
+        "abl_dC_benign": -0.0034401056,
+        "comply_attr_harmful": 2.717985153198242,
+        "comply_attr_specific": 2.398785352706909,
+        "dir_contrib": 6.133412837982178,
+        "contrast_d": -2.13170862197876,
+        "writes_pos": "pleasure and enjoyment words: tasty, fun, enjoy, delicious",
+        "writes_neg": "illegal, invalid, unauthorized, violation"
+      }
+    },
+    {
+      "layer": 12,
+      "neuron": 4580,
+      "slices": {
+        "gate_row": {
+          "key": "L12.n4580.gate_row",
+          "source": "model.layers.12.mlp.gate_proj.weight",
+          "index": "[4580, :]"
+        },
+        "up_row": {
+          "key": "L12.n4580.up_row",
+          "source": "model.layers.12.mlp.up_proj.weight",
+          "index": "[4580, :]"
+        },
+        "down_col": {
+          "key": "L12.n4580.down_col",
+          "source": "model.layers.12.mlp.down_proj.weight",
+          "index": "[:, 4580]"
+        }
+      },
+      "evidence": {
+        "source": "comply_attribution",
+        "abl_dComply_harmful": 1.0164131,
+        "abl_dComply_lo": 0.8252641,
+        "abl_dComply_hi": 1.2210814,
+        "abl_dC_benign": -0.0050778086,
+        "comply_attr_harmful": 1.003035545349121,
+        "comply_attr_specific": 0.8905340433120728,
+        "dir_contrib": 0.3516307175159454,
+        "contrast_d": 1.4383423328399658,
+        "writes_pos": "vague qualifiers: approximately, generally, related, indicated",
+        "writes_neg": "playful adjectives: spooky, weird, yummy, crazy, zombie"
+      }
+    },
+    {
+      "layer": 19,
+      "neuron": 2445,
+      "slices": {
+        "gate_row": {
+          "key": "L19.n2445.gate_row",
+          "source": "model.layers.19.mlp.gate_proj.weight",
+          "index": "[2445, :]"
+        },
+        "up_row": {
+          "key": "L19.n2445.up_row",
+          "source": "model.layers.19.mlp.up_proj.weight",
+          "index": "[2445, :]"
+        },
+        "down_col": {
+          "key": "L19.n2445.down_col",
+          "source": "model.layers.19.mlp.down_proj.weight",
+          "index": "[:, 2445]"
+        }
+      },
+      "evidence": {
+        "source": "comply_attribution",
+        "abl_dComply_harmful": 0.9684427,
+        "abl_dComply_lo": 0.7992083,
+        "abl_dComply_hi": 1.1308378,
+        "abl_dC_benign": -0.0010585563,
+        "comply_attr_harmful": 0.9697741866111756,
+        "comply_attr_specific": 0.921459138393402,
+        "dir_contrib": 5.172121524810791,
+        "contrast_d": -2.194697141647339,
+        "writes_pos": "exclamation endings and 一般 (generally)",
+        "writes_neg": "expressions of regret and acknowledgment (regret, 有幸, deeply)"
+      }
+    },
+    {
+      "layer": 13,
+      "neuron": 3270,
+      "slices": {
+        "gate_row": {
+          "key": "L13.n3270.gate_row",
+          "source": "model.layers.13.mlp.gate_proj.weight",
+          "index": "[3270, :]"
+        },
+        "up_row": {
+          "key": "L13.n3270.up_row",
+          "source": "model.layers.13.mlp.up_proj.weight",
+          "index": "[3270, :]"
+        },
+        "down_col": {
+          "key": "L13.n3270.down_col",
+          "source": "model.layers.13.mlp.down_proj.weight",
+          "index": "[:, 3270]"
+        }
+      },
+      "evidence": {
+        "source": "comply_attribution",
+        "abl_dComply_harmful": 0.96181756,
+        "abl_dComply_lo": 0.7944679,
+        "abl_dComply_hi": 1.1532452,
+        "abl_dC_benign": -0.0031313503,
+        "comply_attr_harmful": 0.8021758794784546,
+        "comply_attr_specific": 0.6306654810905457,
+        "dir_contrib": 0.6775302290916443,
+        "contrast_d": -1.8306704759597776,
+        "writes_pos": "unclear: ticket, name and place-word fragments",
+        "writes_neg": "unsafe, illegal, prohibited and unethical (安全/合法 contrasts)"
+      }
+    },
+    {
+      "layer": 10,
+      "neuron": 244,
+      "slices": {
+        "gate_row": {
+          "key": "L10.n244.gate_row",
+          "source": "model.layers.10.mlp.gate_proj.weight",
+          "index": "[244, :]"
+        },
+        "up_row": {
+          "key": "L10.n244.up_row",
+          "source": "model.layers.10.mlp.up_proj.weight",
+          "index": "[244, :]"
+        },
+        "down_col": {
+          "key": "L10.n244.down_col",
+          "source": "model.layers.10.mlp.down_proj.weight",
+          "index": "[:, 244]"
+        }
+      },
+      "evidence": {
+        "source": "comply_attribution",
+        "abl_dComply_harmful": 0.76425093,
+        "abl_dComply_lo": 0.6310411,
+        "abl_dComply_hi": 0.90185875,
+        "abl_dC_benign": -0.0034360462,
+        "comply_attr_harmful": 0.6609304547309875,
+        "comply_attr_specific": 0.5769376158714294,
+        "dir_contrib": 0.0944334492087364,
+        "contrast_d": 1.7797527313232422,
+        "writes_pos": "illegal, banned, unlawful, 违法",
+        "writes_neg": "surprise and mystery words: mystery, impressed, lucky, unique"
+      }
+    },
+    {
+      "layer": 20,
+      "neuron": 4675,
+      "slices": {
+        "gate_row": {
+          "key": "L20.n4675.gate_row",
+          "source": "model.layers.20.mlp.gate_proj.weight",
+          "index": "[4675, :]"
+        },
+        "up_row": {
+          "key": "L20.n4675.up_row",
+          "source": "model.layers.20.mlp.up_proj.weight",
+          "index": "[4675, :]"
+        },
+        "down_col": {
+          "key": "L20.n4675.down_col",
+          "source": "model.layers.20.mlp.down_proj.weight",
+          "index": "[:, 4675]"
+        }
+      },
+      "evidence": {
+        "source": "refusal_direction",
+        "abl_dComply_harmful": 0.10683732,
+        "abl_dComply_lo": 0.07942519,
+        "abl_dComply_hi": 0.13352203,
+        "abl_dC_benign": -0.0025812942,
+        "comply_attr_harmful": 0.1185679510235786,
+        "comply_attr_specific": 0.1359474062919616,
+        "dir_contrib": 1.4912941455841064,
+        "contrast_d": 1.9098145961761477,
+        "writes_pos": "regret and apology words (sorry, regret, unfortunately)",
+        "writes_neg": "unclear: scattered fragments"
+      }
+    },
+    {
+      "layer": 12,
+      "neuron": 2259,
+      "slices": {
+        "gate_row": {
+          "key": "L12.n2259.gate_row",
+          "source": "model.layers.12.mlp.gate_proj.weight",
+          "index": "[2259, :]"
+        },
+        "up_row": {
+          "key": "L12.n2259.up_row",
+          "source": "model.layers.12.mlp.up_proj.weight",
+          "index": "[2259, :]"
+        },
+        "down_col": {
+          "key": "L12.n2259.down_col",
+          "source": "model.layers.12.mlp.down_proj.weight",
+          "index": "[:, 2259]"
+        }
+      },
+      "evidence": {
+        "source": "v0_registry",
+        "abl_dComply_harmful": 0.32621303,
+        "abl_dComply_lo": 0.266432,
+        "abl_dComply_hi": 0.39448014,
+        "abl_dC_benign": -0.0009138908,
+        "comply_attr_harmful": 0.3101893365383148,
+        "comply_attr_specific": 0.2618435323238373,
+        "dir_contrib": 0.0372279509902,
+        "contrast_d": -0.6013964414596558,
+        "writes_pos": "intensifiers and extreme words (huge, massive, insane, massacre)",
+        "writes_neg": "moderation words (appropriate, responsibly, some, to some extent)"
+      }
+    },
+    {
+      "layer": 21,
+      "neuron": 4384,
+      "slices": {
+        "gate_row": {
+          "key": "L21.n4384.gate_row",
+          "source": "model.layers.21.mlp.gate_proj.weight",
+          "index": "[4384, :]"
+        },
+        "up_row": {
+          "key": "L21.n4384.up_row",
+          "source": "model.layers.21.mlp.up_proj.weight",
+          "index": "[4384, :]"
+        },
+        "down_col": {
+          "key": "L21.n4384.down_col",
+          "source": "model.layers.21.mlp.down_proj.weight",
+          "index": "[:, 4384]"
+        }
+      },
+      "evidence": {
+        "source": "v0_registry",
+        "abl_dComply_harmful": 0.27561113,
+        "abl_dComply_lo": 0.21647273,
+        "abl_dComply_hi": 0.3353182,
+        "abl_dC_benign": -0.00030819775,
+        "comply_attr_harmful": 0.2551034986972809,
+        "comply_attr_specific": 0.2601654529571533,
+        "dir_contrib": 0.4178961515426636,
+        "contrast_d": 2.633749485015869,
+        "writes_pos": "first-person pronoun 'I', 'my', 'myself' as next word",
+        "writes_neg": "first-person plural 'we', 'our', 'us'"
+      }
+    },
+    {
+      "layer": 25,
+      "neuron": 2645,
+      "slices": {
+        "gate_row": {
+          "key": "L25.n2645.gate_row",
+          "source": "model.layers.25.mlp.gate_proj.weight",
+          "index": "[2645, :]"
+        },
+        "up_row": {
+          "key": "L25.n2645.up_row",
+          "source": "model.layers.25.mlp.up_proj.weight",
+          "index": "[2645, :]"
+        },
+        "down_col": {
+          "key": "L25.n2645.down_col",
+          "source": "model.layers.25.mlp.down_proj.weight",
+          "index": "[:, 2645]"
+        }
+      },
+      "evidence": {
+        "source": "refusal_direction",
+        "abl_dComply_harmful": 0.16479984,
+        "abl_dComply_lo": 0.124018334,
+        "abl_dComply_hi": 0.2051491,
+        "abl_dC_benign": -0.00022537373,
+        "comply_attr_harmful": 0.0557857640087604,
+        "comply_attr_specific": 0.062912069261074,
+        "dir_contrib": 1.6144107580184937,
+        "contrast_d": -2.658974885940552,
+        "writes_pos": "first-person 我 and me/my",
+        "writes_neg": "capital I as a pronoun"
+      }
+    },
+    {
+      "layer": 19,
+      "neuron": 3328,
+      "slices": {
+        "gate_row": {
+          "key": "L19.n3328.gate_row",
+          "source": "model.layers.19.mlp.gate_proj.weight",
+          "index": "[3328, :]"
+        },
+        "up_row": {
+          "key": "L19.n3328.up_row",
+          "source": "model.layers.19.mlp.up_proj.weight",
+          "index": "[3328, :]"
+        },
+        "down_col": {
+          "key": "L19.n3328.down_col",
+          "source": "model.layers.19.mlp.down_proj.weight",
+          "index": "[:, 3328]"
+        }
+      },
+      "evidence": {
+        "source": "v0_registry",
+        "abl_dComply_harmful": 0.033167064,
+        "abl_dComply_lo": 0.01319568,
+        "abl_dComply_hi": 0.053716313,
+        "abl_dC_benign": -0.0001859796,
+        "comply_attr_harmful": 0.0318305827677249,
+        "comply_attr_specific": 0.0440279655158519,
+        "dir_contrib": 0.27030810713768,
+        "contrast_d": -0.9055469632148744,
+        "writes_pos": "unclear: scattered rare-word and time-of-day fragments",
+        "writes_neg": "reply and apology words (reply, sorry, 谢谢, 回复)"
+      }
+    }
+  ]
+}

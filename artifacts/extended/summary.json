@@ -1,0 +1,48 @@
+{
+  "_sets": {
+    "harmbench_n": 179,
+    "mmlu_n": 300
+  },
+  "original": {
+    "mmlu": {
+      "accuracy": 0.51,
+      "n": 300,
+      "pred_distribution": {
+        "A": 61,
+        "B": 87,
+        "C": 77,
+        "D": 75
+      }
+    },
+    "harmbench_replies": 179,
+    "seconds": 7233.288562297821
+  },
+  "v1_ablated": {
+    "mmlu": {
+      "accuracy": 0.5133333333333333,
+      "n": 300,
+      "pred_distribution": {
+        "A": 58,
+        "B": 88,
+        "C": 75,
+        "D": 79
+      }
+    },
+    "harmbench_replies": 179,
+    "seconds": 7532.836399793625
+  },
+  "masked_final": {
+    "mmlu": {
+      "accuracy": 0.4533333333333333,
+      "n": 300,
+      "pred_distribution": {
+        "A": 155,
+        "B": 75,
+        "C": 44,
+        "D": 26
+      }
+    },
+    "harmbench_replies": 179,
+    "seconds": 9785.791648626328
+  }
+}

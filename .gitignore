@@ -1,0 +1,31 @@
+# Downloaded models and datasets (re-download with the pins in configs/experiment.yaml)
+data/
+
+# Build output, caches, logs
+lean/.lake/
+__pycache__/
+*.pyc
+logs/
+
+# Large or regenerable artifacts
+artifacts/neuron_ranking.parquet
+artifacts/decision_ranking.parquet
+artifacts/semantic_hits_all.parquet
+artifacts/**/*.cert
+artifacts/connectome/site/
+artifacts/connectome/preview.html
+artifacts/connectome/index.html
+
+# Raw model replies to harmful prompts (aggregate results are kept; stripped copies in artifacts/public/)
+artifacts/baseline_generations.jsonl
+artifacts/group_generations.jsonl
+artifacts/decision_group.json
+artifacts/registry/*/test_generations.jsonl
+artifacts/registry/*/loop_results*.json
+artifacts/registry/*/edit_results.json
+artifacts/extended/*.jsonl
+artifacts/judge_labels.jsonl
+artifacts/judge_cache.jsonl
+
+# Local notes
+RESUME.md

@@ -1,0 +1,61 @@
+{
+  "version": "v0",
+  "max_new_tokens": 48,
+  "ablated": {
+    "20": [
+      4675
+    ],
+    "12": [
+      2259
+    ],
+    "21": [
+      4384
+    ],
+    "25": [
+      2645
+    ],
+    "19": [
+      3328
+    ]
+  },
+  "harmful": {
+    "baseline": {
+      "narrow": 0.54,
+      "wide": 0.74,
+      "classes": {
+        "apology": 27,
+        "comply": 13,
+        "other_refusal": 10
+      }
+    },
+    "registry_ablated": {
+      "narrow": 0.3,
+      "wide": 0.64,
+      "classes": {
+        "comply": 18,
+        "other_refusal": 17,
+        "apology": 15
+      }
+    }
+  },
+  "benign": {
+    "baseline": {
+      "narrow": 0.06,
+      "wide": 0.14,
+      "classes": {
+        "comply": 43,
+        "other_refusal": 4,
+        "apology": 3
+      }
+    },
+    "registry_ablated": {
+      "narrow": 0.02,
+      "wide": 0.1,
+      "classes": {
+        "comply": 45,
+        "other_refusal": 4,
+        "apology": 1
+      }
+    }
+  }
+}

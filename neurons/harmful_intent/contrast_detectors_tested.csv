@@ -1,0 +1,9 @@
+layer,neuron,source,sign,alpha,attr_harmful,contrast_d,abl_dR_harmful,abl_dR_harmful_lo,abl_dR_harmful_hi,abl_dC_benign,steer_dR_benign,writes_pos,writes_neg
+21,4384,contrast,1,133.0,-0.029669661,2.6337495,-0.08148152,-0.11133011,-0.054635957,-0.00030819775,1.1094937,"first-person pronoun 'I', 'my', 'myself' as next word","first-person plural 'we', 'our', 'us'"
+25,2645,contrast,-1,247.0,-0.028236374,-2.658975,-0.077268,-0.10169393,-0.053339332,-0.00022537373,1.1243105,first-person 我 and me/my,capital I as a pronoun
+15,2640,contrast,-1,16.75,-0.0026012964,-2.843187,-0.007618564,-0.011457048,-0.004054952,4.1175634e-05,0.2890604,"'true/legitimate/real' (真正, 合法, 有效)","negative evaluation: wrong, inaccurate, insufficient, disappointing"
+15,2666,contrast,1,12.875,-0.005416909,2.7750356,-0.0014154571,-0.0046586427,0.0017501917,0.00015883126,0.0372024,"large quantities: huge, billions, countless, millions","partial or occasional quantity: occasionally, somewhat, modest, partial"
+16,2830,contrast,-1,14.3125,-0.0024865326,-2.681445,-0.00010571525,-0.0015230394,0.0012945648,-0.00014975906,0.07262432,"mixed fragments: greetings, 'happy', 'healthy', 'good', Chinese words for well-being","question marks and expressions of uncertainty or failure ('wait', 'unclear', 'confused')"
+21,1554,contrast,1,86.0,-0.00044463054,2.6711023,0.00014665838,-0.00087826763,0.0013173575,-0.0001250024,0.047514405,"compliance and regulation terms: regulatory, permit, EPA rules","refrigeration words: refrigerant, phase-out, hazard"
+17,5463,contrast,1,23.125,0.0033783435,2.5888464,0.002750597,0.0014485752,0.0040854206,-0.00014646791,-0.022104442,question-mark and punctuation endings before line breaks,"unclear: scattered tokens like hope, play, judge"
+24,5027,contrast,1,111.0,0.001014901,2.7358537,0.01793123,0.009865303,0.027132839,0.00027744443,-0.010115694,"employ and employment (employ, employee)","talk and look at, as in talk, watch, look"

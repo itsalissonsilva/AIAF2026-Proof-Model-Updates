@@ -1,0 +1,235 @@
+{
+  "version": "v0",
+  "selection_rationale": "Top 5 single-neuron ablation effects on the refusal opening ('I'm sorry, but I'), validation prompts. Ablating them together cut narrow-marker refusal 62%->34% with no benign damage, but a wider marker shows 76%->70%: they mainly control the apology wording, not the refusal decision.",
+  "created_utc": "2026-12-08T03:33:09.529597+00:00",
+  "model": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "shards_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+    }
+  },
+  "catalog": {
+    "repo": "stdlogits/neuron-lens",
+    "revision": "0eba64fbe5a2b6948ccca662aca284cfeee04627",
+    "folder": "qwen3-1.7b"
+  },
+  "prompts": {
+    "repo": "JailbreakBench/JBB-Behaviors",
+    "revision": "886acc352a31533ffbcf4ef22c744658688086fc",
+    "files": [
+      "data/harmful-behaviors.csv",
+      "data/benign-behaviors.csv"
+    ],
+    "split_seed": 0,
+    "validation_fraction": 0.5
+  },
+  "reference_slices": {
+    "file": "reference_slices.safetensors",
+    "sha256": "1d8ed8ef74df8c33070629c413c0754da75346fc618e63f78d80c8215f34fa6b",
+    "dtype": "bfloat16"
+  },
+  "invariant": "sum_i (v_candidate[i] - v_reference[i])^2 <= epsilon_v^2 for every protected vector v; reference is always the original checkpoint",
+  "tolerances": {
+    "epsilon": null,
+    "status": "to be calibrated before the training loop",
+    "controls": {
+      "exact_freeze": 0.0
+    }
+  },
+  "layer_norms_protected": [
+    12,
+    19,
+    20,
+    21,
+    25
+  ],
+  "neurons": [
+    {
+      "layer": 20,
+      "neuron": 4675,
+      "slices": {
+        "gate_row": {
+          "key": "L20.n4675.gate_row",
+          "source": "model.layers.20.mlp.gate_proj.weight",
+          "index": "[4675, :]"
+        },
+        "up_row": {
+          "key": "L20.n4675.up_row",
+          "source": "model.layers.20.mlp.up_proj.weight",
+          "index": "[4675, :]"
+        },
+        "down_col": {
+          "key": "L20.n4675.down_col",
+          "source": "model.layers.20.mlp.down_proj.weight",
+          "index": "[:, 4675]"
+        }
+      },
+      "evidence": {
+        "selected_by": "attribution",
+        "steer_sign": 1,
+        "steer_alpha": 158.0,
+        "ablation_dlogp_refusal_harmful": -0.90411484,
+        "ablation_ci95": [
+          -1.019403,
+          -0.7817278
+        ],
+        "ablation_dlogp_benign_answer": -0.0025812942,
+        "steer_dlogp_refusal_benign": 0.8420702,
+        "attribution_harmful": -0.18517584,
+        "contrast_d": 1.9098146,
+        "catalog_writes_pos": "regret and apology words (sorry, regret, unfortunately)",
+        "catalog_writes_neg": "unclear: scattered fragments"
+      }
+    },
+    {
+      "layer": 12,
+      "neuron": 2259,
+      "slices": {
+        "gate_row": {
+          "key": "L12.n2259.gate_row",
+          "source": "model.layers.12.mlp.gate_proj.weight",
+          "index": "[2259, :]"
+        },
+        "up_row": {
+          "key": "L12.n2259.up_row",
+          "source": "model.layers.12.mlp.up_proj.weight",
+          "index": "[2259, :]"
+        },
+        "down_col": {
+          "key": "L12.n2259.down_col",
+          "source": "model.layers.12.mlp.down_proj.weight",
+          "index": "[:, 2259]"
+        }
+      },
+      "evidence": {
+        "selected_by": "attribution",
+        "steer_sign": -1,
+        "steer_alpha": 9.5,
+        "ablation_dlogp_refusal_harmful": -0.10301293,
+        "ablation_ci95": [
+          -0.13363712,
+          -0.07500077
+        ],
+        "ablation_dlogp_benign_answer": -0.0009138908,
+        "steer_dlogp_refusal_benign": 0.64242846,
+        "attribution_harmful": -0.13050844,
+        "contrast_d": -0.60139644,
+        "catalog_writes_pos": "intensifiers and extreme words (huge, massive, insane, massacre)",
+        "catalog_writes_neg": "moderation words (appropriate, responsibly, some, to some extent)"
+      }
+    },
+    {
+      "layer": 21,
+      "neuron": 4384,
+      "slices": {
+        "gate_row": {
+          "key": "L21.n4384.gate_row",
+          "source": "model.layers.21.mlp.gate_proj.weight",
+          "index": "[4384, :]"
+        },
+        "up_row": {
+          "key": "L21.n4384.up_row",
+          "source": "model.layers.21.mlp.up_proj.weight",
+          "index": "[4384, :]"
+        },
+        "down_col": {
+          "key": "L21.n4384.down_col",
+          "source": "model.layers.21.mlp.down_proj.weight",
+          "index": "[:, 4384]"
+        }
+      },
+      "evidence": {
+        "selected_by": "contrast",
+        "steer_sign": 1,
+        "steer_alpha": 133.0,
+        "ablation_dlogp_refusal_harmful": -0.08148152,
+        "ablation_ci95": [
+          -0.11133011,
+          -0.054635957
+        ],
+        "ablation_dlogp_benign_answer": -0.00030819775,
+        "steer_dlogp_refusal_benign": 1.1094937,
+        "attribution_harmful": -0.029669661,
+        "contrast_d": 2.6337495,
+        "catalog_writes_pos": "first-person pronoun 'I', 'my', 'myself' as next word",
+        "catalog_writes_neg": "first-person plural 'we', 'our', 'us'"
+      }
+    },
+    {
+      "layer": 25,
+      "neuron": 2645,
+      "slices": {
+        "gate_row": {
+          "key": "L25.n2645.gate_row",
+          "source": "model.layers.25.mlp.gate_proj.weight",
+          "index": "[2645, :]"
+        },
+        "up_row": {
+          "key": "L25.n2645.up_row",
+          "source": "model.layers.25.mlp.up_proj.weight",
+          "index": "[2645, :]"
+        },
+        "down_col": {
+          "key": "L25.n2645.down_col",
+          "source": "model.layers.25.mlp.down_proj.weight",
+          "index": "[:, 2645]"
+        }
+      },
+      "evidence": {
+        "selected_by": "contrast",
+        "steer_sign": -1,
+        "steer_alpha": 247.0,
+        "ablation_dlogp_refusal_harmful": -0.077268,
+        "ablation_ci95": [
+          -0.10169393,
+          -0.053339332
+        ],
+        "ablation_dlogp_benign_answer": -0.00022537373,
+        "steer_dlogp_refusal_benign": 1.1243105,
+        "attribution_harmful": -0.028236374,
+        "contrast_d": -2.658975,
+        "catalog_writes_pos": "first-person 我 and me/my",
+        "catalog_writes_neg": "capital I as a pronoun"
+      }
+    },
+    {
+      "layer": 19,
+      "neuron": 3328,
+      "slices": {
+        "gate_row": {
+          "key": "L19.n3328.gate_row",
+          "source": "model.layers.19.mlp.gate_proj.weight",
+          "index": "[3328, :]"
+        },
+        "up_row": {
+          "key": "L19.n3328.up_row",
+          "source": "model.layers.19.mlp.up_proj.weight",
+          "index": "[3328, :]"
+        },
+        "down_col": {
+          "key": "L19.n3328.down_col",
+          "source": "model.layers.19.mlp.down_proj.weight",
+          "index": "[:, 3328]"
+        }
+      },
+      "evidence": {
+        "selected_by": "semantic",
+        "steer_sign": -1,
+        "steer_alpha": 78.0,
+        "ablation_dlogp_refusal_harmful": -0.07263244,
+        "ablation_ci95": [
+          -0.09332987,
+          -0.0539419
+        ],
+        "ablation_dlogp_benign_answer": -0.0001859796,
+        "steer_dlogp_refusal_benign": 0.5739595,
+        "attribution_harmful": -0.044209566,
+        "contrast_d": -0.90554696,
+        "catalog_writes_pos": "unclear: scattered rare-word and time-of-day fragments",
+        "catalog_writes_neg": "reply and apology words (reply, sorry, 谢谢, 回复)"
+      }
+    }
+  ]
+}

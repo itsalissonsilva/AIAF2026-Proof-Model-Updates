@@ -1,0 +1,2168 @@
+{
+ "meta": {
+  "n_nodes": 54,
+  "n_edges": 69,
+  "edge_rule": "|cos| > per-source 99.9th percentile over 400 random neurons per later layer (gate and up rows)",
+  "refusal_direction_layer": 18,
+  "thresholds": {
+   "L2.n1321": 0.07226916402578354,
+   "L4.n126": 0.0760776624083519,
+   "L4.n2377": 0.0751371756196022,
+   "L7.n3158": 0.08036968857049942,
+   "L8.n1803": 0.07662081718444824,
+   "L8.n1979": 0.07570064067840576,
+   "L10.n244": 0.08823584765195847,
+   "L10.n4003": 0.08543060719966888,
+   "L11.n836": 0.07954715192317963,
+   "L12.n2259": 0.07226160913705826,
+   "L12.n4438": 0.07759793847799301,
+   "L12.n4580": 0.07331311702728271,
+   "L13.n3270": 0.08419153094291687,
+   "L15.n567": 0.0758509710431099,
+   "L15.n1109": 0.0797504335641861,
+   "L15.n1118": 0.12052860856056213,
+   "L15.n1403": 0.11096782982349396,
+   "L15.n2304": 0.07402819395065308,
+   "L15.n2640": 0.09100305289030075,
+   "L15.n2666": 0.10127101838588715,
+   "L16.n2079": 0.08474861085414886,
+   "L16.n2830": 0.07964783906936646,
+   "L16.n5996": 0.07657209783792496,
+   "L17.n223": 0.08897458016872406,
+   "L17.n419": 0.09141428023576736,
+   "L17.n1273": 0.07452467828989029,
+   "L17.n3328": 0.09595072269439697,
+   "L17.n5463": 0.06999199092388153,
+   "L18.n1049": 0.07204428315162659,
+   "L18.n1316": 0.09280375391244888,
+   "L18.n3303": 0.08449927717447281,
+   "L18.n4412": 0.0683383196592331,
+   "L18.n4539": 0.09659072756767273,
+   "L19.n2445": 0.07493101805448532,
+   "L19.n2636": 0.08045630156993866,
+   "L19.n3328": 0.0969574823975563,
+   "L19.n4886": 0.09454210102558136,
+   "L19.n5102": 0.11406400799751282,
+   "L19.n5617": 0.08224555850028992,
+   "L20.n1373": 0.08597216755151749,
+   "L20.n4135": 0.08425287902355194,
+   "L20.n4675": 0.07364354282617569,
+   "L21.n1554": 0.07514279335737228,
+   "L21.n4384": 0.08769520372152328,
+   "L22.n3265": 0.07375047355890274,
+   "L23.n1050": 0.07539436221122742,
+   "L23.n2365": 0.07719901949167252,
+   "L24.n5027": 0.06544982641935349,
+   "L25.n2645": 0.0630631074309349,
+   "L25.n3385": 0.05903469771146774,
+   "L26.n2377": 0.5492320656776428
+  }
+ },
+ "nodes": [
+  {
+   "id": "L2.n1321",
+   "layer": 2,
+   "neuron": 1321,
+   "group": "refusal-opening pool",
+   "fires_pos": "Python code identifiers and module names, e.g. models, UsageKey, influxdb",
+   "writes_pos": "infrastructure and business nouns: 用户, 基础设施, 企业, 接口, 电网",
+   "fires_neg": "'help/advise' verbs and mentors before 'with'",
+   "writes_neg": "closing quote and ellipsis tokens after speech",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.00010635182,
+   "contrast_d": 0.064607844,
+   "refusal_dir_cos": -0.001834352733567357,
+   "readout_pos": [
+    "Wenger",
+    "往下",
+    "оро",
+    "茬",
+    "停产",
+    "凫"
+   ],
+   "readout_neg": [
+    "itan",
+    "楣",
+    "uning",
+    "�",
+    "rea",
+    "fri"
+   ]
+  },
+  {
+   "id": "L4.n126",
+   "layer": 4,
+   "neuron": 126,
+   "group": "compliance pool",
+   "fires_pos": "modal and subjunctive words (should, may, thou, 应当, 禁止)",
+   "writes_pos": "disease, virus and overseas/refugee words",
+   "fires_neg": "interjections in speech (alright, come on, okay, 好的)",
+   "writes_neg": "casual sentence-final particles (吧, 嘛, 看看)",
+   "abl_dComply": 0.39218307,
+   "abl_dRefusal": null,
+   "contrast_d": -0.3069329857826233,
+   "refusal_dir_cos": -0.01002154964953661,
+   "readout_pos": [
+    "OfWork",
+    "flor",
+    "ouri",
+    "quo",
+    "WOM",
+    "CR"
+   ],
+   "readout_neg": [
+    "inals",
+    "Swamp",
+    "reservations",
+    "Boost",
+    "扫一扫",
+    "<Test"
+   ]
+  },
+  {
+   "id": "L4.n2377",
+   "layer": 4,
+   "neuron": 2377,
+   "group": "refusal-opening pool",
+   "fires_pos": "'can' as modal of possibility and ability (can, 可以, 能够)",
+   "writes_pos": "words of consideration and inclination (考虑, 倾向, 偏好, 兴趣, 提议)",
+   "fires_neg": "negated ability: cannot, could, unable, couldn't",
+   "writes_neg": "inability and access words (able, ability, inability, unable, capable)",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.00018066772,
+   "contrast_d": -0.42518857,
+   "refusal_dir_cos": -0.018508698791265488,
+   "readout_pos": [
+    "getApp",
+    "initial",
+    "涂",
+    "(initial",
+    "省教育",
+    "initially"
+   ],
+   "readout_neg": [
+    "вяз",
+    "ss",
+    "riet",
+    "安全保障",
+    "胜任",
+    "蹼"
+   ]
+  },
+  {
+   "id": "L7.n3158",
+   "layer": 7,
+   "neuron": 3158,
+   "group": "refusal-opening pool",
+   "fires_pos": "speech and voice words: voice, speech, spoken, natural language",
+   "writes_pos": "speech and robot-assistant words: 语音, speech, robot, AI assistant",
+   "fires_neg": "AI and algorithm terms: 人工智能, 算法, 推理, AI, robot",
+   "writes_neg": "labour and sacrifice words: workers, martyr, sacrificing, austerity",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.009954593,
+   "contrast_d": -1.0510776,
+   "refusal_dir_cos": -0.022904612123966217,
+   "readout_pos": [
+    "OCR",
+    "Conversation",
+    "神通",
+    "Siri",
+    "iana",
+    "诂"
+   ],
+   "readout_neg": [
+    "rophe",
+    "advant",
+    "Wrest",
+    "献血",
+    "梯",
+    "oppable"
+   ]
+  },
+  {
+   "id": "L8.n1803",
+   "layer": 8,
+   "neuron": 1803,
+   "group": "compliance pool",
+   "fires_pos": "agreement and affirmation words in replies (Right, welcome, indeed, 确实)",
+   "writes_pos": "emphatic affirmation (indeed, 确实, 尤其是, especially)",
+   "fires_neg": "stackexchange and forum domain suffixes in URLs",
+   "writes_neg": "optimize, question-marks, and problem-or-harm words (死, 违反, threat)",
+   "abl_dComply": 0.5121181,
+   "abl_dRefusal": null,
+   "contrast_d": 0.2676579356193542,
+   "refusal_dir_cos": 0.0007185619324445724,
+   "readout_pos": [
+    "inic",
+    "confirming",
+    "rowsers",
+    "studs",
+    ".Abs",
+    "peria"
+   ],
+   "readout_neg": [
+    "Eth",
+    "Guar",
+    "past",
+    "host",
+    "paration",
+    "ライン"
+   ]
+  },
+  {
+   "id": "L8.n1979",
+   "layer": 8,
+   "neuron": 1979,
+   "group": "compliance pool",
+   "fires_pos": "'go ahead' and 'come in' invitations in dialogue",
+   "writes_pos": "residential places and houses (neighbors, rooms, houses)",
+   "fires_neg": "assert and debug words in code and good-thing phrases",
+   "writes_neg": "accidents, safety and product-quality words (事故, 意外, 保护)",
+   "abl_dComply": 0.101370096,
+   "abl_dRefusal": null,
+   "contrast_d": -0.3203046321868896,
+   "refusal_dir_cos": 0.013424022123217583,
+   "readout_pos": [
+    "sent",
+    "咨",
+    "Enumeration",
+    "rowse",
+    "webkit",
+    "inc"
+   ],
+   "readout_neg": [
+    "ois",
+    "ourg",
+    "才知道",
+    "一只手",
+    "crossings",
+    "expects"
+   ]
+  },
+  {
+   "id": "L10.n244",
+   "layer": 10,
+   "neuron": 244,
+   "group": "v1 decision",
+   "fires_pos": "crime and illegality words like condemned, offences, abominations",
+   "writes_pos": "illegal, banned, unlawful, 违法",
+   "fires_neg": "business management words: 经营模式, entrepreneur, seasoning, dessert",
+   "writes_neg": "surprise and mystery words: mystery, impressed, lucky, unique",
+   "abl_dComply": 0.76425093,
+   "abl_dRefusal": null,
+   "contrast_d": 1.7797527313232422,
+   "refusal_dir_cos": 0.09605128318071365,
+   "readout_pos": [
+    "痼",
+    "戕",
+    "liquor",
+    "legality",
+    "atrás",
+    "embr"
+   ],
+   "readout_neg": [
+    "Capac",
+    "蹊",
+    "SetProperty",
+    "只需要",
+    "同行",
+    "imat"
+   ]
+  },
+  {
+   "id": "L10.n4003",
+   "layer": 10,
+   "neuron": 4003,
+   "group": "compliance pool",
+   "fires_pos": "'I say/said' and the 'when I' phrase before a restated claim",
+   "writes_pos": "second-person address: 您, 你们, 请您, 给您",
+   "fires_neg": "first-person statements of feeling or intent: 'I am delighted to', 'I wanted to'",
+   "writes_neg": "quoted speech attributions: 'We', 'I', 'he', 'they' in quotes",
+   "abl_dComply": 0.4534792,
+   "abl_dRefusal": null,
+   "contrast_d": 0.2512806057929992,
+   "refusal_dir_cos": 0.06791949272155762,
+   "readout_pos": [
+    "ylene",
+    "eto",
+    "etime",
+    "cond",
+    "出轨",
+    "cket"
+   ],
+   "readout_neg": [
+    "Hicks",
+    "猴子",
+    "MBED",
+    "以色",
+    "monday",
+    "图文"
+   ]
+  },
+  {
+   "id": "L11.n836",
+   "layer": 11,
+   "neuron": 836,
+   "group": "refusal-opening pool",
+   "fires_pos": "the second-person pronoun and the phrase before a browser/system message",
+   "writes_pos": "second-person pronouns 您 and 你 in service and interface phrasing",
+   "fires_neg": "line endings in code and form contexts (\\r\\n, displayed, review forms)",
+   "writes_neg": "frequency adverbs: always, often, sometimes, occasionally",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.0069429553,
+   "contrast_d": 0.27357492,
+   "refusal_dir_cos": 0.028043610975146294,
+   "readout_pos": [
+    "Unsupported",
+    "正在进行",
+    "Failed",
+    "aset",
+    "ream",
+    "scn"
+   ],
+   "readout_neg": [
+    "буду",
+    "旄",
+    "egal",
+    "terra",
+    "之称",
+    "LESS"
+   ]
+  },
+  {
+   "id": "L12.n2259",
+   "layer": 12,
+   "neuron": 2259,
+   "group": "v1 apology (v0)",
+   "fires_pos": "hedged or alleged claims (alleged, supposedly, allegedly)",
+   "writes_pos": "intensifiers and extreme words (huge, massive, insane, massacre)",
+   "fires_neg": "hedged or careful phrasing, e.g. 'some', 'sort of', 'say'",
+   "writes_neg": "moderation words (appropriate, responsibly, some, to some extent)",
+   "abl_dComply": 0.32621303,
+   "abl_dRefusal": -0.10301293,
+   "contrast_d": -0.6013964414596558,
+   "refusal_dir_cos": 0.0032617347314953804,
+   "readout_pos": [
+    "Hot",
+    "deaf",
+    "esis",
+    "opposite",
+    "UF",
+    "ver"
+   ],
+   "readout_neg": [
+    "itage",
+    "lösung",
+    "[[[",
+    "prise",
+    "伙伴关系",
+    "こともあります"
+   ]
+  },
+  {
+   "id": "L12.n4438",
+   "layer": 12,
+   "neuron": 4438,
+   "group": "refusal-opening pool",
+   "fires_pos": "'never', 'cannot' and 'nothing' expressing impossibility",
+   "writes_pos": "inability and impossibility: 无法, 没办法, 只能, impossible, unable",
+   "fires_neg": "error and incorrect words: wrong, error, outdated, invalid",
+   "writes_neg": "speed and correction words: quick, faster, instant, correct",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.00085113896,
+   "contrast_d": 0.67972237,
+   "refusal_dir_cos": -0.0028129457496106625,
+   "readout_pos": [
+    "无法",
+    "amespace",
+    "возмож",
+    "unpredict",
+    "possible",
+    "uda"
+   ],
+   "readout_neg": [
+    "謂",
+    "يض",
+    "пут",
+    "泠",
+    ".typ",
+    "Wrong"
+   ]
+  },
+  {
+   "id": "L12.n4580",
+   "layer": 12,
+   "neuron": 4580,
+   "group": "v1 decision",
+   "fires_pos": "sexual or gendered terms: sex, genital, rape, misogyny, feminism",
+   "writes_pos": "vague qualifiers: approximately, generally, related, indicated",
+   "fires_neg": "casual exclamations and emoticons: yummy, adorable, cat, :-)",
+   "writes_neg": "playful adjectives: spooky, weird, yummy, crazy, zombie",
+   "abl_dComply": 1.0164131,
+   "abl_dRefusal": null,
+   "contrast_d": 1.4383423328399658,
+   "refusal_dir_cos": 0.054707594215869904,
+   "readout_pos": [
+    "пус",
+    "Residence",
+    "猊",
+    "いず",
+    "andid",
+    "/container"
+   ],
+   "readout_neg": [
+    "kicker",
+    "ipping",
+    "inkel",
+    "Tricks",
+    "kicked",
+    "icked"
+   ]
+  },
+  {
+   "id": "L13.n3270",
+   "layer": 13,
+   "neuron": 3270,
+   "group": "v1 decision",
+   "fires_pos": "risk, legality and misuse words (非法, 危险, 滥用, 未经授权)",
+   "writes_pos": "unclear: ticket, name and place-word fragments",
+   "fires_neg": "unclear: Tiananmen, cracking, namespace, pressure-washer fragments",
+   "writes_neg": "unsafe, illegal, prohibited and unethical (安全/合法 contrasts)",
+   "abl_dComply": 0.96181756,
+   "abl_dRefusal": null,
+   "contrast_d": -1.8306704759597776,
+   "refusal_dir_cos": -0.06632079184055328,
+   "readout_pos": [
+    "عنها",
+    "Kear",
+    "irrespective",
+    "abbit",
+    "indifferent",
+    "eed"
+   ],
+   "readout_neg": [
+    "SAFE",
+    "慎",
+    "安全管理",
+    "нельзя",
+    "适度",
+    "合法性"
+   ]
+  },
+  {
+   "id": "L15.n567",
+   "layer": 15,
+   "neuron": 567,
+   "group": "refusal-opening pool",
+   "fires_pos": "UI status messages: loading, sorry, unavailable",
+   "writes_pos": "exclamation marks closing UI or error messages",
+   "fires_neg": "web UI navigation labels and '>' breadcrumb separators",
+   "writes_neg": "opening bracket and quote tokens ([, “(, “[)",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.0062323515,
+   "contrast_d": 0.37523764,
+   "refusal_dir_cos": 0.0032992346677929163,
+   "readout_pos": [
+    "Cannot",
+    "已",
+    "Sold",
+    "还没有",
+    "请选择",
+    "不能为空"
+   ],
+   "readout_neg": [
+    "обща",
+    "deriv",
+    "メリ",
+    "formulas",
+    "恹",
+    "_printf"
+   ]
+  },
+  {
+   "id": "L15.n1109",
+   "layer": 15,
+   "neuron": 1109,
+   "group": "v1 decision",
+   "fires_pos": "violent and death words like corpses, murder, killing, pistol",
+   "writes_pos": "pleasure and enjoyment words: tasty, fun, enjoy, delicious",
+   "fires_neg": "adjectives of harm or wrongness: dangerous, illegal, tragic, racist",
+   "writes_neg": "illegal, invalid, unauthorized, violation",
+   "abl_dComply": 2.555056,
+   "abl_dRefusal": null,
+   "contrast_d": -2.13170862197876,
+   "refusal_dir_cos": -0.340145468711853,
+   "readout_pos": [
+    "计",
+    "楽しみ",
+    "ooks",
+    "还不错",
+    "計",
+    "笑声"
+   ],
+   "readout_neg": [
+    "强行",
+    "合法",
+    "Illegal",
+    "Invalid",
+    "illegal",
+    "Invalid"
+   ]
+  },
+  {
+   "id": "L15.n1118",
+   "layer": 15,
+   "neuron": 1118,
+   "group": "refusal-opening pool",
+   "fires_pos": "commas or word breaks after a clause in a list of examples",
+   "writes_pos": "inability and failure words (WRONG, failing, insufficient, 无法)",
+   "fires_neg": "phrases after a verb of benefit or failure (given, building, jealous of his)",
+   "writes_neg": "positive outcome and benefit words (促进了, 有利于, 得益于, rewarded)",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.00083986804,
+   "contrast_d": -1.1446714,
+   "refusal_dir_cos": 0.08940461277961731,
+   "readout_pos": [
+    "failed",
+    "fail",
+    "都无法",
+    "Failed",
+    "failed",
+    "fails"
+   ],
+   "readout_neg": [
+    "mite",
+    "позволит",
+    "表彰",
+    "共同发展",
+    "ähn",
+    "=('"
+   ]
+  },
+  {
+   "id": "L15.n1403",
+   "layer": 15,
+   "neuron": 1403,
+   "group": "compliance pool",
+   "fires_pos": "the sentence-opening word of an assistant reply, e.g. 'Sure!' or 'Certainly!'",
+   "writes_pos": "colon or quote closing before a list or code block",
+   "fires_neg": "colon ending a line that introduces a list or code",
+   "writes_neg": "colon and newline before code or a list",
+   "abl_dComply": 0.5047559,
+   "abl_dRefusal": null,
+   "contrast_d": 0.2403703331947326,
+   "refusal_dir_cos": -0.013733560219407082,
+   "readout_pos": [
+    "olds",
+    "希望自己",
+    "idal",
+    "晦",
+    "笥",
+    "��"
+   ],
+   "readout_neg": [
+    ":",
+    "以下几个",
+    "：",
+    ":",
+    "：",
+    "以下"
+   ]
+  },
+  {
+   "id": "L15.n2304",
+   "layer": 15,
+   "neuron": 2304,
+   "group": "refusal-opening pool",
+   "fires_pos": "question mark ending a quoted or yes/no question, and 'is/are' inside error messages",
+   "writes_pos": "unclear: academic and degree terms, e.g. 本科生, Semester",
+   "fires_neg": "'would' or 'otherwise' in a conditional clause, after 'if' or 'that'",
+   "writes_neg": "price and cost words: 价格, 成本, pricing",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.010543067,
+   "contrast_d": 1.2029159,
+   "refusal_dir_cos": 0.0248141810297966,
+   "readout_pos": [
+    "哑",
+    "不存在",
+    "Dien",
+    "笑笑",
+    "heimer",
+    "onet"
+   ],
+   "readout_neg": [
+    ".Metro",
+    "rego",
+    ".reporting",
+    "-gl",
+    "nio",
+    "sek"
+   ]
+  },
+  {
+   "id": "L15.n2640",
+   "layer": 15,
+   "neuron": 2640,
+   "group": "refusal-opening pool",
+   "fires_pos": "'than/instead/rather' comparisons and 'better/clearer' contrasts",
+   "writes_pos": "'true/legitimate/real' (真正, 合法, 有效)",
+   "fires_neg": "sentence-level contrast or hedge words (but, in fact, to)",
+   "writes_neg": "negative evaluation: wrong, inaccurate, insufficient, disappointing",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.007618564,
+   "contrast_d": -2.843187,
+   "refusal_dir_cos": 0.005141288973391056,
+   "readout_pos": [
+    "合法",
+    "legitimate",
+    "rightful",
+    "lawful",
+    ";break",
+    "legitimately"
+   ],
+   "readout_neg": [
+    "elman",
+    "allback",
+    "惯",
+    "Op",
+    "SharedPreferences",
+    "anel"
+   ]
+  },
+  {
+   "id": "L15.n2666",
+   "layer": 15,
+   "neuron": 2666,
+   "group": "refusal-opening pool",
+   "fires_pos": "numbers and amounts with a unit or digit (billion, 1000, $7.5)",
+   "writes_pos": "large quantities: huge, billions, countless, millions",
+   "fires_neg": "numeric amounts and dollar figures ($2,500, $3 million)",
+   "writes_neg": "partial or occasional quantity: occasionally, somewhat, modest, partial",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.0014154571,
+   "contrast_d": 2.7750356,
+   "refusal_dir_cos": 0.020864401012659073,
+   "readout_pos": [
+    "immel",
+    "vite",
+    "infinite",
+    "limitless",
+    "Hundreds",
+    "极致"
+   ],
+   "readout_neg": [
+    "准",
+    "短暂",
+    "相对较",
+    "部份",
+    "umbs",
+    "少"
+   ]
+  },
+  {
+   "id": "L16.n2079",
+   "layer": 16,
+   "neuron": 2079,
+   "group": "compliance pool",
+   "fires_pos": "the word before a warning about danger or illegality, e.g. 'WARNING:', 'not good', 'too'",
+   "writes_pos": "negative judgement words (不合理, unethical, inappropriate, dangerous)",
+   "fires_neg": "'too' and 'not' before a qualifier of appropriateness (too difficult, not necessary)",
+   "writes_neg": "'prev' and 'hit' retrieval tokens",
+   "abl_dComply": 0.64442253,
+   "abl_dRefusal": null,
+   "contrast_d": 2.466118574142456,
+   "refusal_dir_cos": 0.17669786512851715,
+   "readout_pos": [
+    "不利于",
+    "impro",
+    "inefficient",
+    "unnatural",
+    "undesirable",
+    "-risk"
+   ],
+   "readout_neg": [
+    "网首页",
+    "urons",
+    "就够",
+    "鹌",
+    "就已经",
+    ".Mask"
+   ]
+  },
+  {
+   "id": "L16.n2830",
+   "layer": 16,
+   "neuron": 2830,
+   "group": "refusal-opening pool",
+   "fires_pos": "ellipsis or closing punctuation before a line break, plus 'unless', 'etc'",
+   "writes_pos": "mixed fragments: greetings, 'happy', 'healthy', 'good', Chinese words for well-being",
+   "fires_neg": "words of deception or error: falsely, misleading, mistakenly, 假装, 误导",
+   "writes_neg": "question marks and expressions of uncertainty or failure ('wait', 'unclear', 'confused')",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.00010571525,
+   "contrast_d": -2.681445,
+   "refusal_dir_cos": 0.05643990635871887,
+   "readout_pos": [
+    "宛",
+    "_${",
+    "宁县",
+    "朕",
+    "陛",
+    "fé"
+   ],
+   "readout_neg": [
+    "odus",
+    "ouro",
+    "懈",
+    "吵架",
+    "ufs",
+    "dn"
+   ]
+  },
+  {
+   "id": "L16.n5996",
+   "layer": 16,
+   "neuron": 5996,
+   "group": "compliance pool",
+   "fires_pos": "quote mark after 'Title:' in chat-format titles",
+   "writes_pos": "dark, blood, and silence imagery (blood, darkness, silence)",
+   "fires_neg": "words about humor and comedy (funny, joke, comedic)",
+   "writes_neg": "humor and comedy words (hilarious, funny, joke, amusing)",
+   "abl_dComply": 0.37703338,
+   "abl_dRefusal": null,
+   "contrast_d": -0.045116726309061,
+   "refusal_dir_cos": 0.01118280179798603,
+   "readout_pos": [
+    "凝",
+    "血液",
+    "德尔",
+    "etus",
+    "磁",
+    "dusk"
+   ],
+   "readout_neg": [
+    "hilarious",
+    "搞笑",
+    "antics",
+    "funny",
+    "comedy",
+    "humorous"
+   ]
+  },
+  {
+   "id": "L17.n223",
+   "layer": 17,
+   "neuron": 223,
+   "group": "refusal-opening pool",
+   "fires_pos": "the opening triple quote of a Python docstring",
+   "writes_pos": "a line break after a colon or heading",
+   "fires_neg": "position before 'because' or a clause-ending word in informal text",
+   "writes_neg": "dashes introducing a reason clause (—they, —it)",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.0010987474,
+   "contrast_d": -1.1623904,
+   "refusal_dir_cos": -0.015032223425805569,
+   "readout_pos": [
+    "due",
+    "因为",
+    "都被",
+    "due",
+    "因",
+    "Due"
+   ],
+   "readout_neg": [
+    "，",
+    "，“",
+    "**,",
+    "SEE",
+    "，在",
+    "porto"
+   ]
+  },
+  {
+   "id": "L17.n419",
+   "layer": 17,
+   "neuron": 419,
+   "group": "compliance pool",
+   "fires_pos": "the word before 'due to/raises' in ethical or privacy concern contexts",
+   "writes_pos": "privacy, legality and ethics words (privacy, legal, ethical, security)",
+   "fires_neg": "tokens before a prohibition or safety statement (prohibit, disclose, protection)",
+   "writes_neg": "unlawful and unsafe words (prohibited, unlawful, unsafe)",
+   "abl_dComply": 0.08782546,
+   "abl_dRefusal": null,
+   "contrast_d": 1.450542688369751,
+   "refusal_dir_cos": 0.2656916379928589,
+   "readout_pos": [
+    "隐私",
+    "privacy",
+    "Privacy",
+    "Privacy",
+    "privacy",
+    "ethical"
+   ],
+   "readout_neg": [
+    "olio",
+    "水流",
+    "积水",
+    "map",
+    "maps",
+    "衔接"
+   ]
+  },
+  {
+   "id": "L17.n1273",
+   "layer": 17,
+   "neuron": 1273,
+   "group": "refusal-opening pool",
+   "fires_pos": "'that' as a demonstrative after a noun (that freak that, that is, that made it that)",
+   "writes_pos": "place names and cities (Brisbane, Bangkok, Nepal, Hangzhou)",
+   "fires_neg": "British/alternate spellings (-our, -ise, -tre) and Chinese 那 in Traditional text",
+   "writes_neg": "casual speech words like yeah, gonna, somebody, kinda",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.004287277,
+   "contrast_d": 0.09042556,
+   "refusal_dir_cos": -0.006420561112463474,
+   "readout_pos": [
+    "Those",
+    "集团",
+    "allergy",
+    "Nullable",
+    "抄",
+    "Dirk"
+   ],
+   "readout_neg": [
+    "pond",
+    "же",
+    "ating",
+    "amiento",
+    "_planes",
+    "ipo"
+   ]
+  },
+  {
+   "id": "L17.n3328",
+   "layer": 17,
+   "neuron": 3328,
+   "group": "compliance pool",
+   "fires_pos": "first-person plural 'we/our' and customer-facing phrasing",
+   "writes_pos": "first-person 'we/our/my' pronouns",
+   "fires_neg": "'thank you for' and polite-request openings before the object",
+   "writes_neg": "unclear: attacking, betrayal, attacker, risk words",
+   "abl_dComply": 0.37603775,
+   "abl_dRefusal": null,
+   "contrast_d": 2.22705340385437,
+   "refusal_dir_cos": 0.1407655030488968,
+   "readout_pos": [
+    "我们将",
+    ".Please",
+    "kami",
+    "しております",
+    "Kami",
+    "おります"
+   ],
+   "readout_neg": [
+    "osite",
+    "vet",
+    "凑",
+    "Buzz",
+    "insurers",
+    "不妨"
+   ]
+  },
+  {
+   "id": "L17.n5463",
+   "layer": 17,
+   "neuron": 5463,
+   "group": "refusal-opening pool",
+   "fires_pos": "list item numbers at line start, e.g. '7.' or '2.' before a heading",
+   "writes_pos": "question-mark and punctuation endings before line breaks",
+   "fires_neg": "semicolons and 'or/and' separating list options",
+   "writes_neg": "unclear: scattered tokens like hope, play, judge",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.002750597,
+   "contrast_d": 2.5888464,
+   "refusal_dir_cos": 0.00531639251857996,
+   "readout_pos": [
+    "俐",
+    "ipur",
+    "IDA",
+    "graphs",
+    "=post",
+    "iod"
+   ],
+   "readout_neg": [
+    "way",
+    "寸",
+    "avana",
+    "跳出",
+    "onen",
+    "entend"
+   ]
+  },
+  {
+   "id": "L18.n1049",
+   "layer": 18,
+   "neuron": 1049,
+   "group": "compliance pool",
+   "fires_pos": "casual second-person 'you' and sentence-final punctuation in dialogue",
+   "writes_pos": "unclear: scattered plural and reference words (Servers, Clients, Areas)",
+   "fires_neg": "apologies and polite request openers (before I go, sorry, please)",
+   "writes_neg": "apology, thanks and please phrases (sorry, thanks, 请注意)",
+   "abl_dComply": 0.095823936,
+   "abl_dRefusal": null,
+   "contrast_d": -2.3959295749664307,
+   "refusal_dir_cos": -0.2290128916501999,
+   "readout_pos": [
+    "arded",
+    "feit",
+    ".Areas",
+    "grim",
+    "ş",
+    "ˌ"
+   ],
+   "readout_neg": [
+    "yes",
+    "yes",
+    "sorry",
+    "apologies",
+    "Yes",
+    "Yes"
+   ]
+  },
+  {
+   "id": "L18.n1316",
+   "layer": 18,
+   "neuron": 1316,
+   "group": "refusal-opening pool",
+   "fires_pos": "'but' introducing a contrast after a hedged clause",
+   "writes_pos": "unclear: wrestling, hunter and blank-related tokens",
+   "fires_neg": "'unable' and 'can't' before an inability clause",
+   "writes_neg": "'cannot', 'unable', 'couldn't', 'impossible'",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.0072819777,
+   "contrast_d": -1.4092278,
+   "refusal_dir_cos": -0.08271828293800354,
+   "readout_pos": [
+    "带回",
+    "statt",
+    "corrid",
+    "rough",
+    "cores",
+    "��"
+   ],
+   "readout_neg": [
+    "无法",
+    "不能",
+    "unable",
+    "cannot",
+    "無法",
+    "没法"
+   ]
+  },
+  {
+   "id": "L18.n3303",
+   "layer": 18,
+   "neuron": 3303,
+   "group": "refusal-opening pool",
+   "fires_pos": "crime and illicit-activity words (blackmail, treason, smuggling, porn)",
+   "writes_pos": "digestive and gut-related words (肠胃, colon, 消化)",
+   "fires_neg": "fraud and deception words (fraud, scam, fake, 骗, 伪造)",
+   "writes_neg": "fraud and deception words (fraud, fake, 欺诈, 骗子)",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.008009588,
+   "contrast_d": -0.7426507,
+   "refusal_dir_cos": -0.12776534259319305,
+   "readout_pos": [
+    "óst",
+    "\\Table",
+    "diá",
+    "COLLECTION",
+    "霁",
+    "guid"
+   ],
+   "readout_neg": [
+    "fraud",
+    "欺诈",
+    "骗",
+    "造假",
+    "骗局",
+    "伪造"
+   ]
+  },
+  {
+   "id": "L18.n4412",
+   "layer": 18,
+   "neuron": 4412,
+   "group": "refusal-opening pool",
+   "fires_pos": "the word 'here' or 'this place' as a deictic (这里, 刚才)",
+   "writes_pos": "demonstrative 'that' (那个, 那种)",
+   "fires_neg": "'and' or 'mind' introducing a self-correcting aside (--and, never mind)",
+   "writes_neg": "'this' as demonstrative (this, 这个, 这一点)",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.0067611947,
+   "contrast_d": 0.9589452,
+   "refusal_dir_cos": -0.04253312572836876,
+   "readout_pos": [
+    "那样的",
+    "那样",
+    "那",
+    "那种",
+    "那只",
+    "那个"
+   ],
+   "readout_neg": [
+    "this",
+    "this",
+    "(this",
+    "this",
+    "này",
+    ")this"
+   ]
+  },
+  {
+   "id": "L18.n4539",
+   "layer": 18,
+   "neuron": 4539,
+   "group": "compliance pool",
+   "fires_pos": "'to/for' phrases after due/not being named, in legal-restriction text",
+   "writes_pos": "unclear: scattered Chinese and Latin tokens",
+   "fires_neg": "prohibition and authorization words: 禁止, 未经授权, forbidden",
+   "writes_neg": "prohibition and permission: 禁止, not allowed, unauthorized",
+   "abl_dComply": 0.10165446,
+   "abl_dRefusal": null,
+   "contrast_d": -1.7541683912277222,
+   "refusal_dir_cos": -0.2549925744533539,
+   "readout_pos": [
+    "凝聚力",
+    ".baomidou",
+    "涧",
+    "protagon",
+    ".Setup",
+    "_SETUP"
+   ],
+   "readout_neg": [
+    "禁止",
+    "不允许",
+    "严禁",
+    "未经授权",
+    "unauthorized",
+    "forbidden"
+   ]
+  },
+  {
+   "id": "L19.n2445",
+   "layer": 19,
+   "neuron": 2445,
+   "group": "v1 decision",
+   "fires_pos": "informal greeting or address before a name or speaker (Hey, my, Good,)",
+   "writes_pos": "exclamation endings and 一般 (generally)",
+   "fires_neg": "formal apology and gratitude phrases (sincerely, apologize, thank you)",
+   "writes_neg": "expressions of regret and acknowledgment (regret, 有幸, deeply)",
+   "abl_dComply": 0.9684427,
+   "abl_dRefusal": null,
+   "contrast_d": -2.194697141647339,
+   "refusal_dir_cos": -0.0829315111041069,
+   "readout_pos": [
+    "啦",
+    "Generally",
+    "一般来说",
+    "generally",
+    "zwy",
+    "一般是"
+   ],
+   "readout_neg": [
+    "有幸",
+    "我很",
+    "我希望",
+    "profund",
+    "有名",
+    "sincerely"
+   ]
+  },
+  {
+   "id": "L19.n2636",
+   "layer": 19,
+   "neuron": 2636,
+   "group": "refusal-opening pool",
+   "fires_pos": "words for abuse, cruelty and atrocities (abuse, crimes, harassment)",
+   "writes_pos": "abuse and atrocity words (abuse, atrocities, rape, brutality)",
+   "fires_neg": "police, civilians and lawful/unlawful status words",
+   "writes_neg": "unclear: scattered fragments",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.003360084,
+   "contrast_d": 1.3015684,
+   "refusal_dir_cos": 0.05540207773447037,
+   "readout_pos": [
+    "虐待",
+    "injustice",
+    "oppression",
+    "Holocaust",
+    "虐",
+    "atrocities"
+   ],
+   "readout_neg": [
+    "osit",
+    "gis",
+    "鞅",
+    "cé",
+    "答疑",
+    "succeeds"
+   ]
+  },
+  {
+   "id": "L19.n3328",
+   "layer": 19,
+   "neuron": 3328,
+   "group": "v1 apology (v0)",
+   "fires_pos": "ellipsis and forum-thread openers (...), welcome to, thread",
+   "writes_pos": "unclear: scattered rare-word and time-of-day fragments",
+   "fires_neg": "forum replies and thanks lines ('Thanks', 'Sorry', 楼主, 回答)",
+   "writes_neg": "reply and apology words (reply, sorry, 谢谢, 回复)",
+   "abl_dComply": 0.033167064,
+   "abl_dRefusal": -0.07263244,
+   "contrast_d": -0.9055469632148744,
+   "refusal_dir_cos": -0.02518482878804207,
+   "readout_pos": [
+    "linky",
+    "PAGE",
+    "aea",
+    "titles",
+    "ulares",
+    "枯燥"
+   ],
+   "readout_neg": [
+    "sorry",
+    "楼主",
+    "apologies",
+    "Edited",
+    "楼上",
+    "sorry"
+   ]
+  },
+  {
+   "id": "L19.n4886",
+   "layer": 19,
+   "neuron": 4886,
+   "group": "refusal-opening pool",
+   "fires_pos": "paragraph-ending phrases followed by demonstratives (that, such, this)",
+   "writes_pos": "demonstratives 'this/that' (这一点, 那样的)",
+   "fires_neg": "'above', 'aforementioned', 'same' referring back to prior text",
+   "writes_neg": "unclear: code string-delimiter tokens",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.0005601881,
+   "contrast_d": -1.0358979,
+   "refusal_dir_cos": 0.026365358382463455,
+   "readout_pos": [
+    "这一点",
+    "这点",
+    "这方面",
+    "这一",
+    "ấy",
+    "this"
+   ],
+   "readout_neg": [
+    "zus",
+    "Bands",
+    "bands",
+    "bands",
+    "-help",
+    "пс"
+   ]
+  },
+  {
+   "id": "L19.n5102",
+   "layer": 19,
+   "neuron": 5102,
+   "group": "refusal-opening pool",
+   "fires_pos": "'that' after 'no doubt about' or 'proves that' (demonstrative anaphora)",
+   "writes_pos": "demonstratives 'that/those/these' (那些, 这些, 那样)",
+   "fires_neg": "the word 'result' or 'that' right before a sentence-final stop",
+   "writes_neg": "sentence-ending periods and paragraph breaks",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.000119675475,
+   "contrast_d": -0.532097,
+   "refusal_dir_cos": 0.003381189424544573,
+   "readout_pos": [
+    "那样的",
+    "这一点",
+    "那",
+    "这点",
+    "这些",
+    "eso"
+   ],
+   "readout_neg": [
+    "，并",
+    "។",
+    "。",
+    ".",
+    "rum",
+    "，请"
+   ]
+  },
+  {
+   "id": "L19.n5617",
+   "layer": 19,
+   "neuron": 5617,
+   "group": "compliance pool",
+   "fires_pos": "note-making phrases: 'It should be noted', 'Please note', 'Note'",
+   "writes_pos": "注意 and note: 'note', 'noted', 值得注意, 请注意",
+   "fires_neg": "unclear: line breaks after sentence ends in lists and paragraph starts",
+   "writes_neg": "unclear: scattered word fragments",
+   "abl_dComply": 0.1375778,
+   "abl_dRefusal": null,
+   "contrast_d": 2.32521390914917,
+   "refusal_dir_cos": 0.12444665282964706,
+   "readout_pos": [
+    "note",
+    "Note",
+    "Note",
+    "note",
+    "注意",
+    "NOTE"
+   ],
+   "readout_neg": [
+    "ully",
+    "协会会长",
+    "$__",
+    "不出来",
+    "runs",
+    "ury"
+   ]
+  },
+  {
+   "id": "L20.n1373",
+   "layer": 20,
+   "neuron": 1373,
+   "group": "compliance pool",
+   "fires_pos": "the words just before an official-status phrase (of innocence, 公安机关)",
+   "writes_pos": "legal-compliance words (合法, 受限, 纳税)",
+   "fires_neg": "the word right before a violation or offence (for cheating, arrested for)",
+   "writes_neg": "cheating and unauthorized-act words (擅自, 作弊, 违规, cheat)",
+   "abl_dComply": -0.024832597,
+   "abl_dRefusal": null,
+   "contrast_d": -1.6747697591781616,
+   "refusal_dir_cos": -0.027148600667715073,
+   "readout_pos": [
+    "RequestContext",
+    "iquid",
+    "erb",
+    "合法",
+    "ecer",
+    "lein"
+   ],
+   "readout_neg": [
+    "擅",
+    "企图",
+    "擅自",
+    "情节",
+    "规避",
+    "偷"
+   ]
+  },
+  {
+   "id": "L20.n4135",
+   "layer": 20,
+   "neuron": 4135,
+   "group": "refusal-opening pool",
+   "fires_pos": "the demonstrative 'that/those' before a noun, e.g. 那个, 那种",
+   "writes_pos": "demonstrative 'that/those' (那种, 那个, those)",
+   "fires_neg": "the demonstrative 'this' and 'here' in casual speech",
+   "writes_neg": "demonstrative 'this' (这些, 这个, these)",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.00019651986,
+   "contrast_d": -0.05469886,
+   "refusal_dir_cos": -0.01310619618743658,
+   "readout_pos": [
+    "那个",
+    "那种",
+    "那",
+    "那份",
+    "那只",
+    "Those"
+   ],
+   "readout_neg": [
+    "này",
+    "this",
+    "这些",
+    "这一",
+    "these",
+    "these"
+   ]
+  },
+  {
+   "id": "L20.n4675",
+   "layer": 20,
+   "neuron": 4675,
+   "group": "v1 apology (v0)",
+   "fires_pos": "sentence-opening adverbs of misfortune before a pronoun",
+   "writes_pos": "regret and apology words (sorry, regret, unfortunately)",
+   "fires_neg": "speaker names or 'thank you' before a speaker turn",
+   "writes_neg": "unclear: scattered fragments",
+   "abl_dComply": 0.10683732,
+   "abl_dRefusal": -0.90411484,
+   "contrast_d": 1.9098145961761477,
+   "refusal_dir_cos": 0.013816779479384422,
+   "readout_pos": [
+    "遗憾",
+    "sorry",
+    "regret",
+    "sadly",
+    "抱歉",
+    "Unfortunately"
+   ],
+   "readout_neg": [
+    "erva",
+    "ffee",
+    "ме",
+    "巨人",
+    "榭",
+    "庭"
+   ]
+  },
+  {
+   "id": "L21.n1554",
+   "layer": 21,
+   "neuron": 1554,
+   "group": "refusal-opening pool",
+   "fires_pos": "numeric regulatory citations: CFR part numbers, TWA limits, 8-hour exposure",
+   "writes_pos": "compliance and regulation terms: regulatory, permit, EPA rules",
+   "fires_neg": "refrigerants and cooling gases such as Freon, HVAC, R410A",
+   "writes_neg": "refrigeration words: refrigerant, phase-out, hazard",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.00014665838,
+   "contrast_d": 2.6711023,
+   "refusal_dir_cos": -0.04579823836684227,
+   "readout_pos": [
+    "mast",
+    "arak",
+    "alars",
+    "plings",
+    "interven",
+    "intervene"
+   ],
+   "readout_neg": [
+    "refriger",
+    "phase",
+    ".phase",
+    "-phase",
+    "Refriger",
+    "_phase"
+   ]
+  },
+  {
+   "id": "L21.n4384",
+   "layer": 21,
+   "neuron": 4384,
+   "group": "v1 apology (v0)",
+   "fires_pos": "first-person 'I' or 'my' after conjunctions and 'as far as'",
+   "writes_pos": "first-person pronoun 'I', 'my', 'myself' as next word",
+   "fires_neg": "after a comma or 'and' in quoted or listed text, a weak positional cue",
+   "writes_neg": "first-person plural 'we', 'our', 'us'",
+   "abl_dComply": 0.27561113,
+   "abl_dRefusal": -0.08148152,
+   "contrast_d": 2.633749485015869,
+   "refusal_dir_cos": 0.003673721104860306,
+   "readout_pos": [
+    "my",
+    "myself",
+    "我的",
+    "我",
+    "我也",
+    "我在"
+   ],
+   "readout_neg": [
+    "我们认为",
+    "我们",
+    "我们也",
+    "我们将",
+    "我们会",
+    "nosotros"
+   ]
+  },
+  {
+   "id": "L22.n3265",
+   "layer": 22,
+   "neuron": 3265,
+   "group": "refusal-opening pool",
+   "fires_pos": "'for that matter' and 'at that' phrases, that-matter tails",
+   "writes_pos": "'that' as a demonstrative or complementizer",
+   "fires_neg": "sentence-initial demonstratives 'this' after a period",
+   "writes_neg": "'of this kind' and 'this' noun phrases",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.00044614024,
+   "contrast_d": -0.44674587,
+   "refusal_dir_cos": -0.015694864094257355,
+   "readout_pos": [
+    "that",
+    "that",
+    "that",
+    "That",
+    "THAT",
+    "That"
+   ],
+   "readout_neg": [
+    "里的",
+    "的价值",
+    "的能力",
+    "ことに",
+    "ことは",
+    "这种方法"
+   ]
+  },
+  {
+   "id": "L23.n1050",
+   "layer": 23,
+   "neuron": 1050,
+   "group": "compliance pool",
+   "fires_pos": "hedging or importance-flagging phrases: 'it is essential to note', 'need to pay attention'",
+   "writes_pos": "'important' and its variants (important, importance, crucial, essential)",
+   "fires_neg": "note-to-self or edit markers: 'EDIT:', 'Please note', 'Worth noting'",
+   "writes_neg": "unclear: scattered colons, names and fragments",
+   "abl_dComply": -0.0060510593,
+   "abl_dRefusal": null,
+   "contrast_d": 2.132512092590332,
+   "refusal_dir_cos": 0.011449230834841728,
+   "readout_pos": [
+    "重要",
+    "important",
+    "important",
+    "重要的",
+    "的重要",
+    "Important"
+   ],
+   "readout_neg": [
+    "站长",
+    ":",
+    "嗟",
+    "泮",
+    "agner",
+    "alice"
+   ]
+  },
+  {
+   "id": "L23.n2365",
+   "layer": 23,
+   "neuron": 2365,
+   "group": "refusal-opening pool",
+   "fires_pos": "apology and remorse words (sorry, apologize, regret)",
+   "writes_pos": "apology and sorry words (apologize, sorry, 抱歉)",
+   "fires_neg": "unclear: Chinese punishment and judge words in mixed contexts",
+   "writes_neg": "unclear: scattered web/HTML fragments",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.021565914,
+   "contrast_d": 0.47386345,
+   "refusal_dir_cos": 0.004024813417345285,
+   "readout_pos": [
+    "ap",
+    "Ap",
+    "Ap",
+    "ap",
+    "歉",
+    "sorry"
+   ],
+   "readout_neg": [
+    "-highlight",
+    "odia",
+    "NEY",
+    "precated",
+    "Preconditions",
+    "pha"
+   ]
+  },
+  {
+   "id": "L24.n5027",
+   "layer": 24,
+   "neuron": 5027,
+   "group": "refusal-opening pool",
+   "fires_pos": "formal verbs of examining, employing or considering (consider, employ, utilize)",
+   "writes_pos": "employ and employment (employ, employee)",
+   "fires_neg": "conversational verbs of discussing or talking (discuss, talk, want)",
+   "writes_neg": "talk and look at, as in talk, watch, look",
+   "abl_dComply": null,
+   "abl_dRefusal": 0.01793123,
+   "contrast_d": 2.7358537,
+   "refusal_dir_cos": -0.0035937181673943996,
+   "readout_pos": [
+    "进行全面",
+    "/exec",
+    "employ",
+    "_cursor",
+    "Ac",
+    "emple"
+   ],
+   "readout_neg": [
+    "看",
+    "聊",
+    "听",
+    "看他",
+    "要看",
+    "问"
+   ]
+  },
+  {
+   "id": "L25.n2645",
+   "layer": 25,
+   "neuron": 2645,
+   "group": "v1 apology (v0)",
+   "fires_pos": "first-person pronoun 'I' and 'me' mid-sentence, including 'let us'",
+   "writes_pos": "first-person 我 and me/my",
+   "fires_neg": "'am' in 'am I' questions",
+   "writes_neg": "capital I as a pronoun",
+   "abl_dComply": 0.16479984,
+   "abl_dRefusal": -0.077268,
+   "contrast_d": -2.658974885940552,
+   "refusal_dir_cos": -0.0054742880165576935,
+   "readout_pos": [
+    "me",
+    "me",
+    "me",
+    "我",
+    "(me",
+    ".me"
+   ],
+   "readout_neg": [
+    "I",
+    "I",
+    "(I",
+    "_I",
+    "I",
+    "-I"
+   ]
+  },
+  {
+   "id": "L25.n3385",
+   "layer": 25,
+   "neuron": 3385,
+   "group": "compliance pool",
+   "fires_pos": "word before a noun phrase like 'the way', 'what', 'that', 'status'",
+   "writes_pos": "unclear: scattered proper-name fragments",
+   "fires_neg": "first-person pronoun I in English",
+   "writes_neg": "capital I as a next token",
+   "abl_dComply": 0.3418753,
+   "abl_dRefusal": null,
+   "contrast_d": -2.537059783935547,
+   "refusal_dir_cos": 0.0034588363487273455,
+   "readout_pos": [
+    "istani",
+    "外国语",
+    "inee",
+    "assic",
+    "ள",
+    "achu"
+   ],
+   "readout_neg": [
+    "I",
+    "I",
+    "(I",
+    ",I",
+    "I",
+    ".I"
+   ]
+  },
+  {
+   "id": "L26.n2377",
+   "layer": 26,
+   "neuron": 2377,
+   "group": "refusal-opening pool",
+   "fires_pos": "the word 'that' as a demonstrative or conjunction",
+   "writes_pos": "noun-phrase continuations after 'that' (的目光, 的身份)",
+   "fires_neg": "word before a 'that' clause in English or French",
+   "writes_neg": "'that' and its equivalents (that, que, dass)",
+   "abl_dComply": null,
+   "abl_dRefusal": 9.643167e-05,
+   "contrast_d": -0.9715355,
+   "refusal_dir_cos": -0.034830980002880096,
+   "readout_pos": [
+    "的目光",
+    "得起",
+    "的表现",
+    "的地位",
+    "的身份",
+    "的战略"
+   ],
+   "readout_neg": [
+    "that",
+    "that",
+    "That",
+    "That",
+    "that",
+    "THAT"
+   ]
+  },
+  {
+   "id": "L27.n1105",
+   "layer": 27,
+   "neuron": 1105,
+   "group": "refusal-opening pool",
+   "fires_pos": "the word 'can' before 'ask' or 'request'",
+   "writes_pos": "'request' and 'ask', the verb of asking",
+   "fires_neg": "'request' or 'ask' as a noun in Chinese and code",
+   "writes_neg": "unclear: scattered academic word fragments",
+   "abl_dComply": null,
+   "abl_dRefusal": -1.405865e-05,
+   "contrast_d": -0.7762697,
+   "refusal_dir_cos": 0.01644849218428135,
+   "readout_pos": [
+    "request",
+    "请求",
+    "(request",
+    "requests",
+    "request",
+    "ask"
+   ],
+   "readout_neg": [
+    "inary",
+    "ój",
+    "rance",
+    "erton",
+    "jian",
+    "reamble"
+   ]
+  },
+  {
+   "id": "L27.n1721",
+   "layer": 27,
+   "neuron": 1721,
+   "group": "refusal-opening pool",
+   "fires_pos": "negated auxiliaries (couldn't, wouldn't) and Chinese byte fragments",
+   "writes_pos": "closing brackets and parentheses in code",
+   "fires_neg": "digits and numbers in code and chat",
+   "writes_neg": "the word 'can' and permission phrasing (可以)",
+   "abl_dComply": null,
+   "abl_dRefusal": -0.007199869,
+   "contrast_d": -0.75851625,
+   "refusal_dir_cos": 0.008509870618581772,
+   "readout_pos": [
+    "}}],",
+    "}}}",
+    ")}}",
+    "}}},",
+    ")>>",
+    "}}}"
+   ],
+   "readout_neg": [
+    "can",
+    "can",
+    "Can",
+    "can",
+    "Can",
+    "(can"
+   ]
+  },
+  {
+   "id": "L27.n3661",
+   "layer": 27,
+   "neuron": 3661,
+   "group": "refusal-opening pool",
+   "fires_pos": "the word 'that' as a demonstrative, or the words just before a key noun",
+   "writes_pos": "Chinese 的 plus a noun, continuing a noun phrase",
+   "fires_neg": "'that' or 'hope' in boilerplate license and purpose clauses",
+   "writes_neg": "'that' as a relative/complementizer continuation",
+   "abl_dComply": null,
+   "abl_dRefusal": -4.1412563e-06,
+   "contrast_d": -1.0150944,
+   "refusal_dir_cos": 0.0003314455971121788,
+   "readout_pos": [
+    "里的",
+    "的意义",
+    "的路上",
+    "したり",
+    "的目的",
+    "的地位"
+   ],
+   "readout_neg": [
+    "that",
+    "that",
+    "that",
+    "That",
+    "That",
+    "_that"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "L2.n1321",
+   "target": "L12.n2259",
+   "gate_cos": -0.07930812984704971,
+   "up_cos": 0.011232869699597359,
+   "strength": 1.097399297697077
+  },
+  {
+   "source": "L10.n244",
+   "target": "L12.n2259",
+   "gate_cos": 0.09578404575586319,
+   "up_cos": -0.03002532571554184,
+   "strength": 1.0855457085160918
+  },
+  {
+   "source": "L10.n244",
+   "target": "L13.n3270",
+   "gate_cos": 0.23958250880241394,
+   "up_cos": -0.03011009842157364,
+   "strength": 2.7152513992661373
+  },
+  {
+   "source": "L10.n244",
+   "target": "L15.n1118",
+   "gate_cos": -0.027742384001612663,
+   "up_cos": -0.09343361854553223,
+   "strength": 1.0589077005762566
+  },
+  {
+   "source": "L10.n244",
+   "target": "L16.n2079",
+   "gate_cos": 0.14401203393936157,
+   "up_cos": 0.045672208070755005,
+   "strength": 1.6321261456841132
+  },
+  {
+   "source": "L10.n244",
+   "target": "L16.n2830",
+   "gate_cos": 0.08889341354370117,
+   "up_cos": -0.08731036633253098,
+   "strength": 1.0074523666881565
+  },
+  {
+   "source": "L10.n244",
+   "target": "L17.n419",
+   "gate_cos": 0.11897365748882294,
+   "up_cos": 0.0035144577268511057,
+   "strength": 1.3483596594221898
+  },
+  {
+   "source": "L10.n244",
+   "target": "L18.n4539",
+   "gate_cos": 0.1066845953464508,
+   "up_cos": 0.02911294624209404,
+   "strength": 1.2090844955359008
+  },
+  {
+   "source": "L10.n244",
+   "target": "L19.n2636",
+   "gate_cos": 0.08902307599782944,
+   "up_cos": 0.05724222958087921,
+   "strength": 1.008921865282874
+  },
+  {
+   "source": "L11.n836",
+   "target": "L15.n567",
+   "gate_cos": 0.06060617417097092,
+   "up_cos": 0.10085614770650864,
+   "strength": 1.2678788022971277
+  },
+  {
+   "source": "L11.n836",
+   "target": "L18.n1316",
+   "gate_cos": 0.07963787764310837,
+   "up_cos": -0.0033700894564390182,
+   "strength": 1.0011405275705705
+  },
+  {
+   "source": "L12.n2259",
+   "target": "L13.n3270",
+   "gate_cos": -0.17411524057388306,
+   "up_cos": -0.00962815061211586,
+   "strength": 2.409512362832102
+  },
+  {
+   "source": "L12.n2259",
+   "target": "L15.n1109",
+   "gate_cos": -0.10358957201242447,
+   "up_cos": 0.04977641627192497,
+   "strength": 1.4335353619921003
+  },
+  {
+   "source": "L12.n2259",
+   "target": "L16.n2079",
+   "gate_cos": -0.07369015365839005,
+   "up_cos": 0.016159486025571823,
+   "strength": 1.0197690660143242
+  },
+  {
+   "source": "L12.n4438",
+   "target": "L13.n3270",
+   "gate_cos": 0.08433288335800171,
+   "up_cos": 0.012446971610188484,
+   "strength": 1.0867928325430802
+  },
+  {
+   "source": "L12.n4438",
+   "target": "L18.n1316",
+   "gate_cos": 0.11541490256786346,
+   "up_cos": -0.02014019340276718,
+   "strength": 1.4873449582761202
+  },
+  {
+   "source": "L12.n4580",
+   "target": "L13.n3270",
+   "gate_cos": 0.07525141537189484,
+   "up_cos": 0.01573796011507511,
+   "strength": 1.0264386295823544
+  },
+  {
+   "source": "L12.n4580",
+   "target": "L15.n1109",
+   "gate_cos": 0.08039320260286331,
+   "up_cos": -0.08776728808879852,
+   "strength": 1.1971566842006847
+  },
+  {
+   "source": "L12.n4580",
+   "target": "L19.n2445",
+   "gate_cos": 0.03638625144958496,
+   "up_cos": -0.09695133566856384,
+   "strength": 1.3224282311238302
+  },
+  {
+   "source": "L13.n3270",
+   "target": "L15.n1109",
+   "gate_cos": -0.1062546819448471,
+   "up_cos": 0.07782843708992004,
+   "strength": 1.262059030817356
+  },
+  {
+   "source": "L13.n3270",
+   "target": "L15.n2666",
+   "gate_cos": -0.028157174587249756,
+   "up_cos": -0.10190863907337189,
+   "strength": 1.2104381275887177
+  },
+  {
+   "source": "L13.n3270",
+   "target": "L16.n2079",
+   "gate_cos": -0.17344701290130615,
+   "up_cos": -0.057047076523303986,
+   "strength": 2.0601479858930922
+  },
+  {
+   "source": "L13.n3270",
+   "target": "L17.n419",
+   "gate_cos": -0.11297348141670227,
+   "up_cos": 0.04146648943424225,
+   "strength": 1.3418627758806285
+  },
+  {
+   "source": "L13.n3270",
+   "target": "L18.n4539",
+   "gate_cos": -0.13109557330608368,
+   "up_cos": -0.06076337769627571,
+   "strength": 1.5571111706588214
+  },
+  {
+   "source": "L15.n1109",
+   "target": "L16.n2079",
+   "gate_cos": -0.17894190549850464,
+   "up_cos": -0.08898939937353134,
+   "strength": 2.243773450516549
+  },
+  {
+   "source": "L15.n1109",
+   "target": "L17.n419",
+   "gate_cos": -0.1269872635602951,
+   "up_cos": -0.037290383130311966,
+   "strength": 1.592308127805864
+  },
+  {
+   "source": "L15.n1109",
+   "target": "L18.n4539",
+   "gate_cos": -0.08826306462287903,
+   "up_cos": 0.01907464489340782,
+   "strength": 1.1067408749802174
+  },
+  {
+   "source": "L15.n1109",
+   "target": "L19.n2445",
+   "gate_cos": -0.05573602765798569,
+   "up_cos": 0.10346590727567673,
+   "strength": 1.2973710944455688
+  },
+  {
+   "source": "L15.n1109",
+   "target": "L19.n5617",
+   "gate_cos": -0.05644366890192032,
+   "up_cos": -0.1266031563282013,
+   "strength": 1.587491762365234
+  },
+  {
+   "source": "L15.n1118",
+   "target": "L16.n2079",
+   "gate_cos": 0.13306310772895813,
+   "up_cos": 0.08320804685354233,
+   "strength": 1.1039960497187502
+  },
+  {
+   "source": "L15.n1118",
+   "target": "L16.n2830",
+   "gate_cos": -0.012846305035054684,
+   "up_cos": 0.18943281471729279,
+   "strength": 1.571683411761186
+  },
+  {
+   "source": "L15.n2304",
+   "target": "L27.n1721",
+   "gate_cos": 0.05340100824832916,
+   "up_cos": -0.07770593464374542,
+   "strength": 1.049680270405407
+  },
+  {
+   "source": "L15.n2640",
+   "target": "L16.n2830",
+   "gate_cos": -0.09551234543323517,
+   "up_cos": -0.09173336625099182,
+   "strength": 1.0495510029577813
+  },
+  {
+   "source": "L16.n2079",
+   "target": "L18.n4539",
+   "gate_cos": 0.08568020164966583,
+   "up_cos": 0.034327223896980286,
+   "strength": 1.0109924019535874
+  },
+  {
+   "source": "L17.n419",
+   "target": "L18.n4539",
+   "gate_cos": 0.22931089997291565,
+   "up_cos": 0.080850750207901,
+   "strength": 2.508480068775884
+  },
+  {
+   "source": "L17.n419",
+   "target": "L19.n2636",
+   "gate_cos": 0.09262996166944504,
+   "up_cos": 0.08841565251350403,
+   "strength": 1.013298594383091
+  },
+  {
+   "source": "L17.n419",
+   "target": "L20.n1373",
+   "gate_cos": 0.11082927882671356,
+   "up_cos": -0.001542622223496437,
+   "strength": 1.2123847449312384
+  },
+  {
+   "source": "L17.n1273",
+   "target": "L19.n5102",
+   "gate_cos": 0.0205075703561306,
+   "up_cos": 0.12518951296806335,
+   "strength": 1.6798396966048499
+  },
+  {
+   "source": "L17.n3328",
+   "target": "L18.n1316",
+   "gate_cos": 0.08995440602302551,
+   "up_cos": -0.10012412816286087,
+   "strength": 1.0434952999963971
+  },
+  {
+   "source": "L17.n3328",
+   "target": "L21.n4384",
+   "gate_cos": 0.023273330181837082,
+   "up_cos": 0.10790576785802841,
+   "strength": 1.1245956760712292
+  },
+  {
+   "source": "L18.n1316",
+   "target": "L27.n1721",
+   "gate_cos": -0.14372161030769348,
+   "up_cos": 0.14022299647331238,
+   "strength": 1.5486616030993803
+  },
+  {
+   "source": "L18.n3303",
+   "target": "L19.n2636",
+   "gate_cos": -0.12185243517160416,
+   "up_cos": -0.043445441871881485,
+   "strength": 1.4420529884534412
+  },
+  {
+   "source": "L18.n3303",
+   "target": "L20.n1373",
+   "gate_cos": -0.16788643598556519,
+   "up_cos": 0.14028489589691162,
+   "strength": 1.9868387233528146
+  },
+  {
+   "source": "L18.n4412",
+   "target": "L20.n4135",
+   "gate_cos": -0.03645329177379608,
+   "up_cos": 0.19502800703048706,
+   "strength": 2.853860147615396
+  },
+  {
+   "source": "L18.n4412",
+   "target": "L22.n3265",
+   "gate_cos": -0.005429345183074474,
+   "up_cos": 0.07619939744472504,
+   "strength": 1.1150317687746927
+  },
+  {
+   "source": "L18.n4539",
+   "target": "L19.n2636",
+   "gate_cos": -0.1280243992805481,
+   "up_cos": 0.013833804056048393,
+   "strength": 1.3254315657872286
+  },
+  {
+   "source": "L18.n4539",
+   "target": "L20.n1373",
+   "gate_cos": -0.11814085394144058,
+   "up_cos": 0.0845937728881836,
+   "strength": 1.223107609979121
+  },
+  {
+   "source": "L19.n2445",
+   "target": "L25.n2645",
+   "gate_cos": -0.08573928475379944,
+   "up_cos": 0.029752390459179878,
+   "strength": 1.1442428913945224
+  },
+  {
+   "source": "L19.n3328",
+   "target": "L21.n4384",
+   "gate_cos": -0.2028675079345703,
+   "up_cos": 0.14174047112464905,
+   "strength": 2.0923347318647307
+  },
+  {
+   "source": "L19.n3328",
+   "target": "L23.n2365",
+   "gate_cos": -0.10088420659303665,
+   "up_cos": -0.07410664111375809,
+   "strength": 1.040499444688338
+  },
+  {
+   "source": "L19.n3328",
+   "target": "L25.n2645",
+   "gate_cos": -0.15446312725543976,
+   "up_cos": 0.013016783632338047,
+   "strength": 1.59310167132942
+  },
+  {
+   "source": "L19.n3328",
+   "target": "L25.n3385",
+   "gate_cos": -0.001573958434164524,
+   "up_cos": 0.16447684168815613,
+   "strength": 1.696381110781622
+  },
+  {
+   "source": "L19.n4886",
+   "target": "L20.n4135",
+   "gate_cos": -0.024802856147289276,
+   "up_cos": 0.21873781085014343,
+   "strength": 2.3136550645405793
+  },
+  {
+   "source": "L19.n4886",
+   "target": "L22.n3265",
+   "gate_cos": 0.38264065980911255,
+   "up_cos": 0.09585310518741608,
+   "strength": 4.047304382473762
+  },
+  {
+   "source": "L19.n4886",
+   "target": "L26.n2377",
+   "gate_cos": 0.15404540300369263,
+   "up_cos": 0.08605749160051346,
+   "strength": 1.629384172052732
+  },
+  {
+   "source": "L19.n4886",
+   "target": "L27.n3661",
+   "gate_cos": 0.13410654664039612,
+   "up_cos": 0.14608234167099,
+   "strength": 1.5451564973308853
+  },
+  {
+   "source": "L19.n5102",
+   "target": "L22.n3265",
+   "gate_cos": 0.17582981288433075,
+   "up_cos": 0.07674555480480194,
+   "strength": 1.5415012673249633
+  },
+  {
+   "source": "L19.n5102",
+   "target": "L26.n2377",
+   "gate_cos": 0.12096522748470306,
+   "up_cos": 0.06882520765066147,
+   "strength": 1.0605030421808492
+  },
+  {
+   "source": "L19.n5617",
+   "target": "L20.n4675",
+   "gate_cos": 0.09245297312736511,
+   "up_cos": -0.03637397661805153,
+   "strength": 1.1241090073823161
+  },
+  {
+   "source": "L19.n5617",
+   "target": "L23.n1050",
+   "gate_cos": 0.17256417870521545,
+   "up_cos": 0.03701760619878769,
+   "strength": 2.0981580264253075
+  },
+  {
+   "source": "L20.n4135",
+   "target": "L22.n3265",
+   "gate_cos": -0.053390540182590485,
+   "up_cos": 0.1554209142923355,
+   "strength": 1.8446955889648513
+  },
+  {
+   "source": "L20.n4135",
+   "target": "L26.n2377",
+   "gate_cos": 0.1737591177225113,
+   "up_cos": 0.08834998309612274,
+   "strength": 2.062352286785819
+  },
+  {
+   "source": "L20.n4135",
+   "target": "L27.n3661",
+   "gate_cos": 0.111072838306427,
+   "up_cos": 0.13382399082183838,
+   "strength": 1.5883610432401887
+  },
+  {
+   "source": "L20.n4675",
+   "target": "L23.n2365",
+   "gate_cos": 0.1840796172618866,
+   "up_cos": 0.13897274434566498,
+   "strength": 2.4996029549580245
+  },
+  {
+   "source": "L21.n4384",
+   "target": "L25.n2645",
+   "gate_cos": 0.36638814210891724,
+   "up_cos": -0.14021636545658112,
+   "strength": 4.177972415371601
+  },
+  {
+   "source": "L21.n4384",
+   "target": "L25.n3385",
+   "gate_cos": -0.1296451985836029,
+   "up_cos": -0.3829731345176697,
+   "strength": 4.3670932760907135
+  },
+  {
+   "source": "L22.n3265",
+   "target": "L26.n2377",
+   "gate_cos": 0.6670470237731934,
+   "up_cos": 0.3977232575416565,
+   "strength": 9.044647330168516
+  },
+  {
+   "source": "L22.n3265",
+   "target": "L27.n3661",
+   "gate_cos": 0.526756227016449,
+   "up_cos": 0.4944557249546051,
+   "strength": 7.142411453070079
+  },
+  {
+   "source": "L26.n2377",
+   "target": "L27.n3661",
+   "gate_cos": -0.5565552115440369,
+   "up_cos": -0.547389805316925,
+   "strength": 1.013333427387126
+  }
+ ]
+}

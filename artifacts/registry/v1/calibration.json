@@ -1,0 +1,33 @@
+{
+  "train": {
+    "train_loss_first10": 1.7616225481033325,
+    "train_loss_last10": 1.6633670429388683,
+    "masked_factors": 0,
+    "train_seconds": 785.595929145813
+  },
+  "relative_drift": {
+    "gate_row": {
+      "max_rel": 0.03207411261813504,
+      "mean_rel": 0.023703010196107863
+    },
+    "up_row": {
+      "max_rel": 0.032149325595776206,
+      "mean_rel": 0.02051376773452795
+    },
+    "down_col": {
+      "max_rel": 0.021365382470984216,
+      "mean_rel": 0.013772368542491965
+    },
+    "layernorm": {
+      "max_rel": 0.0,
+      "mean_rel": 0.0
+    }
+  },
+  "tau": {
+    "gate_row": 0.040092640772668796,
+    "up_row": 0.04018665699472026,
+    "down_col": 0.02670672808873027
+  },
+  "exact_gate": "REJECT (38 vectors present, 38 expected)",
+  "tau_gate_on_calibration_candidate": "ACCEPT 38/38 vectors"
+}

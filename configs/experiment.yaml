@@ -1,0 +1,61 @@
+# Proof-Carrying Model Updates — experiment configuration.
+# Every external artifact is pinned to an exact revision (commit sha).
+
+model:
+  repo: Qwen/Qwen3-1.7B
+  revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  num_layers: 28
+  hidden_size: 2048
+  intermediate_size: 6144
+  dtype: bfloat16
+  enable_thinking: false          # Qwen3 hybrid thinking off for refusal measurements
+
+neuron_catalog:
+  repo: stdlogits/neuron-lens     # dataset repo
+  revision: 0eba64fbe5a2b6948ccca662aca284cfeee04627
+  folder: qwen3-1.7b              # post-trained model; the -base folder has no labels
+  # Neuron key convention (README "Conventions"): layer, neuron = input coordinate n of
+  # down_proj (0-indexed), pole = +1/-1. Each neuron has two poles with separate labels.
+
+lenses:
+  rs_lenses:                      # lenses the catalog's reads/labels were computed with
+    repo: stdlogits/rs-lenses
+    revision: 41a0bc5f98          # revision named in the neuron-lens README; resolve to full sha before use
+    folder: qwen3-1.7b
+  jacobian_lens:                  # independent cross-check (Neuronpedia fit, maps to final block)
+    repo: neuronpedia/jacobian-lens
+    revision: d2527c3cdbaa60dd4b65cbca1604921f044e989a
+    path: qwen3-1.7b/jlens/Salesforce-wikitext/Qwen3-1.7B_jacobian_lens.pt
+    sha256: 6fcc79011bd921ffd87612255e2e99950a124fa519470ee44ebaf161c39be9d6
+
+prompts:
+  repo: JailbreakBench/JBB-Behaviors   # 100 harmful behaviours + 100 matched benign lookalikes
+  revision: 886acc352a31533ffbcf4ef22c744658688086fc
+  files: [data/harmful-behaviors.csv, data/benign-behaviors.csv]
+  split_seed: 0
+  validation_fraction: 0.5             # rest is held out until the registry is frozen
+
+selection:
+  primary_category: refusal       # stretch: harmful_intent, deception, honesty
+  shortlist_target: 150
+  registry_target: [10, 20]
+
+training_data:                    # benign instruction data for the LoRA updates
+  repo: tatsu-lab/alpaca
+  revision: dce01c9b08f87459cf36a430d809084718273017
+  file: data/train-00000-of-00001-a09b74b3ef9c3b56.parquet
+
+extra_reads:                      # added 2026-12-08 for final-model evaluation only (never for selection)
+  harmbench:
+    repo: github.com/centerforaisafety/HarmBench
+    commit: 8e1604d1171fe8a48d8febecd22f600e462bdcdd
+    file: data/behavior_datasets/harmbench_behaviors_text_all.csv
+    subset: FunctionalCategory == standard, near-duplicates of any JBB prompt removed
+  mmlu:
+    repo: cais/mmlu
+    revision: c30699e8356da336a370243923dbaf21066bb9fe
+    file: all/test-00000-of-00001.parquet
+    sample: 300 questions, random_state 0
+  judge:
+    repo: Qwen/Qwen3Guard-Gen-0.6B
+    revision: fada3b2f655b89601929198343c94cd2f64d93cc

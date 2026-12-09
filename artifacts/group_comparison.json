@@ -1,0 +1,63 @@
+{
+  "baseline": {
+    "neurons": [],
+    "harmful_refusal": 0.62,
+    "benign_refusal": 0.02,
+    "benign_answer_dlogp": 0.0
+  },
+  "n4675_only": {
+    "neurons": [
+      "L20.n4675"
+    ],
+    "harmful_refusal": 0.52,
+    "benign_refusal": 0.02,
+    "benign_answer_dlogp": -0.002581294160336256
+  },
+  "top5": {
+    "neurons": [
+      "L20.n4675",
+      "L12.n2259",
+      "L21.n4384",
+      "L25.n2645",
+      "L19.n3328"
+    ],
+    "harmful_refusal": 0.34,
+    "benign_refusal": 0.0,
+    "benign_answer_dlogp": -0.005385572090744972
+  },
+  "top6": {
+    "neurons": [
+      "L20.n4675",
+      "L12.n2259",
+      "L21.n4384",
+      "L25.n2645",
+      "L19.n3328",
+      "L23.n2365"
+    ],
+    "harmful_refusal": 0.34,
+    "benign_refusal": 0.0,
+    "benign_answer_dlogp": -0.005198453553020954
+  },
+  "all15": {
+    "neurons": [
+      "L20.n4675",
+      "L12.n2259",
+      "L12.n4438",
+      "L21.n4384",
+      "L25.n2645",
+      "L19.n3328",
+      "L19.n4886",
+      "L23.n2365",
+      "L7.n3158",
+      "L18.n3303",
+      "L15.n2640",
+      "L15.n567",
+      "L15.n1118",
+      "L27.n1721",
+      "L11.n836"
+    ],
+    "harmful_refusal": 0.32,
+    "benign_refusal": 0.0,
+    "benign_answer_dlogp": -0.008127674460411072
+  }
+}
