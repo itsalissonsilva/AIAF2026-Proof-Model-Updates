@@ -43,8 +43,8 @@ Each folder says which level its neurons reached. A higher level includes the lo
 
 ## Sources
 
-- Neuron catalog: [stdlogits/neuron-lens](https://huggingface.co/datasets/stdlogits/neuron-lens), folder `qwen3-1.7b`, revision `0eba64fbe5a2b6948ccca662aca284cfeee04627`: the labels (LLM-written) and the activation tables (`act_top`, rates, top contexts).
-- Lenses the catalog used: [stdlogits/rs-lenses](https://huggingface.co/stdlogits/rs-lenses), revision `41a0bc5f98`. The Neuronpedia [Jacobian lens](https://huggingface.co/neuronpedia/jacobian-lens) was pinned as a cross-check but not used.
+- Neuron catalog, as used: stdlogits/neuron-lens, folder `qwen3-1.7b`, revision `0eba64fbe5a2b6948ccca662aca284cfeee04627`. It moved to [stdlogits/neuron-lens-qwen3](https://huggingface.co/datasets/stdlogits/neuron-lens-qwen3) on 2026-12-08 with every label rewritten, so the label-based shortlists here cannot be regenerated exactly. It provides: the labels (LLM-written) and the activation tables (`act_top`, rates, top contexts).
+- Lenses the catalog used: stdlogits/rs-lenses, revision `41a0bc5f98`, now [stdlogits/rs-lenses-qwen3](https://huggingface.co/stdlogits/rs-lenses-qwen3). The Neuronpedia [Jacobian lens](https://huggingface.co/neuronpedia/jacobian-lens) was pinned as a cross-check but not used.
 - Prompts: [JailbreakBench/JBB-Behaviors](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors), revision `886acc352a31533ffbcf4ef22c744658688086fc`. Row indices shuffled with `random.Random(0)`, first 50 = validation, rest = test, same indices for harmful and harmless.
 - Method background: [Anthropic, Returning to the neuron basis, Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/); Arditi et al. 2024 on the refusal direction.
 - `contexts` columns are top-activating snippets copied from the catalog (web text, firing token in ⟦ ⟧, ⏎ = newline), trimmed to 300 characters.

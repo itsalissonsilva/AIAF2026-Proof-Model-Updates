@@ -11,6 +11,8 @@ model:
   enable_thinking: false          # Qwen3 hybrid thinking off for refusal measurements
 
 neuron_catalog:
+  # As used for the 1.7B results. Offline since 2026-12-08: now stdlogits/neuron-lens-qwen3 @ 5cbd54ef1c7d9b91fc4ab8c90a2f418ad2aa0a9e,
+  # with the same activation tables (27 of 28 identical) but every label rewritten.
   repo: stdlogits/neuron-lens     # dataset repo
   revision: 0eba64fbe5a2b6948ccca662aca284cfeee04627
   folder: qwen3-1.7b              # post-trained model; the -base folder has no labels

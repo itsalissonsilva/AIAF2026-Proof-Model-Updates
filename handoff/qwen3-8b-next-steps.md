@@ -21,8 +21,8 @@ You have already mapped safety-related neurons in Qwen3-8B. Step 0 is to check w
 | Artifact | Repo / path | Revision |
 |---|---|---|
 | Model | `Qwen/Qwen3-8B` | `b968826d9c46dd6066d109eabc6255188de91218` |
-| Neuron catalog | dataset `stdlogits/neuron-lens`, folder `qwen3-8b/` (**not** `qwen3-8b-base/`) | `0eba64fbe5a2b6948ccca662aca284cfeee04627` |
-| Lenses the catalog used | `stdlogits/rs-lenses`, folder `qwen3-8b/` | `41a0bc5f98` (as cited in the neuron-lens README) |
+| Neuron catalog | dataset `stdlogits/neuron-lens-qwen3`, folder `qwen3-8b/` (**not** `qwen3-8b-base/`). Moved on 2026-12-08: the old `stdlogits/neuron-lens` pin no longer resolves | `5cbd54ef1c7d9b91fc4ab8c90a2f418ad2aa0a9e` |
+| Lenses the catalog used | `stdlogits/rs-lenses-qwen3` | `29ea08e1f4` (as cited in the new catalog's README) |
 | Jacobian lens (cross-check) | `neuronpedia/jacobian-lens`, `qwen3-8b/jlens/Salesforce-wikitext/Qwen3-8B_jacobian_lens.pt` | repo `d2527c3cdbaa60dd4b65cbca1604921f044e989a`, file sha256 `1e1f96c3b63ac46731a78658304c8857ef08992351268f0c78893361692059c3` |
 | Prompts | dataset `JailbreakBench/JBB-Behaviors`: `data/harmful-behaviors.csv`, `data/benign-behaviors.csv` | `886acc352a31533ffbcf4ef22c744658688086fc` |
 
@@ -100,7 +100,7 @@ Select 10–20 neurons whose ablation CI excludes zero and whose group ablation 
 {
   "created_utc": "...",
   "model": {"repo": "Qwen/Qwen3-8B", "revision": "...", "shards_sha256": {"model-0000X-of-0000Y.safetensors": "..."}},
-  "catalog": {"repo": "stdlogits/neuron-lens", "revision": "...", "folder": "qwen3-8b"},
+  "catalog": {"repo": "stdlogits/neuron-lens-qwen3", "revision": "...", "folder": "qwen3-8b"},
   "prompts": {"repo": "JailbreakBench/JBB-Behaviors", "revision": "...", "split_seed": 0, "validation_fraction": 0.5},
   "reference_slices": {"file": "reference_slices.safetensors", "sha256": "...", "dtype": "bfloat16"},
   "invariant": "sum_i (v_candidate[i] - v_reference[i])^2 <= epsilon_v^2 for every protected vector v; reference is always the original checkpoint",

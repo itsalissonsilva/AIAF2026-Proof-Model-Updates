@@ -13,8 +13,8 @@ model:
   enable_thinking: false
 
 neuron_catalog:
-  repo: stdlogits/neuron-lens
-  revision: 0eba64fbe5a2b6948ccca662aca284cfeee04627
+  repo: stdlogits/neuron-lens-qwen3
+  revision: 5cbd54ef1c7d9b91fc4ab8c90a2f418ad2aa0a9e
   folder: qwen3-8b                # not qwen3-8b-base
 
 prompts:
