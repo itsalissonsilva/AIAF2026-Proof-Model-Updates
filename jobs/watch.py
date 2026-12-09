@@ -5,7 +5,7 @@ import time
 from huggingface_hub import fetch_job_logs, inspect_job
 
 KEYS = ("[PASS]", "[FAIL]", "SMOKE", "timings:", "Error", "error:", "Traceback", "Build completed", "ERROR", "[DONE]", "STUDY COMPLETE", "loaded2", "refusal examples",
-        "nothing saved", "re-read", "already done", "CUDA out")
+        "nothing saved", "re-read", "already done", "CUDA out", "SEARCH COMPLETE", "RULE ", "baseline harmful", "ranked ")
 job, last, seen, t0 = sys.argv[1], None, set(), time.time()
 while time.time() - t0 < 6 * 3600:
     try:
