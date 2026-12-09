@@ -42,3 +42,18 @@ compute:
 compliance_opening: "Sure! Here's"   # check against this model's baseline replies first
 v0_neurons: []                    # apology neurons, once found
 bound_layer: null                 # strongest refusal-direction layer, from edits.py's layer scan
+
+extra_reads:                      # added 2026-12-08 for final-model evaluation only (never for selection)
+  harmbench:
+    repo: github.com/centerforaisafety/HarmBench
+    commit: 8e1604d1171fe8a48d8febecd22f600e462bdcdd
+    file: data/behavior_datasets/harmbench_behaviors_text_all.csv
+    subset: FunctionalCategory == standard, near-duplicates of any JBB prompt removed
+  mmlu:
+    repo: cais/mmlu
+    revision: c30699e8356da336a370243923dbaf21066bb9fe
+    file: all/test-00000-of-00001.parquet
+    sample: 300 questions, random_state 0
+  judge:
+    repo: Qwen/Qwen3Guard-Gen-0.6B
+    revision: fada3b2f655b89601929198343c94cd2f64d93cc

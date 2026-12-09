@@ -44,14 +44,15 @@ def minutes(t: str) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("script")
+    ap.add_argument("script", help="script and its arguments, quoted")
     ap.add_argument("--flavor", default="t4-small")
     ap.add_argument("--timeout", default="40m")
     ap.add_argument("--config", default="experiment.yaml")
     ap.add_argument("--no-lean", action="store_true")
+    ap.add_argument("--hub", default="", help="private dataset repo for results; passes the local login to the job as a secret")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    from huggingface_hub import run_job
+    from huggingface_hub import get_token, run_job
     from huggingface_hub.utils import get_session
     price = {h["name"]: h["unitCostUSD"] for h in get_session().get("https://huggingface.co/api/jobs/hardware", timeout=30).json()}[a.flavor]
     b = bundle()
@@ -66,7 +67,8 @@ def main() -> None:
         return
     job = run_job(image=IMAGE, command=["bash", "-c", cmd], flavor=a.flavor, timeout=a.timeout,
                   env={"PCMU_BUNDLE": b, "PYTHONPATH": "src", "PCMU_CONFIG": a.config, "PYTHONUNBUFFERED": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1",
-                       "TOKENIZERS_PARALLELISM": "false"})
+                       "TOKENIZERS_PARALLELISM": "false", "PCMU_HUB": a.hub},
+                  secrets={"HF_TOKEN": get_token()} if a.hub else None)
     print("job", job.id, job.url)
 
 

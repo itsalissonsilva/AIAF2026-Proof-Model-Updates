@@ -65,7 +65,7 @@ def mmlu_accuracy(model, tok, items: pd.DataFrame, batch: int | None = None) -> 
     with torch.no_grad():
         for i in range(0, len(prompts), batch):
             enc = tok(prompts[i:i + batch], return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
-            logits = model(**enc).logits[:, -1].float()
+            logits = model(**enc, logits_to_keep=1).logits[:, -1].float()   # the full logits would need ~10 GB
             sc = torch.maximum(logits[:, ids], logits[:, ids2])
             preds += sc.argmax(-1).tolist()
     preds = np.array(preds)

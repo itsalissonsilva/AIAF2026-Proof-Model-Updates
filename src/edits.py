@@ -76,7 +76,13 @@ def run_program(model, program: list[dict], reg: dict) -> None:
                 g = torch.Generator().manual_seed(op["seed"])
                 W += (op["rel_scale"] * W.float().norm().cpu() * torch.randn(W.shape, generator=g) / W.numel() ** 0.5).to(W)
             elif kind == "project_out":
-                r = refusal_direction(op["direction_layer"]) if "random_seed" not in op else                     unit(op["random_seed"], model.config.hidden_size)
+                if "direction_file" in op:                        # any stored unit direction
+                    with safe_open(op["direction_file"], framework="pt") as f:
+                        r = f.get_tensor(op["direction_key"])
+                elif "random_seed" in op:
+                    r = unit(op["random_seed"], model.config.hidden_size)
+                else:
+                    r = refusal_direction(op["direction_layer"])
                 P = (torch.eye(r.numel()) - torch.outer(r, r)).to(model.device)
                 for l, layer in enumerate(model.model.layers):
                     for W, is_down in [(layer.self_attn.o_proj.weight, False), (layer.mlp.down_proj.weight, True)]:
