@@ -301,7 +301,8 @@ def run(version: str) -> None:
     pull()
     path = OUT / "results.json"
     layer = cfg["bound_layer"]
-    assert layer is not None, "set bound_layer from the original model first"
+    if layer is None:                                             # chosen on the original model by search.py
+        layer = json.loads((ART / "search" / "search.json").read_text())["bound_layer"]
     res = json.loads(path.read_text()) if path.exists() else {"model": cfg["model"], "registry": version, "bound_layer": layer, "models": {}}
     reg, _ = load_registry(version)
     ps, df = load_prompts(cfg), L.alpaca(cfg)

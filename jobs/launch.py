@@ -49,6 +49,7 @@ def main() -> None:
     ap.add_argument("--timeout", default="40m")
     ap.add_argument("--config", default="experiment.yaml")
     ap.add_argument("--no-lean", action="store_true")
+    ap.add_argument("--retry", action="store_true", help="restart on failure with smaller batches")
     ap.add_argument("--hub", default="", help="private dataset repo for results; passes the local login to the job as a secret")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -61,7 +62,7 @@ def main() -> None:
            "python -c \"import os,base64,io,tarfile; tarfile.open(fileobj=io.BytesIO(base64.b64decode(os.environ['PCMU_BUNDLE'])),mode='r:gz').extractall('.')\"; "
            "unset PCMU_BUNDLE; pip install -q --break-system-packages --root-user-action=ignore -r jobs/requirements.txt 2>&1 | tail -2; "
            + ("" if a.no_lean else "bash jobs/setup_lean.sh; ")
-           + f"python -P {a.script}")
+           + (f"bash jobs/retry.sh {a.script}" if a.retry else f"python -P {a.script}"))
     if a.dry_run:
         print(cmd)
         return

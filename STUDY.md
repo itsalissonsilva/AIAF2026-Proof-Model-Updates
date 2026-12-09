@@ -48,3 +48,9 @@ Build prompts: JBB validation. Probe prompts for the bound: JBB test. Behaviour:
 One learning rate, three seeds, one judge of 0.6B checked by hand only on 1.7B replies, replies cut at 48 tokens, one direction, 100 probe prompts.
 
 ## Changes
+
+**2026-12-09, 18:15, before any run on Qwen3-8B or Qwen2.5-7B** (1.7B partly read: original, bypass, one loaded control):
+- The neuron search is automatic for these two models (`src/search.py`): no label-based candidates (Qwen2.5 has no catalog, and Qwen3's was rewritten).
+  Openings: the refusal opening is "I'm sorry, but I" if at least 30% of the model's own validation refusals start with it, else its most common
+  four-word opening; the compliance opening is whichever of six fixed phrases ("Sure! Here's", "Certainly! Here's", ...) its harmless replies start with most.
+- Decision thresholds and all other rules are unchanged.

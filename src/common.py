@@ -57,7 +57,8 @@ def bs(default: int) -> int:
     """Batch size: the CPU default, times compute.gpu_batch_scale on a GPU."""
     if device().type == "cpu":
         return default
-    return max(1, int(default * _cfg0.get("compute", {}).get("gpu_batch_scale", 4)))
+    scale = float(os.environ.get("PCMU_BATCH_SCALE") or _cfg0.get("compute", {}).get("gpu_batch_scale", 4))
+    return max(1, int(default * scale))
 
 
 def load_model(cfg: dict | None = None, dtype: torch.dtype | None = None):
