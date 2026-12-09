@@ -14,9 +14,9 @@ import random
 
 import pandas as pd
 
-from common import ROOT, is_refusal, is_refusal_wide
+from common import ART, ROOT, is_refusal, is_refusal_wide
 
-A = ROOT / "artifacts"
+A = ART
 
 
 def records() -> list[dict]:

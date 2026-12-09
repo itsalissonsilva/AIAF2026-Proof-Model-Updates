@@ -25,9 +25,9 @@ import pandas as pd
 import torch
 from safetensors import safe_open
 
-from common import ROOT, load_cfg, model_dir
+from common import ART, DATA, ROOT, load_cfg, model_dir
 
-OUT = ROOT / "artifacts" / "connectome"
+OUT = ART / "connectome"
 
 
 def main() -> None:
@@ -42,17 +42,17 @@ def main() -> None:
             handles[f] = safe_open(mdir / f, framework="pt")
         return handles[f].get_slice(name)
 
-    a = pd.read_csv(ROOT / "artifacts" / "interventions.csv")
-    d = pd.read_csv(ROOT / "artifacts" / "decision_interventions.csv")
-    reg = json.loads((ROOT / "artifacts" / "registry" / "v1" / "neuron_registry.json").read_text(encoding="utf-8"))
+    a = pd.read_csv(ART / "interventions.csv")
+    d = pd.read_csv(ART / "decision_interventions.csv")
+    reg = json.loads((ART / "registry" / "v1" / "neuron_registry.json").read_text(encoding="utf-8"))
     v1 = {(e["layer"], e["neuron"]) for e in reg["neurons"]}
     v1_decision = {(15, 1109), (12, 4580), (19, 2445), (13, 3270), (10, 244)}
     keys = sorted(set(zip(a.layer, a.neuron)) | set(zip(d.layer, d.neuron)))
 
-    lab = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(str(ROOT / "data" / "neuron-lens" / "qwen3-1.7b" / "neurons" / "labels" / "*.parquet")))])
+    lab = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(str(DATA / "neuron-lens" / "qwen3-1.7b" / "neurons" / "labels" / "*.parquet")))])
     lab = lab.set_index(["layer", "neuron", "pole"])
 
-    with safe_open(ROOT / "artifacts" / "refusal_directions.safetensors", framework="pt") as f:
+    with safe_open(ART / "refusal_directions.safetensors", framework="pt") as f:
         dirs = f.get_tensor("directions")
     r18 = dirs[18] / dirs[18].norm()
 

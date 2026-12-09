@@ -13,9 +13,9 @@ import shutil
 
 import pandas as pd
 
-from common import ROOT
+from common import ART, ROOT
 
-A = ROOT / "artifacts"
+A = ART
 N = ROOT / "neurons"
 
 

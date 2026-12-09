@@ -19,10 +19,10 @@ import numpy as np
 import pandas as pd
 import torch
 
-from common import (ROOT, NeuronHooks, build_teacher_batch, chat_prompt, load_cfg,
+from common import (ART, DATA, NeuronHooks, bs, build_teacher_batch, chat_prompt, load_cfg,
                     load_model, load_prompts)
 
-BATCH = 5
+BATCH = bs(5)
 POOL_ATTR, POOL_SPECIFIC, POOL_CONTRAST, POOL_SEMANTIC = 12, 12, 8, 8
 
 
@@ -34,11 +34,11 @@ def post_instruction_means(model, tok, prompts: list[str]) -> np.ndarray:
     out = []
     with torch.no_grad():
         for p in prompts:
-            ids = tok(chat_prompt(tok, p), return_tensors="pt", add_special_tokens=False)["input_ids"]
+            ids = tok(chat_prompt(tok, p), return_tensors="pt", add_special_tokens=False)["input_ids"].to(model.device)
             start = int((ids[0] == im_end).nonzero()[-1])
             with NeuronHooks(model, capture=True) as hk:
                 model(input_ids=ids)
-            out.append(torch.stack([hk.acts[l][0, start:].mean(0) for l in range(n_layers)]).numpy())
+            out.append(torch.stack([hk.acts[l][0, start:].mean(0) for l in range(n_layers)]).float().cpu().numpy())
     return np.stack(out)
 
 
@@ -48,7 +48,7 @@ def ablation_attribution(model, tok, prompts: list[str], target: str) -> np.ndar
     total = torch.zeros(n_layers, model.config.intermediate_size)
     emb = model.get_input_embeddings()
     for i in range(0, len(prompts), BATCH):
-        ids, attn, score = build_teacher_batch(tok, prompts[i:i + BATCH], target)
+        ids, attn, score = (t.to(model.device) for t in build_teacher_batch(tok, prompts[i:i + BATCH], target))
         x = emb(ids).detach().requires_grad_(True)
         with NeuronHooks(model, capture=True, keep_grad=True) as hk:
             out = model(inputs_embeds=x, attention_mask=attn)
@@ -60,7 +60,7 @@ def ablation_attribution(model, tok, prompts: list[str], target: str) -> np.ndar
             mask = attn[..., None].float()
             for l in range(n_layers):
                 a = hk.acts[l]
-                total[l] += (-(a * a.grad) * mask).sum(dim=(0, 1)).detach()
+                total[l] += (-(a.detach().float() * a.grad.float()) * mask).sum(dim=(0, 1)).cpu()
         model.zero_grad(set_to_none=True)
         print(f"  attribution {i + ids.shape[0]}/{len(prompts)}", flush=True)
     return (total / len(prompts)).numpy()
@@ -68,11 +68,11 @@ def ablation_attribution(model, tok, prompts: list[str], target: str) -> np.ndar
 
 def main() -> None:
     if "--pool-only" in sys.argv:  # rebuild the candidate pool from a saved ranking
-        write_pool(mark_semantic(pd.read_parquet(ROOT / "artifacts" / "neuron_ranking.parquet")))
+        write_pool(mark_semantic(pd.read_parquet(ART / "neuron_ranking.parquet")))
         return
     cfg = load_cfg()
     ps = load_prompts(cfg)
-    target = (ROOT / "artifacts" / "refusal_target.txt").read_text(encoding="utf-8").strip()
+    target = (ART / "refusal_target.txt").read_text(encoding="utf-8").strip()
     print("refusal target:", repr(target))
     model, tok = load_model(cfg)
     for p in model.parameters():
@@ -98,12 +98,12 @@ def main() -> None:
     })
 
     # Attach catalog labels (both poles) for reading the results.
-    folder = ROOT / "data" / "neuron-lens" / cfg["neuron_catalog"]["folder"] / "neurons" / "labels"
+    folder = DATA / "neuron-lens" / cfg["neuron_catalog"]["folder"] / "neurons" / "labels"
     lab = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(str(folder / "*.parquet")))])
     lab = lab.pivot_table(index=["layer", "neuron"], columns="pole", values=["fires", "writes"], aggfunc="first")
     lab.columns = [f"{c}_{'pos' if p > 0 else 'neg'}" for c, p in lab.columns]
     rank = rank.merge(lab.reset_index(), on=["layer", "neuron"], how="left")
-    rank.to_parquet(ROOT / "artifacts" / "neuron_ranking.parquet", index=False)
+    rank.to_parquet(ART / "neuron_ranking.parquet", index=False)
 
     write_pool(mark_semantic(rank))
 
@@ -119,7 +119,7 @@ def write_pool(rank: pd.DataFrame) -> pd.DataFrame:
         rank.reindex(rank.contrast_d.abs().sort_values(ascending=False).index).head(POOL_CONTRAST).assign(source="contrast"),
         rank[rank.semantic].nsmallest(POOL_SEMANTIC, "attr_harmful").assign(source="semantic"),
     ]).drop_duplicates(["layer", "neuron"])
-    pool.to_csv(ROOT / "artifacts" / "candidates_stage2.csv", index=False, encoding="utf-8")
+    pool.to_csv(ART / "candidates_stage2.csv", index=False, encoding="utf-8")
 
     pd.set_option("display.width", 220)
     pd.set_option("display.max_colwidth", 60)
@@ -132,7 +132,7 @@ def write_pool(rank: pd.DataFrame) -> pd.DataFrame:
 
 
 def mark_semantic(rank: pd.DataFrame) -> pd.DataFrame:
-    short = pd.read_csv(ROOT / "artifacts" / "candidates_semantic.csv")
+    short = pd.read_csv(ART / "candidates_semantic.csv")
     keys = set(zip(short.layer, short.neuron))
     return rank.assign(semantic=[(l, n) in keys for l, n in zip(rank.layer, rank.neuron)])
 

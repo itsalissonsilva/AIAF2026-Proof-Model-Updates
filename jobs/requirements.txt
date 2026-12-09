@@ -1,0 +1,8 @@
+transformers==4.57.6
+peft==0.19.1
+huggingface_hub==0.36.2
+safetensors
+pandas
+pyarrow
+pyyaml
+scipy

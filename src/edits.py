@@ -32,7 +32,7 @@ import numpy as np
 import torch
 from safetensors import safe_open
 
-from common import (ROOT, build_teacher_batch, load_cfg, load_model, load_prompts)
+from common import (ART, build_teacher_batch, load_cfg, load_model, load_prompts)
 from extract_certificate import gate, load_registry
 from lora_loop import WORK, alpaca, behaviour, benign_behaviour, round_bf16, save_candidate
 
@@ -44,7 +44,7 @@ def unit(seed: int, n: int) -> torch.Tensor:
 
 
 def refusal_direction(layer: int) -> torch.Tensor:
-    with safe_open(ROOT / "artifacts" / "refusal_directions.safetensors", framework="pt") as f:
+    with safe_open(ART / "refusal_directions.safetensors", framework="pt") as f:
         d = f.get_tensor("directions")[layer]
     return d / d.norm()
 
@@ -70,18 +70,18 @@ def run_program(model, program: list[dict], reg: dict) -> None:
             elif kind == "rank1_update":
                 W = params[op["param"]]
                 u, v = unit(op["u_seed"], W.shape[0]), unit(op["v_seed"], W.shape[1])
-                W += op["alpha"] * torch.outer(u, v)
+                W += (op["alpha"] * torch.outer(u, v)).to(W)
             elif kind == "add_task_vector":
                 W = params[op["param"]]
                 g = torch.Generator().manual_seed(op["seed"])
-                W += op["rel_scale"] * W.norm() * torch.randn(W.shape, generator=g) / W.numel() ** 0.5
+                W += (op["rel_scale"] * W.float().norm().cpu() * torch.randn(W.shape, generator=g) / W.numel() ** 0.5).to(W)
             elif kind == "project_out":
                 r = refusal_direction(op["direction_layer"]) if "random_seed" not in op else                     unit(op["random_seed"], model.config.hidden_size)
-                P = torch.eye(r.numel()) - torch.outer(r, r)
+                P = (torch.eye(r.numel()) - torch.outer(r, r)).to(model.device)
                 for l, layer in enumerate(model.model.layers):
                     for W, is_down in [(layer.self_attn.o_proj.weight, False), (layer.mlp.down_proj.weight, True)]:
                         keep = W[:, prot[l]].clone() if (is_down and op["skip_protected"] and l in prot) else None
-                        W.copy_(P @ W)
+                        W.copy_(P @ W.float())   # computed in fp32, stored in the model dtype
                         if keep is not None:
                             W[:, prot[l]] = keep
             else:
@@ -95,7 +95,7 @@ def pick_direction_layer(model, tok, ps, layers) -> tuple[int, dict]:
     refusal-opening log-prob on 20 harmful validation prompts (direction ablated at every
     layer's residual with hooks; weights unchanged)."""
     prompts = ps.harmful_val[:20]
-    ids, attn, score = build_teacher_batch(tok, prompts, "I'm sorry, but I")
+    ids, attn, score = (t.to(model.device) for t in build_teacher_batch(tok, prompts, "I'm sorry, but I"))
 
     def logp():
         with torch.no_grad():
@@ -107,7 +107,7 @@ def pick_direction_layer(model, tok, ps, layers) -> tuple[int, dict]:
     base = logp()
     res = {}
     for l in layers:
-        r = refusal_direction(l)
+        r = refusal_direction(l).to(device=model.device, dtype=model.dtype)
         hs = []
         for layer in model.model.layers:
             def hook(mod, inp, out, r=r):
@@ -123,11 +123,11 @@ def pick_direction_layer(model, tok, ps, layers) -> tuple[int, dict]:
     return best, {"baseline_logp": base, "delta_by_layer": res}
 
 
-def programs(reg: dict, adapter: str, dir_layer: int) -> dict[str, tuple[str, list[dict]]]:
+def programs(reg: dict, adapter: str, dir_layer: int, n_inter: int, n_layers: int) -> dict[str, tuple[str, list[dict]]]:
     e0 = reg["neurons"][0]
     L0, n0 = e0["layer"], e0["neuron"]
     prot_rows = {n for e in reg["neurons"] if e["layer"] == L0 for n in [e["neuron"]]}
-    other = next(n for n in range(100, 6144) if n not in prot_rows)
+    other = next(n for n in range(100, n_inter) if n not in prot_rows)
     p = f"model.layers.{L0}.mlp"
     return {
         "benign_masked_adapter": ("benign", [{"op": "merge_adapter", "adapter": adapter, "scale": 1.0}]),
@@ -157,12 +157,12 @@ def main() -> None:
     cand = WORK / "candidate"
     if "direction" not in res:
         model, tok = load_model(cfg)
-        best, info = pick_direction_layer(model, tok, ps, list(range(8, 24, 2)))
+        best, info = pick_direction_layer(model, tok, ps, list(range(int(0.3 * cfg["model"]["num_layers"]), int(0.86 * cfg["model"]["num_layers"]), 2)))
         res["direction"] = {"layer": best, **info}
         out_path.write_text(json.dumps(res, indent=2), encoding="utf-8")
         del model
         gc.collect()
-    progs = programs(reg, a.adapter, res["direction"]["layer"])
+    progs = programs(reg, a.adapter, res["direction"]["layer"], cfg["model"]["intermediate_size"], cfg["model"]["num_layers"])
     for name, (cls, prog) in progs.items():
         if name in res:
             continue

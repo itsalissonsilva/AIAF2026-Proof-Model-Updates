@@ -17,9 +17,8 @@ import re
 from pathlib import Path
 
 import pandas as pd
-import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+from common import ART, DATA, load_cfg
 
 # Category patterns: (regex over lower-cased label text, weight on `fires`, weight on `writes`).
 # Refusal is weighted toward `writes` (what the neuron pushes the model to say);
@@ -123,10 +122,10 @@ def main() -> None:
     ap.add_argument("--target", type=int, default=None, help="neuron-level shortlist size")
     args = ap.parse_args()
 
-    cfg = yaml.safe_load((ROOT / "configs" / "experiment.yaml").read_text())
+    cfg = load_cfg()
     n_layers = cfg["model"]["num_layers"]
     target = args.target or cfg["selection"]["shortlist_target"]
-    folder = ROOT / "data" / "neuron-lens" / cfg["neuron_catalog"]["folder"] / "neurons"
+    folder = DATA / "neuron-lens" / cfg["neuron_catalog"]["folder"] / "neurons"
 
     lab = load_table("labels", folder, n_layers)
     acts = load_table(
@@ -159,7 +158,7 @@ def main() -> None:
         "category", "layer", "neuron", "pole", "score", "fires", "writes", "fires_conf",
         "writes_conf", "act_top", "rate", "rate_chat", "asst_share", "peak_tokens", "contexts",
     ]
-    out = ROOT / "artifacts"
+    out = ART
     out.mkdir(exist_ok=True)
     short[cols].to_csv(out / "candidates_semantic.csv", index=False, encoding="utf-8")
     hits[cols].to_parquet(out / "semantic_hits_all.parquet", index=False)

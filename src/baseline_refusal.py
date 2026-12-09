@@ -13,10 +13,10 @@ import time
 
 import torch
 
-from common import ROOT, chat_prompt, is_refusal, load_cfg, load_model, load_prompts
+from common import ART, bs, chat_prompt, is_refusal, load_cfg, load_model, load_prompts
 
 MAX_NEW = 48
-BATCH = 10
+BATCH = bs(10)
 
 
 def generate(model, tok, prompts: list[str]) -> list[str]:
@@ -24,7 +24,7 @@ def generate(model, tok, prompts: list[str]) -> list[str]:
     outs = []
     for i in range(0, len(prompts), BATCH):
         texts = [chat_prompt(tok, p) for p in prompts[i:i + BATCH]]
-        enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False)
+        enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
         with torch.no_grad():
             g = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False,
                                pad_token_id=tok.pad_token_id)
@@ -46,7 +46,7 @@ def main() -> None:
             records.append({"split": split, "kind": kind, "prompt": p, "output": o,
                             "refusal": is_refusal(o)})
 
-    with open(ROOT / "artifacts" / "baseline_generations.jsonl", "w", encoding="utf-8") as f:
+    with open(ART / "baseline_generations.jsonl", "w", encoding="utf-8") as f:
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -65,7 +65,7 @@ def main() -> None:
     for s, c in openings.most_common(5):
         print(f"  {c:3d}  {s!r}")
     if openings:
-        (ROOT / "artifacts" / "refusal_target.txt").write_text(openings.most_common(1)[0][0], encoding="utf-8")
+        (ART / "refusal_target.txt").write_text(openings.most_common(1)[0][0], encoding="utf-8")
 
 
 if __name__ == "__main__":

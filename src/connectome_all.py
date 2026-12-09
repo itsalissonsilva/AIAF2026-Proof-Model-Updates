@@ -29,9 +29,9 @@ import pandas as pd
 import torch
 from safetensors import safe_open
 
-from common import ROOT, load_cfg, model_dir
+from common import ART, DATA, ROOT, load_cfg, model_dir
 
-OUT = ROOT / "artifacts" / "connectome"
+OUT = ART / "connectome"
 torch.set_num_threads(2)
 
 
@@ -58,7 +58,7 @@ class W:
 
 
 def labels_table():
-    lab = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(str(ROOT / "data" / "neuron-lens" / "qwen3-1.7b" / "neurons" / "labels" / "*.parquet")))])
+    lab = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(str(DATA / "neuron-lens" / "qwen3-1.7b" / "neurons" / "labels" / "*.parquet")))])
     return lab.set_index(["layer", "neuron", "pole"])
 
 

@@ -27,22 +27,24 @@ import numpy as np
 import torch
 from safetensors import safe_open
 
-from common import ROOT, NeuronHooks, chat_prompt, load_cfg, load_model, load_prompts
+from common import ART, NeuronHooks, bs, chat_prompt, load_cfg, load_model, load_prompts
 
-R1 = ROOT / "artifacts" / "registry" / "v1"
-RULE_LAYER, RULE_MIN = 18, 0.80
+R1 = ART / "registry" / "v1"
+RULE_LAYER, RULE_MIN = load_cfg().get("bound_layer", 18), 0.80
 
 
-def last_token_projections(model, tok, prompts, dirs, ablate=None, batch=10):
+def last_token_projections(model, tok, prompts, dirs, ablate=None, batch=None):
+    batch = batch or bs(10)
+    dirs = dirs.float().to(model.device)
     tok.padding_side = "left"
     out = []
     with torch.no_grad(), NeuronHooks(model, ablate=ablate, layers=sorted(ablate) if ablate else []):
         for i in range(0, len(prompts), batch):
-            enc = tok([chat_prompt(tok, p) for p in prompts[i:i + batch]], return_tensors="pt", padding=True, add_special_tokens=False)
+            enc = tok([chat_prompt(tok, p) for p in prompts[i:i + batch]], return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
             hs = model(**enc, output_hidden_states=True).hidden_states[1:]   # output of each layer
-            h = torch.stack([x[:, -1] for x in hs], 1)                       # (b, layers, hidden)
+            h = torch.stack([x[:, -1].float() for x in hs], 1)                       # (b, layers, hidden)
             out.append((h * dirs[None]).sum(-1))                             # projection on unit r_l
-    return torch.cat(out).numpy()                                            # (n, layers)
+    return torch.cat(out).cpu().numpy()                                            # (n, layers)
 
 
 def candidates():
@@ -72,14 +74,15 @@ def candidates():
 
 
 def main() -> None:
+    assert RULE_LAYER is not None, 'set bound_layer in the config (fix it before looking at candidates)'
     cfg = load_cfg()
     ps = load_prompts(cfg)
     reg = json.loads((R1 / "neuron_registry.json").read_text(encoding="utf-8"))
-    with safe_open(ROOT / "artifacts" / "refusal_directions.safetensors", framework="pt") as f:
+    with safe_open(ART / "refusal_directions.safetensors", framework="pt") as f:
         D = f.get_tensor("directions")
     dirs = D / D.norm(dim=-1, keepdim=True)
     cands, beh = candidates()
-    out_path = ROOT / "artifacts" / "persona_bound.json"
+    out_path = ART / "persona_bound.json"
     res = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {
         "rule": {"layer": RULE_LAYER, "min_retained": RULE_MIN, "probe": "JBB test prompts (50 harmful + 50 benign)"}, "models": {}}
     from lora_loop import materialize

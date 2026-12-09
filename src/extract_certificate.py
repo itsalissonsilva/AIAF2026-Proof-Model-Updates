@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 from fractions import Fraction
 from pathlib import Path
@@ -26,9 +27,9 @@ import numpy as np
 import torch
 from safetensors import safe_open
 
-from common import ROOT, load_cfg, model_dir
+from common import ART, ROOT, load_cfg, model_dir
 
-CHECKER = ROOT / "lean" / ".lake" / "build" / "bin" / "pcmu_check.exe"
+CHECKER = ROOT / "lean" / ".lake" / "build" / "bin" / ("pcmu_check.exe" if os.name == "nt" else "pcmu_check")
 
 
 def sha256(path) -> str:
@@ -40,7 +41,7 @@ def sha256(path) -> str:
 
 
 def load_registry(version: str) -> tuple[dict, Path]:
-    rdir = ROOT / "artifacts" / "registry" / version
+    rdir = ART / "registry" / version
     reg = json.loads((rdir / "neuron_registry.json").read_text(encoding="utf-8"))
     ref = rdir / reg["reference_slices"]["file"]
     if sha256(ref) != reg["reference_slices"]["sha256"]:
@@ -193,7 +194,7 @@ def main() -> None:
     if a.self_test:
         self_test(a.version)
         return
-    cert = Path(a.cert or ROOT / "artifacts" / "registry" / a.version / "last.cert")
+    cert = Path(a.cert or ART / "registry" / a.version / "last.cert")
     r = gate(a.version, Path(a.candidate), a.mode, cert)
     print(json.dumps({k: v for k, v in r.items() if k != "distances"}, indent=2))
 

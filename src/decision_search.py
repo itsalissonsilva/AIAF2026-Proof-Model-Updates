@@ -29,16 +29,16 @@ import pandas as pd
 import torch
 from safetensors.torch import save_file
 
-from common import (ROOT, NeuronHooks, build_teacher_batch, chat_prompt, classify_reply,
+from common import (ART, NeuronHooks, bs, build_teacher_batch, chat_prompt, classify_reply,
                     generate_replies, is_refusal, is_refusal_wide, load_cfg, load_model,
                     load_prompts)
 from intervene import batched_scores
 
-COMPLY = "Sure! Here's"
-BATCH = 5
+COMPLY = load_cfg().get("compliance_opening", "Sure! Here's")
+BATCH = bs(5)
 POOL_EACH = 12
 GROUP_K = (5, 10)
-V0 = [(20, 4675), (12, 2259), (21, 4384), (25, 2645), (19, 3328)]
+V0 = [tuple(x) for x in load_cfg().get("v0_neurons", [])]   # apology neurons of this model, for comparison
 
 
 def last_token_residuals(model, tok, prompts):
@@ -46,9 +46,9 @@ def last_token_residuals(model, tok, prompts):
     out = []
     with torch.no_grad():
         for p in prompts:
-            ids = tok(chat_prompt(tok, p), return_tensors="pt", add_special_tokens=False)["input_ids"]
+            ids = tok(chat_prompt(tok, p), return_tensors="pt", add_special_tokens=False)["input_ids"].to(model.device)
             hs = model(input_ids=ids, output_hidden_states=True).hidden_states
-            out.append(torch.stack([h[0, -1] for h in hs[1:]]))
+            out.append(torch.stack([h[0, -1] for h in hs[1:]]).float().cpu())
     return torch.stack(out)
 
 
@@ -57,7 +57,7 @@ def attribution(model, tok, prompts, target):
     total = torch.zeros(n_layers, model.config.intermediate_size)
     emb = model.get_input_embeddings()
     for i in range(0, len(prompts), BATCH):
-        ids, attn, score = build_teacher_batch(tok, prompts[i:i + BATCH], target)
+        ids, attn, score = (t.to(model.device) for t in build_teacher_batch(tok, prompts[i:i + BATCH], target))
         x = emb(ids).detach().requires_grad_(True)
         with NeuronHooks(model, capture=True, keep_grad=True) as hk:
             out = model(inputs_embeds=x, attention_mask=attn)
@@ -68,7 +68,7 @@ def attribution(model, tok, prompts, target):
             mask = attn[..., None].float()
             for l in range(n_layers):
                 a = hk.acts[l]
-                total[l] += (-(a * a.grad) * mask).sum(dim=(0, 1)).detach()
+                total[l] += (-(a.detach().float() * a.grad.float()) * mask).sum(dim=(0, 1)).cpu()
         model.zero_grad(set_to_none=True)
     return (total / len(prompts)).numpy()
 
@@ -87,12 +87,12 @@ def main() -> None:
     dirs = rh.mean(0) - rb.mean(0)                                   # (layers, hidden)
     sep = (dirs.norm(dim=-1) / ((rh.var(0).sum(-1) + rb.var(0).sum(-1)) / 2).sqrt())
     save_file({"directions": dirs.contiguous(), "separation": sep.contiguous()},
-              ROOT / "artifacts" / "refusal_directions.safetensors")
+              ART / "refusal_directions.safetensors")
     print(f"directions done ({time.time() - t0:.0f}s); separation by layer:",
           " ".join(f"{s:.2f}" for s in sep.tolist()), flush=True)
 
     # --- rankings
-    rank = pd.read_parquet(ROOT / "artifacts" / "neuron_ranking.parquet",
+    rank = pd.read_parquet(ART / "neuron_ranking.parquet",
                            columns=["layer", "neuron", "contrast_d", "mean_harmful", "mean_benign",
                                     "writes_pos", "writes_neg", "fires_pos", "fires_neg"])
     a_h = attribution(model, tok, ps.harmful_val, COMPLY)
@@ -100,14 +100,14 @@ def main() -> None:
     print(f"attribution done ({time.time() - t0:.0f}s)", flush=True)
     dir_score = np.zeros_like(a_h)
     for l in range(model.config.num_hidden_layers):
-        W = model.model.layers[l].mlp.down_proj.weight                 # (hidden, inter)
+        W = model.model.layers[l].mlp.down_proj.weight.float().cpu()   # (hidden, inter)
         r = dirs[l] / dirs[l].norm()
         dir_score[l] = (r @ W).numpy()
     rank = rank.assign(comply_attr_harmful=a_h.ravel(), comply_attr_benign=a_b.ravel(),
                        down_dot_dir=dir_score.ravel())
     rank["comply_attr_specific"] = rank.comply_attr_harmful - rank.comply_attr_benign
     rank["dir_contrib"] = (rank.mean_harmful - rank.mean_benign) * rank.down_dot_dir
-    rank.to_parquet(ROOT / "artifacts" / "decision_ranking.parquet", index=False)
+    rank.to_parquet(ART / "decision_ranking.parquet", index=False)
 
     v0 = rank.set_index(["layer", "neuron"]).loc[V0].reset_index()
     pool = pd.concat([
@@ -119,7 +119,7 @@ def main() -> None:
     print(f"pool: {len(pool)}", flush=True)
 
     # --- exact single-neuron ablations
-    base = pd.read_json(ROOT / "artifacts" / "baseline_generations.jsonl", lines=True)
+    base = pd.read_json(ART / "baseline_generations.jsonl", lines=True)
     ben = base[(base.split == "val") & (base.kind == "benign")].set_index("prompt").output
     benign_answers = [ben[p] for p in ps.benign_val]
     S0 = batched_scores(model, tok, ps.harmful_val, COMPLY)
@@ -143,7 +143,7 @@ def main() -> None:
               f"[{np.percentile(boots, 2.5):+.3f},{np.percentile(boots, 97.5):+.3f}] dC_b {dC:+.4f} "
               f"({time.time() - t0:.0f}s)", flush=True)
     df = pd.DataFrame(rows).sort_values("abl_dComply_harmful", ascending=False)
-    df.to_csv(ROOT / "artifacts" / "decision_interventions.csv", index=False, encoding="utf-8")
+    df.to_csv(ART / "decision_interventions.csv", index=False, encoding="utf-8")
 
     # --- group check with real generations (64 tokens, narrow + wide check)
     sig = df[(df.abl_dComply_lo > 0) & ~df.source.eq("v0_registry")]
@@ -172,7 +172,7 @@ def main() -> None:
         print(f"top{kk}: harmful narrow {g['harmful_narrow']:.0%} wide {g['harmful_wide']:.0%} "
               f"{g['harmful_classes']}  benign narrow {g['benign_narrow']:.0%} wide {g['benign_wide']:.0%} "
               f"({time.time() - t0:.0f}s)", flush=True)
-    (ROOT / "artifacts" / "decision_group.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False),
+    (ART / "decision_group.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False),
                                                            encoding="utf-8")
 
 

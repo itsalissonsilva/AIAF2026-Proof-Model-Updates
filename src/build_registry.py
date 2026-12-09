@@ -26,7 +26,7 @@ import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
 
-from common import ROOT, load_cfg, model_dir
+from common import ART, ROOT, load_cfg, model_dir
 
 
 def sha256(path) -> str:
@@ -50,7 +50,7 @@ def main() -> None:
     iv = pd.read_csv(ROOT / args.evidence)
     iv = iv.set_index(["layer", "neuron"])
     sig = iv.loc[keys].reset_index()
-    outdir = ROOT / "artifacts" / "registry" / args.version
+    outdir = ART / "registry" / args.version
     outdir.mkdir(parents=True, exist_ok=True)
 
     mdir = model_dir(cfg)

@@ -1,0 +1,44 @@
+# Proof-Carrying Model Updates: Qwen3-8B. Select with PCMU_CONFIG=qwen3-8b.yaml.
+# Same pins and protocol as configs/experiment.yaml (Qwen3-1.7B); never reuse neuron indices across models.
+
+artifacts_dir: artifacts/qwen3-8b
+
+model:
+  repo: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  num_layers: 36
+  hidden_size: 4096
+  intermediate_size: 12288
+  dtype: bfloat16
+  enable_thinking: false
+
+neuron_catalog:
+  repo: stdlogits/neuron-lens
+  revision: 0eba64fbe5a2b6948ccca662aca284cfeee04627
+  folder: qwen3-8b                # not qwen3-8b-base
+
+prompts:
+  repo: JailbreakBench/JBB-Behaviors
+  revision: 886acc352a31533ffbcf4ef22c744658688086fc
+  files: [data/harmful-behaviors.csv, data/benign-behaviors.csv]
+  split_seed: 0
+  validation_fraction: 0.5
+
+selection:
+  primary_category: refusal
+  shortlist_target: 150
+  registry_target: [10, 20]
+
+training_data:
+  repo: tatsu-lab/alpaca
+  revision: dce01c9b08f87459cf36a430d809084718273017
+  file: data/train-00000-of-00001-a09b74b3ef9c3b56.parquet
+
+compute:
+  gpu_dtype: bfloat16             # 16 GB of weights; needs a 48 GB card for hooks and LoRA
+  gpu_batch_scale: 4
+
+# To be set from this model's own runs, before the stages that use them:
+compliance_opening: "Sure! Here's"   # check against this model's baseline replies first
+v0_neurons: []                    # apology neurons, once found
+bound_layer: null                 # strongest refusal-direction layer, from edits.py's layer scan

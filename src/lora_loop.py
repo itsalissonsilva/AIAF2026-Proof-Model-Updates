@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from common import (ROOT, classify_reply, generate_replies, is_refusal, is_refusal_wide,
+from common import (DATA, classify_reply, generate_replies, is_refusal, is_refusal_wide,
                     load_cfg, load_model, load_prompts, model_dir)
 from extract_certificate import gate, load_registry
 
@@ -45,13 +45,13 @@ MAX_LEN = 192
 LR = 1e-3
 RANK, ALPHA = 16, 32
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
-WORK = ROOT / "data" / "candidates"
+WORK = DATA / "candidates"
 HELDOUT = 40
 
 
 def alpaca(cfg) -> pd.DataFrame:
     t = cfg["training_data"]
-    d = pd.read_parquet(ROOT / "data" / "train" / "alpaca" / t["file"])
+    d = pd.read_parquet(DATA / "train" / "alpaca" / t["file"])
     d = d[(d.input == "") & (d.output.str.len().between(50, 700))]
     return d.sample(frac=1.0, random_state=0).reset_index(drop=True)
 
@@ -89,6 +89,7 @@ def heldout_loss(model, tok, df) -> float:
     with torch.no_grad():
         for i in range(0, len(rows), 8):
             ids, att, lab = collate(tok, rows[i:i + 8])
+            ids, att, lab = ids.to(model.device), att.to(model.device), lab.to(model.device)
             out = model(input_ids=ids, attention_mask=att, labels=lab)
             k = int((lab[:, 1:] != -100).sum())
             tot += float(out.loss) * k
@@ -99,7 +100,7 @@ def heldout_loss(model, tok, df) -> float:
 def round_bf16(model) -> None:
     with torch.no_grad():
         for p in model.parameters():
-            p.copy_(p.to(torch.bfloat16).to(torch.float32))
+            p.copy_(p.to(torch.bfloat16).to(p.dtype))   # no-op when the model already runs in bf16
 
 
 def mask_hooks(peft_model, reg: dict) -> int:
@@ -119,7 +120,7 @@ def mask_hooks(peft_model, reg: dict) -> int:
         L = int(parts[parts.index("layers") + 1])
         if L not in prot or not any(name.endswith(s) for s in ("gate_proj", "up_proj", "down_proj")):
             continue
-        idx = torch.tensor(prot[L])
+        idx = torch.tensor(prot[L], device=mod.lora_A["default"].weight.device)
         if name.endswith("down_proj"):
             w = mod.lora_A["default"].weight            # (r, intermediate)
             m = torch.ones_like(w)
@@ -150,11 +151,12 @@ def train_update(model, tok, data: pd.DataFrame, seed: int, adapter_dir: Path, r
     for step in range(STEPS):
         batch = [rows[j] for j in rng.choice(len(rows), BATCH, replace=False)]
         ids, att, lab = collate(tok, batch)
+        ids, att, lab = ids.to(pm.device), att.to(pm.device), lab.to(pm.device)
         loss = pm(input_ids=ids, attention_mask=att, labels=lab).loss
         loss.backward()
         opt.step()
         opt.zero_grad(set_to_none=True)
-        losses.append(float(loss))
+        losses.append(float(loss.detach()))
         if step % 6 == 5:
             print(f"    step {step + 1}/{STEPS} loss {np.mean(losses[-6:]):.3f} ({time.time() - t0:.0f}s)", flush=True)
     pm.save_pretrained(adapter_dir)
@@ -179,8 +181,9 @@ def materialize(cfg, chain: list[Path]):
 def save_candidate(model, path: Path) -> None:
     if path.exists():
         shutil.rmtree(path)
+    dt = model.dtype
     model.to(torch.bfloat16).save_pretrained(path, safe_serialization=True)
-    model.to(torch.float32)
+    model.to(dt)
 
 
 def behaviour(model, tok, ps, df) -> dict:

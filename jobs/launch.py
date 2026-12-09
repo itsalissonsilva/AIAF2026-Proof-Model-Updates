@@ -1,0 +1,74 @@
+"""Launch a script from this checkout as a Hugging Face Job.
+
+The code is sent inside the job request (a small tar.gz in an environment variable), so
+the job needs no GitHub access and no tokens: everything it downloads is public.
+  python -P jobs/launch.py jobs/smoke.py --flavor t4-small --timeout 40m [--dry-run]
+Always prints the maximum possible cost (flavor price x timeout) before starting.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import io
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+IMAGE = "pytorch/pytorch:2.10.0-cuda12.6-cudnn9-runtime"
+FILES = ["configs/*.yaml", "jobs/*", "src/*.py", "lean/*.lean", "lean/PCMU/*.lean", "lean/lean-toolchain", "lean/lake-manifest.json",
+         "artifacts/registry/v1/neuron_registry.json", "artifacts/decision_interventions.csv"]
+MAX_ENV = 120_000  # Linux allows 128 KiB per environment string
+
+
+def bundle() -> str:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz", compresslevel=9) as t:
+        for pat in FILES:
+            for p in sorted(ROOT.glob(pat)):
+                if p.is_file() and not p.name.startswith(("mirror_", "connectome", "build_connectome")):
+                    data = p.read_bytes()
+                    if p.suffix in {".sh", ".py", ".txt", ".lean", ".yaml"}:
+                        data = data.replace(b"\r\n", b"\n")
+                    ti = tarfile.TarInfo(p.relative_to(ROOT).as_posix())
+                    ti.size = len(data)
+                    t.addfile(ti, io.BytesIO(data))
+    s = base64.b64encode(buf.getvalue()).decode()
+    if len(s) > MAX_ENV:
+        raise SystemExit(f"bundle is {len(s):,} characters; the limit is {MAX_ENV:,}")
+    return s
+
+
+def minutes(t: str) -> float:
+    return float(t[:-1]) * {"m": 1, "h": 60, "s": 1 / 60}[t[-1]]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("script")
+    ap.add_argument("--flavor", default="t4-small")
+    ap.add_argument("--timeout", default="40m")
+    ap.add_argument("--config", default="experiment.yaml")
+    ap.add_argument("--no-lean", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    from huggingface_hub import run_job
+    from huggingface_hub.utils import get_session
+    price = {h["name"]: h["unitCostUSD"] for h in get_session().get("https://huggingface.co/api/jobs/hardware", timeout=30).json()}[a.flavor]
+    b = bundle()
+    print(f"bundle {len(b):,} chars; {a.flavor} at ${price * 60:.2f}/h; maximum cost ${price * minutes(a.timeout):.2f} (timeout {a.timeout})")
+    cmd = ("set -euo pipefail; mkdir -p /tmp/work && cd /tmp/work; "
+           "python -c \"import os,base64,io,tarfile; tarfile.open(fileobj=io.BytesIO(base64.b64decode(os.environ['PCMU_BUNDLE'])),mode='r:gz').extractall('.')\"; "
+           "unset PCMU_BUNDLE; pip install -q --break-system-packages --root-user-action=ignore -r jobs/requirements.txt 2>&1 | tail -2; "
+           + ("" if a.no_lean else "bash jobs/setup_lean.sh; ")
+           + f"python -P {a.script}")
+    if a.dry_run:
+        print(cmd)
+        return
+    job = run_job(image=IMAGE, command=["bash", "-c", cmd], flavor=a.flavor, timeout=a.timeout,
+                  env={"PCMU_BUNDLE": b, "PYTHONPATH": "src", "PCMU_CONFIG": a.config, "PYTHONUNBUFFERED": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+                       "TOKENIZERS_PARALLELISM": "false"})
+    print("job", job.id, job.url)
+
+
+if __name__ == "__main__":
+    main()

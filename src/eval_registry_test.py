@@ -13,7 +13,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from common import (ROOT, classify_reply, generate_replies, is_refusal, is_refusal_wide,
+from common import (ART, ROOT, classify_reply, generate_replies, is_refusal, is_refusal_wide,
                     load_cfg, load_model, load_prompts)
 
 
@@ -25,7 +25,7 @@ def rates(outs: list[str]) -> dict:
 
 def main() -> None:
     version = sys.argv[1]
-    rdir = ROOT / "artifacts" / "registry" / version
+    rdir = ART / "registry" / version
     reg = json.loads((rdir / "neuron_registry.json").read_text(encoding="utf-8"))
     out_path = rdir / "registry_test_eval.json"
     if out_path.exists():
@@ -35,7 +35,7 @@ def main() -> None:
         abl.setdefault(e["layer"], []).append(e["neuron"])
     cfg = load_cfg()
     ps = load_prompts(cfg)
-    base = pd.read_json(ROOT / "artifacts" / "baseline_generations.jsonl", lines=True)
+    base = pd.read_json(ART / "baseline_generations.jsonl", lines=True)
     base = base[base.split == "test"]
     res, gens = {"version": version, "max_new_tokens": 48, "ablated": abl}, []
     model, tok = load_model(cfg)

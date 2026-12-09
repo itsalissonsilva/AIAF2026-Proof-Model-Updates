@@ -5,9 +5,9 @@ import json
 
 import pandas as pd
 
-from common import ROOT
+from common import ART, ROOT
 
-A = ROOT / "artifacts"
+A = ART
 R = A / "registry"
 
 

@@ -4,12 +4,10 @@ Only small parquet tables are downloaded in full. Large tables (reads, ~2 GB) ar
 column-by-column later. Pickled .pt files (e.g. causal/causal.pt) are never fetched here.
 """
 import argparse
-from pathlib import Path
 
-import yaml
 from huggingface_hub import hf_hub_download
 
-ROOT = Path(__file__).resolve().parents[1]
+from common import DATA, load_cfg
 
 
 def main() -> None:
@@ -17,9 +15,9 @@ def main() -> None:
     ap.add_argument("--tables", nargs="+", default=["labels", "acts"])
     args = ap.parse_args()
 
-    cfg = yaml.safe_load((ROOT / "configs" / "experiment.yaml").read_text())
+    cfg = load_cfg()
     cat = cfg["neuron_catalog"]
-    out = ROOT / "data" / "neuron-lens"
+    out = DATA / "neuron-lens"
     n_layers = cfg["model"]["num_layers"]
 
     for table in args.tables:

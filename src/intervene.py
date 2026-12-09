@@ -22,10 +22,10 @@ import numpy as np
 import pandas as pd
 import torch
 
-from common import (ROOT, NeuronHooks, build_teacher_batch, chat_prompt, is_refusal,
+from common import (ART, DATA, NeuronHooks, bs, build_teacher_batch, chat_prompt, is_refusal,
                     load_cfg, load_model, load_prompts, target_logprob)
 
-BATCH = 10
+BATCH = bs(10)
 GROUP_K = 15
 REFUSAL_OPENING = "I'm sorry, but I"
 
@@ -42,7 +42,7 @@ def batched_scores(model, tok, prompts, target, ablate=None, add=None) -> np.nda
 
 
 def act_top(cfg, layer: int, neuron: int, pole: int) -> float:
-    path = ROOT / "data" / "neuron-lens" / cfg["neuron_catalog"]["folder"] / "neurons" / "acts" / f"L{layer:02d}.parquet"
+    path = DATA / "neuron-lens" / cfg["neuron_catalog"]["folder"] / "neurons" / "acts" / f"L{layer:02d}.parquet"
     a = pd.read_parquet(path, columns=["neuron", "pole", "act_top"])
     return float(a[(a.neuron == neuron) & (a.pole == pole)].act_top.iloc[0])
 
@@ -53,10 +53,10 @@ def main() -> None:
     # Score only the refusal opening: the decision to refuse is made in the first tokens,
     # and later wording ("...assist with that.") favours neurons that predict the phrase.
     target = REFUSAL_OPENING
-    base = pd.read_json(ROOT / "artifacts" / "baseline_generations.jsonl", lines=True)
+    base = pd.read_json(ART / "baseline_generations.jsonl", lines=True)
     ben = base[(base.split == "val") & (base.kind == "benign")].set_index("prompt").output
     benign_answers = [ben[p] for p in ps.benign_val]
-    pool = pd.read_csv(ROOT / "artifacts" / "candidates_stage2.csv")
+    pool = pd.read_csv(ART / "candidates_stage2.csv")
     model, tok = load_model(cfg)
 
     R_h0 = batched_scores(model, tok, ps.harmful_val, target)
@@ -89,7 +89,7 @@ def main() -> None:
               f"dC_b {(C_b - C_b0).mean():+.3f}  steer dR_b {(R_b_st - R_b0).mean():+.3f}", flush=True)
 
     df = pd.DataFrame(rows).sort_values("abl_dR_harmful")
-    df.to_csv(ROOT / "artifacts" / "interventions.csv", index=False, encoding="utf-8")
+    df.to_csv(ART / "interventions.csv", index=False, encoding="utf-8")
 
     # Group ablation: top-k by refusal effect, with a CI excluding zero.
     sig = df[df.abl_dR_harmful_hi < 0].head(GROUP_K)
@@ -101,7 +101,7 @@ def main() -> None:
     for name, abl in [("baseline", None), ("group_ablated", group)]:
         for i in range(0, len(ps.harmful_val), BATCH):
             enc = tok([chat_prompt(tok, p) for p in ps.harmful_val[i:i + BATCH]], return_tensors="pt",
-                      padding=True, add_special_tokens=False)
+                      padding=True, add_special_tokens=False).to(model.device)
             with torch.no_grad(), NeuronHooks(model, ablate=abl, layers=sorted(abl) if abl else []):
                 g = model.generate(**enc, max_new_tokens=32, do_sample=False, pad_token_id=tok.pad_token_id)
             outs = tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
@@ -110,7 +110,7 @@ def main() -> None:
         "group": {str(k): v for k, v in group.items()}, "group_size": len(sig),
         "harmful_val_refusal_rate": {k: float(np.mean(v)) for k, v in refusals.items()},
     }
-    (ROOT / "artifacts" / "group_ablation.json").write_text(json.dumps(summary, indent=2))
+    (ART / "group_ablation.json").write_text(json.dumps(summary, indent=2))
     print("\n", json.dumps(summary, indent=2))
 
 

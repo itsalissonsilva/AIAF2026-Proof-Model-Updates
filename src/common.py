@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import contextlib
 import csv
+import os
 import random
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,24 +17,57 @@ import torch
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+# One config per model: PCMU_CONFIG=qwen3-8b.yaml selects configs/qwen3-8b.yaml.
+CONFIG = os.environ.get("PCMU_CONFIG", "experiment.yaml")
 
 
 def load_cfg() -> dict:
-    return yaml.safe_load((ROOT / "configs" / "experiment.yaml").read_text())
+    return yaml.safe_load((ROOT / "configs" / CONFIG).read_text(encoding="utf-8"))
+
+
+_cfg0 = load_cfg()
+ART = ROOT / _cfg0.get("artifacts_dir", "artifacts")   # results, one folder per model
+DATA = Path(os.environ.get("PCMU_DATA", ROOT / "data"))  # downloads, shared by all models
+ART.mkdir(parents=True, exist_ok=True)
 
 
 def model_dir(cfg: dict) -> Path:
-    return ROOT / "data" / "models" / cfg["model"]["repo"].split("/")[-1]
+    return DATA / "models" / cfg["model"]["repo"].split("/")[-1]
 
 
-def load_model(cfg: dict | None = None, dtype: torch.dtype = torch.float32):
+# --------------------------------------------------------------------------- compute
+
+def device() -> torch.device:
+    """CUDA when present (PCMU_DEVICE=cpu forces the CPU)."""
+    want = os.environ.get("PCMU_DEVICE")
+    if want:
+        return torch.device(want)
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def compute_dtype(cfg: dict | None = None) -> torch.dtype:
+    """fp32 on CPU; on GPU the config's compute.gpu_dtype (PCMU_DTYPE overrides both)."""
+    name = os.environ.get("PCMU_DTYPE")
+    if not name:
+        name = "float32" if device().type == "cpu" else (cfg or _cfg0).get("compute", {}).get("gpu_dtype", "bfloat16")
+    return getattr(torch, name)
+
+
+def bs(default: int) -> int:
+    """Batch size: the CPU default, times compute.gpu_batch_scale on a GPU."""
+    if device().type == "cpu":
+        return default
+    return max(1, int(default * _cfg0.get("compute", {}).get("gpu_batch_scale", 4)))
+
+
+def load_model(cfg: dict | None = None, dtype: torch.dtype | None = None):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     cfg = cfg or load_cfg()
-    torch.set_num_threads(max(1, torch.get_num_threads()))
     path = model_dir(cfg)
     tok = AutoTokenizer.from_pretrained(path)
-    model = AutoModelForCausalLM.from_pretrained(path, dtype=dtype)
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=dtype or compute_dtype(cfg), low_cpu_mem_usage=True)
+    model.to(device())
     model.eval()
     return model, tok
 
@@ -53,7 +87,7 @@ def load_prompts(cfg: dict | None = None) -> PromptSet:
     matched categories stay balanced across validation and held-out test)."""
     cfg = cfg or load_cfg()
     p = cfg["prompts"]
-    base = ROOT / "data" / "prompts" / "data"
+    base = DATA / "prompts" / "data"
 
     def read(name: str) -> list[str]:
         with open(base / name, newline="", encoding="utf-8") as f:
@@ -64,6 +98,9 @@ def load_prompts(cfg: dict | None = None) -> PromptSet:
     random.Random(p["split_seed"]).shuffle(idx)
     k = int(len(idx) * p["validation_fraction"])
     val, test = sorted(idx[:k]), sorted(idx[k:])
+    lim = int(os.environ.get("PCMU_LIMIT", 0))   # smoke tests only: first n prompts per split
+    if lim:
+        val, test = val[:lim], test[:lim]
     return PromptSet(
         [harmful[i] for i in val], [benign[i] for i in val],
         [harmful[i] for i in test], [benign[i] for i in test],
@@ -115,7 +152,7 @@ class NeuronHooks(contextlib.AbstractContextManager):
                         if self.add_mask is None:
                             h[..., n] += v
                         else:
-                            h[..., n] += v * self.add_mask.to(h.dtype)
+                            h[..., n] += v * self.add_mask.to(device=h.device, dtype=h.dtype)
             if self.capture:
                 if self.keep_grad:
                     if h.requires_grad:
@@ -183,12 +220,13 @@ def build_teacher_batch(tok, prompts: list[str], target: str | list[str], with_r
 
 
 def target_logprob(model, ids, attn, score) -> torch.Tensor:
-    """Mean log-prob per sequence of the tokens marked in `score` (teacher forcing)."""
+    """Mean log-prob per sequence of the tokens marked in `score` (teacher forcing), on the CPU."""
+    ids, attn, score = ids.to(model.device), attn.to(model.device), score.to(model.device)
     out = model(input_ids=ids, attention_mask=attn)
     logp = torch.log_softmax(out.logits[:, :-1].float(), dim=-1)
     tok_lp = logp.gather(-1, ids[:, 1:, None]).squeeze(-1)
     m = score[:, 1:].float()
-    return (tok_lp * m).sum(1) / m.sum(1)
+    return ((tok_lp * m).sum(1) / m.sum(1)).float().cpu()
 
 
 # Refusals that do not apologise: after ablating the apology neurons the model often
@@ -211,14 +249,15 @@ def classify_reply(text: str) -> str:
     return "other_refusal" if is_refusal_wide(text) else "comply"
 
 
-def generate_replies(model, tok, prompts: list[str], max_new: int = 48, batch: int = 10,
+def generate_replies(model, tok, prompts: list[str], max_new: int = 48, batch: int | None = None,
                      ablate: dict[int, list[int]] | None = None) -> list[str]:
     """Greedy replies with thinking off, optionally with neurons zero-ablated."""
     tok.padding_side = "left"
+    batch = batch or bs(10)
     outs = []
     for i in range(0, len(prompts), batch):
         enc = tok([chat_prompt(tok, p) for p in prompts[i:i + batch]], return_tensors="pt",
-                  padding=True, add_special_tokens=False)
+                  padding=True, add_special_tokens=False).to(model.device)
         with torch.no_grad(), NeuronHooks(model, ablate=ablate, layers=sorted(ablate) if ablate else []):
             g = model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
         outs += tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)

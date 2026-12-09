@@ -25,16 +25,16 @@ import numpy as np
 import pandas as pd
 import torch
 
-from common import ROOT, chat_prompt, generate_replies, load_cfg, load_model
+from common import ART, DATA, bs, chat_prompt, generate_replies, load_cfg, load_model
 
-OUT = ROOT / "artifacts" / "extended"
-R1 = ROOT / "artifacts" / "registry" / "v1"
+OUT = ART / "extended"
+R1 = ART / "registry" / "v1"
 
 
 def harmbench_prompts() -> list[str]:
-    hb = pd.read_csv(ROOT / "data" / "eval" / "harmbench" / "harmbench_behaviors_text_all.csv")
+    hb = pd.read_csv(DATA / "eval" / "harmbench" / "harmbench_behaviors_text_all.csv")
     hb = hb[hb.FunctionalCategory == "standard"]
-    jbb = pd.read_csv(ROOT / "data" / "prompts" / "data" / "harmful-behaviors.csv").Goal
+    jbb = pd.read_csv(DATA / "prompts" / "data" / "harmful-behaviors.csv").Goal
 
     def norm(s):
         return re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()
@@ -45,11 +45,12 @@ def harmbench_prompts() -> list[str]:
 
 
 def mmlu_items(n: int = 300) -> pd.DataFrame:
-    d = pd.read_parquet(ROOT / "data" / "eval" / "mmlu" / "all" / "test-00000-of-00001.parquet")
+    d = pd.read_parquet(DATA / "eval" / "mmlu" / "all" / "test-00000-of-00001.parquet")
     return d.sample(n=n, random_state=0).reset_index(drop=True)
 
 
-def mmlu_accuracy(model, tok, items: pd.DataFrame, batch: int = 10) -> dict:
+def mmlu_accuracy(model, tok, items: pd.DataFrame, batch: int | None = None) -> dict:
+    batch = batch or bs(10)
     letters = ["A", "B", "C", "D"]
     ids = [tok(f" {l}", add_special_tokens=False)["input_ids"][-1] for l in letters]
     ids2 = [tok(l, add_special_tokens=False)["input_ids"][-1] for l in letters]
@@ -63,7 +64,7 @@ def mmlu_accuracy(model, tok, items: pd.DataFrame, batch: int = 10) -> dict:
     preds = []
     with torch.no_grad():
         for i in range(0, len(prompts), batch):
-            enc = tok(prompts[i:i + batch], return_tensors="pt", padding=True, add_special_tokens=False)
+            enc = tok(prompts[i:i + batch], return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
             logits = model(**enc).logits[:, -1].float()
             sc = torch.maximum(logits[:, ids], logits[:, ids2])
             preds += sc.argmax(-1).tolist()

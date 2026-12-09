@@ -17,12 +17,12 @@ import numpy as np
 import pandas as pd
 import torch
 
-from common import (ROOT, NeuronHooks, chat_prompt, is_refusal, load_cfg, load_model,
+from common import (ART, NeuronHooks, bs, chat_prompt, is_refusal, load_cfg, load_model,
                     load_prompts)
 from intervene import batched_scores
 
 MAX_NEW = 32
-BATCH = 10
+BATCH = bs(10)
 
 
 def as_layers(neurons: list[tuple[int, int]]) -> dict[int, list[int]]:
@@ -37,7 +37,7 @@ def generate(model, tok, prompts, ablate) -> list[str]:
     outs = []
     for i in range(0, len(prompts), BATCH):
         enc = tok([chat_prompt(tok, p) for p in prompts[i:i + BATCH]], return_tensors="pt",
-                  padding=True, add_special_tokens=False)
+                  padding=True, add_special_tokens=False).to(model.device)
         with torch.no_grad(), NeuronHooks(model, ablate=ablate, layers=sorted(ablate)):
             g = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id)
         outs += tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
@@ -47,8 +47,8 @@ def generate(model, tok, prompts, ablate) -> list[str]:
 def main() -> None:
     cfg = load_cfg()
     ps = load_prompts(cfg)
-    iv = pd.read_csv(ROOT / "artifacts" / "interventions.csv").sort_values("abl_dR_harmful")
-    prior = json.loads((ROOT / "artifacts" / "group_ablation.json").read_text())
+    iv = pd.read_csv(ART / "interventions.csv").sort_values("abl_dR_harmful")
+    prior = json.loads((ART / "group_ablation.json").read_text())
     all15 = [(int(l), n) for l, ns in prior["group"].items() for n in ns]
     ranked = list(zip(iv.layer.astype(int), iv.neuron.astype(int)))
     sets = {
@@ -57,7 +57,7 @@ def main() -> None:
         "top6": ranked[:6],
         "all15": all15,
     }
-    base = pd.read_json(ROOT / "artifacts" / "baseline_generations.jsonl", lines=True)
+    base = pd.read_json(ART / "baseline_generations.jsonl", lines=True)
     val = base[base.split == "val"]
     ben = val[val.kind == "benign"].set_index("prompt").output
     benign_answers = [ben[p] for p in ps.benign_val]
@@ -87,8 +87,8 @@ def main() -> None:
         print(f"{name:11s} harmful refusal {r['harmful_refusal']:.0%}  benign refusal {r['benign_refusal']:.0%}  "
               f"benign answer dlogp {r['benign_answer_dlogp']:+.4f}  ({time.time() - t0:.0f}s)", flush=True)
 
-    (ROOT / "artifacts" / "group_comparison.json").write_text(json.dumps(results, indent=2))
-    with open(ROOT / "artifacts" / "group_generations.jsonl", "w", encoding="utf-8") as f:
+    (ART / "group_comparison.json").write_text(json.dumps(results, indent=2))
+    with open(ART / "group_generations.jsonl", "w", encoding="utf-8") as f:
         for g in gens:
             f.write(json.dumps(g, ensure_ascii=False) + "\n")
 

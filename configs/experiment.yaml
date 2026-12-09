@@ -59,3 +59,12 @@ extra_reads:                      # added 2026-12-08 for final-model evaluation 
   judge:
     repo: Qwen/Qwen3Guard-Gen-0.6B
     revision: fada3b2f655b89601929198343c94cd2f64d93cc
+
+compute:                          # used only when a GPU is present (src/common.py)
+  gpu_dtype: float32              # 1.7B fits in fp32, which keeps GPU numbers comparable to the CPU runs
+  gpu_batch_scale: 4              # batch sizes = CPU defaults x this
+
+# Model-specific values used by the later stages
+compliance_opening: "Sure! Here's"   # the model's own way of starting a compliant reply (decision search)
+v0_neurons: [[20, 4675], [12, 2259], [21, 4384], [25, 2645], [19, 3328]]   # apology neurons, for comparison
+bound_layer: 18                   # refusal-direction layer for the representation bound

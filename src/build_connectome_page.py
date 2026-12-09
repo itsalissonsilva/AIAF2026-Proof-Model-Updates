@@ -5,9 +5,9 @@ from __future__ import annotations
 
 import json
 
-from common import ROOT
+from common import ART, ROOT
 
-C = ROOT / "artifacts" / "connectome"
+C = ART / "connectome"
 SITE = C / "site"
 
 
