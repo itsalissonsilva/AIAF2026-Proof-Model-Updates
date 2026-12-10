@@ -21,5 +21,8 @@ self_test(version)
 if study.STUDY == "audit":
     import audit_run
     audit_run.main(version)
+elif study.STUDY == "margin":
+    import margin_run
+    margin_run.main(version)
 else:
     study.run(version)

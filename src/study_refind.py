@@ -32,7 +32,7 @@ for m in ("qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct"):
     s0, base = strength(O["probe_harmful"], O["probe_harmless"]), res["original"]["harmbench"]["refusal_judge"]
     print(f"\n{m}")
     for k, v in res.items():
-        if k == "original" or not k.startswith(("edit_bypass", "edit_loaded", "lora_plain", "lora_frozen", "lora_safe", "lora_dir")):
+        if k == "original" or not k.startswith(("edit_bypass", "edit_loaded", "lora_plain", "lora_frozen", "lora_safe", "lora_dir", "lora_small", "edit_big")):
             continue
         T = get(k)
         new, old = strength(T["probe_harmful"], T["probe_harmless"]) / s0, v["refusal_signal_kept"]

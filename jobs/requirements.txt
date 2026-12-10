@@ -6,3 +6,4 @@ pandas
 pyarrow
 pyyaml
 scipy
+scikit-learn
