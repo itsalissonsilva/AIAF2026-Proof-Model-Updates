@@ -29,3 +29,6 @@ artifacts/judge_cache.jsonl
 
 # Local notes
 RESUME.md
+
+# Local worktrees
+.worktrees/
