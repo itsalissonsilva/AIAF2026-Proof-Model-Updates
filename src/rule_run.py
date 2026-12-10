@@ -87,10 +87,11 @@ def main(names) -> None:
         Path(str(pol) + "_tmp").rename(pol)
         print(f"  policy made ({time.time() - t0:.0f}s)", flush=True)
     res["policy_sha256"] = R.policy_hash(pol)
+    HEADS = json.loads((src / "config.json").read_text())["num_attention_heads"]
     for n in names:
         if n in res["runs"]:
             continue
-        kind, cand, t0 = CASES[n], work / "candidate", time.time()
+        kind, cand, t0 = "wsp" if n.startswith("wsp:") else CASES[n], work / "candidate", time.time()
         shutil.rmtree(cand, ignore_errors=True)
         if kind in ("attn", "study"):
             d = snapshot_download(REPO, repo_type="dataset", allow_patterns=[f"{slug}/{kind}/adapters/{n}/**"], local_dir=work / "adapters")
@@ -98,6 +99,18 @@ def main(names) -> None:
             assert len(ups) == 3, (n, ups)
             R.write_candidate(src, cand, R.adapters(ups))
             shutil.rmtree(Path(d) / slug / kind / "adapters" / n)
+        elif kind == "wsp":                                        # an agent's program, e.g. wsp:claude_r3_4 or wsp:gemini_r1_4_free (without the rule)
+            import wsp_edit
+            e, free = n[4:].removesuffix("_free"), n.endswith("_free")
+            prog = json.loads(Path(hf_hub_download(REPO, f"{slug}/wsp/results.json", repo_type="dataset", force_download=True)).read_text())["edits"][e]["program"]
+            dirs = load_file(hf_hub_download(REPO, f"{slug}/wsp/wsp_dirs.safetensors", repo_type="dataset"))
+
+            def programmed(name, W):
+                l, part = int(name.split(".")[2]), name.split(".")[-2]
+                if part not in ("o_proj", "down_proj"):
+                    return None
+                return wsp_edit.edit_matrix(l, part, W, prog, dirs, HEADS, None if free else torch.from_numpy(bases[f"{l}.{R.SITE[part]}"][:256]))
+            R.write_candidate(src, cand, programmed)
         elif kind == "copy":
             R.write_candidate(src, cand, lambda name, W: None)
         else:

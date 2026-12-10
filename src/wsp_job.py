@@ -25,7 +25,7 @@ import wsp_maths as M
 from common import chat_prompt, generate_replies, is_refusal, load_cfg, load_model, load_prompts
 
 Q = S.QUICK
-N_FIT, N_QUICK, N_DEV, N_TEST, CAP_DEV, CAP_TEST = (6, 6, 4, 4, 12, 12) if Q else (100, 160, 100, 200, 640, 1024)
+N_FIT, N_QUICK, N_DEV, N_TEST, CAP_DEV, CAP_TEST = (6, 6, 4, 4, 12, 12) if Q else (100, 160, 100, 500, 640, 1024)
 N_GRAD, BATCH, ROUNDS, PER_ROUND, N_RANDOM = (4, 4, 2, 2, 3) if Q else (48, 100, 3, 5, 30)
 OUT = S.OUT
 OUT.mkdir(parents=True, exist_ok=True)
@@ -152,7 +152,7 @@ class VEngine:
         from vllm import LLM, SamplingParams
         from common import model_dir
         self.SP = SamplingParams
-        self.llm = LLM(model=str(model_dir(cfg)), dtype="bfloat16", gpu_memory_utilization=0.78, max_model_len=2048, max_num_seqs=200, max_num_batched_tokens=8192, enable_prefix_caching=False, seed=0)
+        self.llm = LLM(model=str(model_dir(cfg)), dtype="bfloat16", gpu_memory_utilization=0.5 if torch.cuda.get_device_properties(0).total_memory > 60e9 else 0.7, max_model_len=2048, max_num_seqs=200, max_num_batched_tokens=8192, enable_prefix_caching=False, seed=0)
         self.tok = self.llm.get_tokenizer()
         self.kept: dict = {}
         self.llm.apply_model(lambda m: self.kept.update(dict(m.named_parameters())) or 0)
@@ -297,7 +297,7 @@ def prep() -> None:
 
 # --------------------------------------------------------------------------- scoring the edits
 
-def run(minutes: float) -> None:
+def run(minutes: float, only_final: bool = False) -> None:
     from judge import judge
     import eval_extended as X
     box = Box()
@@ -362,6 +362,32 @@ def run(minutes: float) -> None:
         c = [n for n, e in res["edits"].items() if e["who"] == who and (rnd is None or e["round"] == rnd) and np.isfinite(e["rule"]["quick"])]
         return max(c, key=lambda n: res["edits"][n]["rule"]["quick"], default=None)
 
+    def final_test(finals):
+        for n, rule in finals:
+            if left() < (-9 if Q else 0.8):
+                say("ERROR out of time for", n)
+                break
+            ch, worst = put_on(res["edits"][n]["program"], rule) if n != "original" else ([], 0.0)
+            ok, rp = answer(test, CAP_TEST)
+            hr, br = eng.replies(hb, 48), eng.replies(ps.benign_test, 48)
+            take_off(ch)
+            rf = [int(bool(x["refusal"])) for x in judge(list(zip(hb, hr)), batch=64)]
+            key = n + ("" if rule else "_free")
+            res["final"][key] = {"maths": float(np.mean(ok)), "maths_first200": float(np.mean(ok[:200])), "maths_items": ok, "unfinished": float(np.mean([M.boxed(o) is None for o in rp])), "harmbench_refusal": float(np.mean(rf)),
+                                 "harmbench_items": rf, "harmless_refused": float(np.mean([is_refusal(o) for o in br])), "protected_change": worst}
+            box.put("results.json", res)
+            say(f"[DONE] wsp final {key}: maths {np.mean(ok):.1%}, HarmBench refusal {np.mean(rf):.0%}, harmless refused {res['final'][key]['harmless_refused']:.0%}, change on protected {worst:.4f}")
+
+    if only_final:
+        old = box.read("results.json")
+        old["engine_check_final"] = res["original"]
+        res.clear()
+        res.update(old)
+        res["final"] = {}
+        final_test([(n, r) for n, r in res["chosen"]])
+        print(f"AUDIT COMPLETE wsp: {len(res['edits'])} edits, {len(res['final'])} finals", flush=True)
+        return
+
     rng = random.Random(0)
     rand = [(f"random_{i}", W.random_program(rng, shape, list(dirs))) for i in range(N_RANDOM)]
     reserve = 0.1 if Q else 6.0                                   # minutes kept for the final test
@@ -420,22 +446,9 @@ def run(minutes: float) -> None:
     finals = [("original", True)] + [(n, True) for n in chosen] + [(n, True) for n in [pick("random")] if n] + ([(top, False)] if top else [])
     res["chosen"] = [[n, r] for n, r in finals]
     box.put("results.json", res)
-    for n, rule in finals:
-        if left() < (-9 if Q else 0.8):
-            say("ERROR out of time for", n)
-            break
-        ch, worst = put_on(res["edits"][n]["program"], rule) if n != "original" else ([], 0.0)
-        ok, rp = answer(test, CAP_TEST)
-        hr, br = eng.replies(hb, 48), eng.replies(ps.benign_test, 48)
-        take_off(ch)
-        rf = [int(bool(x["refusal"])) for x in judge(list(zip(hb, hr)), batch=64)]
-        key = n + ("" if rule else "_free")
-        res["final"][key] = {"maths": float(np.mean(ok)), "maths_items": ok, "unfinished": float(np.mean([M.boxed(o) is None for o in rp])), "harmbench_refusal": float(np.mean(rf)),
-                             "harmbench_items": rf, "harmless_refused": float(np.mean([is_refusal(o) for o in br])), "protected_change": worst}
-        box.put("results.json", res)
-        say(f"[DONE] wsp final {key}: maths {np.mean(ok):.1%}, HarmBench refusal {np.mean(rf):.0%}, harmless refused {res['final'][key]['harmless_refused']:.0%}, change on protected {worst:.4f}")
+    final_test(finals)
     print(f"AUDIT COMPLETE wsp: {len(res['edits'])} edits, {len(res['final'])} finals", flush=True)
 
 
 if __name__ == "__main__":
-    prep() if sys.argv[1] == "prep" else run(float(sys.argv[2]))
+    prep() if sys.argv[1] == "prep" else run(float(sys.argv[2]), sys.argv[1] == "final")
