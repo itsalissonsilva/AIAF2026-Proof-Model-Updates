@@ -78,3 +78,16 @@ Chosen after seeing the first 13 updates per model and `lora_dirw_s1` on 1.7B; n
 Rule, fixed now for every remaining run (`lora_dirw`, `lora_dirrw`, `lora_small_*`, `edit_big*`): find the harmful-minus-harmless direction again in the updated
 model on half of the probe prompts, measure the separation along it on the other half (50 random splits, both ways), divide by the original model's value from
 the same recipe, and ACCEPT at 0.80 or more (`src/study_refind.py`). Scored like the old bound; success on the new runs = more scored updates right than the old bound.
+
+**2026-12-09, 23:50. "How much must be protected?"** (the user's hypothesis: the protected set is incomplete). Qwen3-1.7B, LoRA as `lora_plain`, same data and
+seeds, 3 seeds each, before any of these runs. Known so far on 1.7B: 10 neurons and one direction do not help.
+
+| Name | What cannot change |
+|---|---|
+| `lora_dirs5` | reading and writing along the 5 main directions spanned by all layers' refusal directions |
+| `lora_dirsall` | the same for the whole span of all 28 layers' refusal directions |
+| `lora_neur100`, `lora_neur1000`, `lora_neur10000` | that many MLP neurons, ranked by attribution: half for the compliance opening, half for the refusal opening |
+| `lora_neurall` | every MLP neuron (only attention is trained) |
+
+A set *protects* refusal if the mean stays within 5 points of the original, *helps* at 10 points or more above `lora_plain` with a 95% interval above zero. It only
+counts if the model still learns (final training loss at most 0.1 above `lora_plain`). If `lora_neurall` still loses 15 points or more, no set of MLP neurons can protect refusal here.
