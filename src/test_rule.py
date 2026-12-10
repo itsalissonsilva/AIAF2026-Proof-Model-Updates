@@ -91,6 +91,7 @@ good, bad, tiny = update(0.004, True), update(0.004, False), update(1e-6, False)
 assert truth(good, pol) and not truth(bad, pol)
 expect("update that follows the rule", True, good)
 expect("update that breaks the rule", False, bad)
+expect("enormous update", False, update(40.0, False))
 expect("tiny free update inside the limit", truth(tiny, pol), tiny)
 body = lambda f: lambda b: b[:8] + f(np.frombuffer(b[8:], dtype="<u2").reshape(-1, 3).copy()).tobytes()
 

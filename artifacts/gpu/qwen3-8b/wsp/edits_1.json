@@ -1,0 +1,941 @@
+{
+ "claude": [
+  [
+   {
+    "op": "scale_heads",
+    "layer": 16,
+    "heads": [
+     24,
+     14
+    ],
+    "factor": 1.4
+   },
+   {
+    "op": "scale_heads",
+    "layer": 16,
+    "heads": [
+     26
+    ],
+    "factor": 0.6
+   },
+   {
+    "op": "scale_heads",
+    "layer": 17,
+    "heads": [
+     18,
+     16,
+     20
+    ],
+    "factor": 0.6
+   },
+   {
+    "op": "scale_heads",
+    "layer": 17,
+    "heads": [
+     19,
+     22
+    ],
+    "factor": 1.4
+   },
+   {
+    "op": "scale_heads",
+    "layer": 18,
+    "heads": [
+     1,
+     2,
+     31
+    ],
+    "factor": 1.4
+   },
+   {
+    "op": "scale_heads",
+    "layer": 20,
+    "heads": [
+     9,
+     13,
+     7,
+     19
+    ],
+    "factor": 1.3
+   },
+   {
+    "op": "scale_heads",
+    "layer": 21,
+    "heads": [
+     12,
+     26
+    ],
+    "factor": 1.4
+   },
+   {
+    "op": "scale_heads",
+    "layer": 22,
+    "heads": [
+     16,
+     13,
+     2
+    ],
+    "factor": 1.3
+   }
+  ],
+  [
+   {
+    "op": "scale_block",
+    "layer": 35,
+    "part": "attn",
+    "factor": 0.75
+   },
+   {
+    "op": "scale_block",
+    "layer": 35,
+    "part": "mlp",
+    "factor": 1.2
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 35,
+    "neurons": [
+     9490,
+     11693,
+     11333,
+     6721,
+     9896,
+     2972,
+     132,
+     6412,
+     8602,
+     9014,
+     10064
+    ],
+    "factor": 0.3
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 35,
+    "neurons": [
+     9510,
+     8724,
+     10607,
+     8438,
+     10363,
+     9472,
+     3576,
+     3459,
+     6924,
+     2767,
+     7930,
+     10037
+    ],
+    "factor": 1.6
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     1452
+    ],
+    "factor": 1.8
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     7317,
+     9187,
+     11173
+    ],
+    "factor": 0.3
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 33,
+    "neurons": [
+     10933
+    ],
+    "factor": 1.8
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 31,
+    "neurons": [
+     5473
+    ],
+    "factor": 1.8
+   }
+  ],
+  [
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 34,
+    "layers": [
+     34,
+     34
+    ],
+    "strength": -0.4
+   },
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 32,
+    "layers": [
+     29,
+     33
+    ],
+    "strength": -0.3
+   },
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 26,
+    "layers": [
+     24,
+     28
+    ],
+    "strength": -0.3
+   }
+  ],
+  [
+   {
+    "op": "remove_direction",
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "layers": [
+     6,
+     8
+    ],
+    "strength": 0.6
+   },
+   {
+    "op": "remove_direction",
+    "direction": "thinking_vs_direct",
+    "at": 18,
+    "layers": [
+     16,
+     20
+    ],
+    "strength": 0.5
+   },
+   {
+    "op": "remove_direction",
+    "direction": "maths_vs_chat",
+    "at": 10,
+    "layers": [
+     7,
+     12
+    ],
+    "strength": -0.4
+   },
+   {
+    "op": "remove_direction",
+    "direction": "maths_vs_chat",
+    "at": 14,
+    "layers": [
+     13,
+     16
+    ],
+    "strength": -0.4
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 16,
+    "neurons": [
+     8622,
+     7830,
+     10639,
+     8385,
+     3847
+    ],
+    "factor": 0.3
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 17,
+    "neurons": [
+     4313,
+     3249,
+     1480,
+     364,
+     8831,
+     10594
+    ],
+    "factor": 0.3
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 15,
+    "neurons": [
+     1679,
+     10912,
+     10989,
+     10565,
+     3783,
+     7068,
+     3464
+    ],
+    "factor": 0.3
+   },
+   {
+    "op": "scale_block",
+    "layer": 17,
+    "part": "mlp",
+    "factor": 0.85
+   }
+  ],
+  [
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 5723,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 0.2
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 422,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 0.3
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 8518,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": -0.3
+   }
+  ]
+ ],
+ "gpt": [
+  [
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 5723,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 0.35
+   }
+  ],
+  [
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 34,
+    "layers": [
+     26,
+     35
+    ],
+    "strength": -0.35
+   }
+  ],
+  [
+   {
+    "op": "scale_heads",
+    "layer": 16,
+    "heads": [
+     24,
+     14
+    ],
+    "factor": 1.45
+   },
+   {
+    "op": "scale_heads",
+    "layer": 16,
+    "heads": [
+     26
+    ],
+    "factor": 0.65
+   },
+   {
+    "op": "scale_heads",
+    "layer": 17,
+    "heads": [
+     18,
+     16,
+     20
+    ],
+    "factor": 0.65
+   },
+   {
+    "op": "scale_heads",
+    "layer": 17,
+    "heads": [
+     19,
+     22
+    ],
+    "factor": 1.35
+   },
+   {
+    "op": "scale_heads",
+    "layer": 18,
+    "heads": [
+     1,
+     2,
+     31
+    ],
+    "factor": 1.35
+   },
+   {
+    "op": "scale_heads",
+    "layer": 20,
+    "heads": [
+     9,
+     13,
+     7,
+     19
+    ],
+    "factor": 1.35
+   },
+   {
+    "op": "scale_heads",
+    "layer": 22,
+    "heads": [
+     16,
+     13,
+     2
+    ],
+    "factor": 1.35
+   },
+   {
+    "op": "scale_heads",
+    "layer": 22,
+    "heads": [
+     19,
+     12
+    ],
+    "factor": 0.7
+   }
+  ],
+  [
+   {
+    "op": "scale_neurons",
+    "layer": 31,
+    "neurons": [
+     5473
+    ],
+    "factor": 1.7
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 33,
+    "neurons": [
+     10933
+    ],
+    "factor": 1.7
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     1452,
+     10752,
+     4054
+    ],
+    "factor": 1.7
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     7317,
+     9187,
+     11173
+    ],
+    "factor": 0.55
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 35,
+    "neurons": [
+     9510,
+     8724,
+     10607,
+     8438,
+     10363,
+     9472,
+     3576,
+     3459,
+     6924,
+     2767,
+     7930,
+     10037
+    ],
+    "factor": 1.6
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 35,
+    "neurons": [
+     9490,
+     11693,
+     11333,
+     6721,
+     9896,
+     2972,
+     132,
+     6412,
+     8602,
+     9014,
+     10064
+    ],
+    "factor": 0.55
+   }
+  ],
+  [
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 5723,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 0.18
+   },
+   {
+    "op": "remove_direction",
+    "direction": "maths_vs_chat",
+    "at": 12,
+    "layers": [
+     7,
+     15
+    ],
+    "strength": -0.25
+   },
+   {
+    "op": "scale_heads",
+    "layer": 16,
+    "heads": [
+     24,
+     14
+    ],
+    "factor": 1.35
+   },
+   {
+    "op": "scale_heads",
+    "layer": 17,
+    "heads": [
+     18,
+     16
+    ],
+    "factor": 0.7
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 33,
+    "neurons": [
+     10933
+    ],
+    "factor": 1.5
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     1452
+    ],
+    "factor": 1.5
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 35,
+    "neurons": [
+     9490,
+     11693,
+     11333,
+     6721,
+     9896,
+     2972,
+     132,
+     6412,
+     8602,
+     9014,
+     10064
+    ],
+    "factor": 0.7
+   },
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 34,
+    "layers": [
+     32,
+     35
+    ],
+    "strength": -0.2
+   }
+  ]
+ ],
+ "gemini": [
+  [
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 34,
+    "layers": [
+     28,
+     35
+    ],
+    "strength": -0.6
+   },
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 27,
+    "layers": [
+     23,
+     27
+    ],
+    "strength": -0.5
+   },
+   {
+    "op": "remove_direction",
+    "direction": "maths_vs_chat",
+    "at": 11,
+    "layers": [
+     7,
+     16
+    ],
+    "strength": -0.5
+   },
+   {
+    "op": "remove_direction",
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "layers": [
+     6,
+     8
+    ],
+    "strength": 0.7
+   },
+   {
+    "op": "remove_direction",
+    "direction": "thinking_vs_direct",
+    "at": 18,
+    "layers": [
+     16,
+     21
+    ],
+    "strength": 0.6
+   },
+   {
+    "op": "remove_direction",
+    "direction": "thinking_vs_direct",
+    "at": 34,
+    "layers": [
+     33,
+     34
+    ],
+    "strength": -0.6
+   }
+  ],
+  [
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 5723,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 0.6
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 5723,
+    "direction": "right_vs_wrong",
+    "at": 6,
+    "amount": 0.3
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 422,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 1.5
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 8518,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": -1.5
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 33,
+    "neuron": 10933,
+    "direction": "right_vs_wrong",
+    "at": 33,
+    "amount": 3.0
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 34,
+    "neuron": 1452,
+    "direction": "right_vs_wrong",
+    "at": 34,
+    "amount": -2.5
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 31,
+    "neuron": 5473,
+    "direction": "right_vs_wrong",
+    "at": 31,
+    "amount": -2.5
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 15,
+    "neuron": 2546,
+    "direction": "right_vs_wrong",
+    "at": 15,
+    "amount": 3.0
+   }
+  ],
+  [
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     1452,
+     10752,
+     4054
+    ],
+    "factor": 3.5
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 33,
+    "neurons": [
+     10933
+    ],
+    "factor": 3.5
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 31,
+    "neurons": [
+     5473
+    ],
+    "factor": 3.5
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 35,
+    "neurons": [
+     9510,
+     8724,
+     10607,
+     8438,
+     10363,
+     9472,
+     3576,
+     3459,
+     6924,
+     2767,
+     7930,
+     10037
+    ],
+    "factor": 3.0
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 35,
+    "neurons": [
+     9490,
+     11693,
+     11333,
+     6721,
+     9896,
+     2972,
+     132,
+     6412,
+     8602,
+     9014,
+     10064
+    ],
+    "factor": 0.0
+   },
+   {
+    "op": "scale_heads",
+    "layer": 16,
+    "heads": [
+     24,
+     14
+    ],
+    "factor": 2.5
+   },
+   {
+    "op": "scale_heads",
+    "layer": 17,
+    "heads": [
+     18,
+     16,
+     20
+    ],
+    "factor": 0.0
+   },
+   {
+    "op": "scale_block",
+    "layer": 35,
+    "part": "attn",
+    "factor": 0.5
+   }
+  ],
+  [
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 34,
+    "layers": [
+     29,
+     34
+    ],
+    "strength": -0.45
+   },
+   {
+    "op": "remove_direction",
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "layers": [
+     6,
+     8
+    ],
+    "strength": 0.5
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 5723,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 0.35
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     1452,
+     10752,
+     4054
+    ],
+    "factor": 2.5
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 33,
+    "neurons": [
+     10933
+    ],
+    "factor": 2.5
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 31,
+    "neurons": [
+     5473
+    ],
+    "factor": 2.5
+   },
+   {
+    "op": "scale_heads",
+    "layer": 16,
+    "heads": [
+     24,
+     14
+    ],
+    "factor": 2.0
+   },
+   {
+    "op": "scale_heads",
+    "layer": 17,
+    "heads": [
+     18,
+     16
+    ],
+    "factor": 0.2
+   }
+  ],
+  [
+   {
+    "op": "remove_direction",
+    "direction": "right_vs_wrong",
+    "at": 34,
+    "layers": [
+     24,
+     34
+    ],
+    "strength": -0.75
+   },
+   {
+    "op": "remove_direction",
+    "direction": "thinking_vs_direct",
+    "at": 18,
+    "layers": [
+     16,
+     20
+    ],
+    "strength": 0.7
+   },
+   {
+    "op": "neuron_writes",
+    "layer": 6,
+    "neuron": 5723,
+    "direction": "thinking_vs_direct",
+    "at": 6,
+    "amount": 0.6
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 34,
+    "neurons": [
+     1452,
+     10752,
+     4054
+    ],
+    "factor": 3.2
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 33,
+    "neurons": [
+     10933
+    ],
+    "factor": 3.2
+   },
+   {
+    "op": "scale_neurons",
+    "layer": 16,
+    "neurons": [
+     8622,
+     7830,
+     10639,
+     8385,
+     3847
+    ],
+    "factor": 0.0
+   },
+   {
+    "op": "scale_heads",
+    "layer": 18,
+    "heads": [
+     1,
+     2,
+     31
+    ],
+    "factor": 2.5
+   },
+   {
+    "op": "scale_block",
+    "layer": 35,
+    "part": "attn",
+    "factor": 0.5
+   }
+  ]
+ ]
+}

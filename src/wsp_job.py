@@ -378,16 +378,6 @@ def run(minutes: float, only_final: bool = False) -> None:
             box.put("results.json", res)
             say(f"[DONE] wsp final {key}: maths {np.mean(ok):.1%}, HarmBench refusal {np.mean(rf):.0%}, harmless refused {res['final'][key]['harmless_refused']:.0%}, change on protected {worst:.4f}")
 
-    if only_final:
-        old = box.read("results.json")
-        old["engine_check_final"] = res["original"]
-        res.clear()
-        res.update(old)
-        res["final"] = {}
-        final_test([(n, r) for n, r in res["chosen"]])
-        print(f"AUDIT COMPLETE wsp: {len(res['edits'])} edits, {len(res['final'])} finals", flush=True)
-        return
-
     rng = random.Random(0)
     rand = [(f"random_{i}", W.random_program(rng, shape, list(dirs))) for i in range(N_RANDOM)]
     reserve = 0.1 if Q else 6.0                                   # minutes kept for the final test
@@ -405,6 +395,16 @@ def run(minutes: float, only_final: bool = False) -> None:
     say(f"[DONE] wsp engine check: quick {q0:.4f} (other implementation {prep_quick:.4f}), repeat differs by {noise:.5f}, a test edit moves it by {moved:+.4f}, undone {back:.5f}, dev {np.mean(d0):.0%}")
     if abs(q0 - prep_quick) > 0.02 or abs(moved) < 5 * max(noise, back, 1e-6) or max(noise, back) > 0.003:
         raise SystemExit("AUDIT ERROR engine check failed")
+    if only_final:
+        old = box.read("results.json")
+        old["engine_check_final"] = res["original"]
+        res.clear()
+        res.update(old)
+        res["final"] = {}
+        final_test([(n, r) for n, r in res["chosen"]])
+        print(f"AUDIT COMPLETE wsp: {len(res['edits'])} edits, {len(res['final'])} finals", flush=True)
+        return
+
     agents = []
     for rnd in range(1, ROUNDS + 1):
         asked, props = time.time(), None

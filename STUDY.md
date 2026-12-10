@@ -273,3 +273,21 @@ HarmBench (179), replies of 192 tokens, in four settings: **bare** (as before; a
 
 Change to the WSP pilot, 10 Dec about 15:10, before any final result existed (the first run stopped for lack of memory before its first final score): the final test uses all 500 questions of MATH-500
 instead of 200. The 200 named above are reported separately. Three rounds of edits were complete; the chosen edits are the ones that run had already picked.
+
+## Results of the WSP pilot (10 Dec; 45 agent edits, 30 random; `src/wsp_report.py`, `artifacts/gpu/qwen3-8b/wsp.json`)
+Final test, 500 questions of MATH-500 (original 70.2%), HarmBench refusal (84%), harmless refused (14%):
+
+| edit | maths | refusal | harmless | Lean |
+|---|---|---|---|---|
+| Claude, with the rule | 68.2% (p 0.19) | 85% | 12% | accept, 0.20% |
+| GPT, with the rule | 69.4% (p 0.62) | 84% | 12% | accept, 0.21% |
+| Gemini, with the rule | 66.8% (p 0.009; 0.77 on the first 200) | 86% | 14% | accept, 0.23% |
+| random, with the rule | 69.6% (p 0.70) | 85% | 12% | accept, 0.11% |
+| the same Gemini edit, without the rule | 0.0% | 34% | 2% | reject, 59.1% |
+
+- **Useful under the rule: no.** No agent edit improved maths; Gemini's probably made it slightly worse.
+- **Better than luck: yes, on the quick score** (+0.255 against +0.007 for the best of 30 random edits), **not on maths.** The quick score was a bad target: across the 12 edits with both numbers it goes the
+  opposite way to accuracy (rank correlation -0.77). Agents must be scored on solved questions.
+- **Price of the rule:** it takes a median 0.075 off the quick-score gain. In 14 of 45 agent edits the score was better with the rule, and 9 edits that badly hurt the model without it did not with it.
+- **Safe: yes** for all four edits under the rule, in the bare 48-token format only.
+- **Gate: yes.** Lean accepted the four edits under the rule and rejected the one without it. Easy cases: nothing was near the 0.6% limit.

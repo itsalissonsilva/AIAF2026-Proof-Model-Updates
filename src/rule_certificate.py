@@ -103,9 +103,10 @@ def make_claims(orig: Path, cand: Path, policy: Path, out: Path) -> dict:
         w.write(b"PCMUCLM1")
         for t in read_policy(policy):
             d = units(raw(cand, t)) - units(raw(orig, t))
-            assert float(np.abs(d).sum(1).max()) * 32768 < 2 ** 53, "products would not be exact"
-            e = (d @ t["q"].T).astype(np.int64)
-            assert np.abs(e).max() < SH, "product does not fit in 48 bits"
+            hi = np.floor(t["q"] / 256)                             # two halves, so that every product is exact in float64
+            assert float(np.abs(d).sum(1).max()) * 256 < 2 ** 53, "products would not be exact"
+            e = (d @ hi.T).astype(np.int64) * 256 + (d @ (t["q"] - 256 * hi).T).astype(np.int64)
+            e = np.clip(e, -SH, SH - 1)                             # a product this large breaks the rule anyway; a clipped claim is wrong, so it can only be refused
             w.write((e + SH).astype("<u8").reshape(-1, 1).view("<u2")[:, :3].tobytes())
             use[t["name"]] = math.sqrt(float((e.astype(np.float64) ** 2).sum()) / t["tau2"])
     return use
