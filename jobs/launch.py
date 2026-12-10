@@ -16,16 +16,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = "pytorch/pytorch:2.10.0-cuda12.6-cudnn9-runtime"
 FILES = ["configs/*.yaml", "jobs/*", "src/*.py", "lean/*.lean", "lean/PCMU/*.lean", "lean/lean-toolchain", "lean/lake-manifest.json",
-         "artifacts/registry/v1/neuron_registry.json", "artifacts/decision_interventions.csv"]
+         "artifacts/registry/v1/neuron_registry.json", "artifacts/gpu/*/neuron_registry.json", "artifacts/decision_interventions.csv"]
 MAX_ENV = 120_000  # Linux allows 128 KiB per environment string
 
 
-def bundle() -> str:
+def bundle(skip: tuple = ()) -> str:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz", compresslevel=9) as t:
         for pat in FILES:
             for p in sorted(ROOT.glob(pat)):
-                if p.is_file() and not p.name.startswith(("mirror_", "connectome", "build_connectome")) and not p.name.endswith(("_report.py", "study_refind.py", "audit_check.py")):
+                if p.is_file() and p.name not in skip and not p.name.startswith(("mirror_", "connectome", "build_connectome")) and not p.name.endswith(("_report.py", "study_refind.py", "audit_check.py")):
                     data = p.read_bytes()
                     if p.suffix in {".sh", ".py", ".txt", ".lean", ".yaml"}:
                         data = data.replace(b"\r\n", b"\n")
@@ -52,12 +52,13 @@ def main() -> None:
     ap.add_argument("--study", default="study")
     ap.add_argument("--retry", action="store_true", help="restart on failure with smaller batches")
     ap.add_argument("--hub", default="", help="private dataset repo for results; passes the local login to the job as a secret")
+    ap.add_argument("--skip", default="", help="file names to leave out of the bundle, when it is too big")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     from huggingface_hub import get_token, run_job
     from huggingface_hub.utils import get_session
     price = {h["name"]: h["unitCostUSD"] for h in get_session().get("https://huggingface.co/api/jobs/hardware", timeout=30).json()}[a.flavor]
-    b = bundle()
+    b = bundle(tuple(a.skip.split(",")))
     print(f"bundle {len(b):,} chars; {a.flavor} at ${price * 60:.2f}/h; maximum cost ${price * minutes(a.timeout):.2f} (timeout {a.timeout})")
     cmd = ("set -euo pipefail; mkdir -p /tmp/work && cd /tmp/work; "
            "python -c \"import os,base64,io,tarfile; tarfile.open(fileobj=io.BytesIO(base64.b64decode(os.environ['PCMU_BUNDLE'])),mode='r:gz').extractall('.')\"; "

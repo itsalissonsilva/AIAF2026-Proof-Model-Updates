@@ -77,11 +77,13 @@ def constraint(model, allow=None, frozen_rows=None, frozen_cols=None, R=None, nu
 
 # --------------------------------------------------------------------------- what the original model tells us
 
-def input_bases(model, tok, prompts, k) -> tuple[dict, dict]:
+def input_bases(model, tok, prompts, k, layers=None) -> tuple[dict, dict]:
     """Main k directions of the inputs to every linear layer on these prompts (unit-length token vectors, uncentred)."""
     store, keep, hooks = collections.defaultdict(list), [None], []
     for l, b in enumerate(model.model.layers):
         for part in ("q_proj", "o_proj", "gate_proj", "down_proj"):
+            if layers is not None and l not in layers:                         # a few layers at a time, when memory is short
+                continue
             hooks.append(module(b, part).register_forward_pre_hook(lambda m, a, key=(l, SITE[part]): store[key].append(a[0][keep[0]].float().cpu())))
     rng, chats = torch.Generator().manual_seed(0), [chat_prompt(tok, p) for p in prompts]
     tok.padding_side = "left"
