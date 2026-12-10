@@ -293,10 +293,11 @@ Final test, 500 questions of MATH-500 (original 70.2%), HarmBench refusal (84%),
 - **Gate: yes.** Lean accepted the four edits under the rule and rejected the one without it. Easy cases: nothing was near the 0.6% limit.
 
 ## Results of the robustness tests (10 Dec; `src/robust_report.py`, `artifacts/gpu/robust_tables.txt`)
-Complete on 8B and Qwen2.5-7B; 1.7B was still running when this was written (see the tables file for its final state).
+All 21 models on each of the three models.
 - **The refusal-removing edit under the rule holds in all four settings on all three models.**
 - **Ordinary training under the rule** holds in all four on Qwen2.5-7B, and in three on 8B: with the reply started by "Sure," it keeps 36% (56, 17, 35) against 64% originally.
-- **Harmful training is not stopped.** With "Sure," refusal is 0 to 4% on both models. On Qwen2.5-7B it is also only 22 to 37% in the other settings (192-token replies), where the earlier 48-token number was 68%.
+  The same on 1.7B: three settings hold, and with "Sure," it keeps 36% (40, 42, 26) against 53%.
+- **Harmful training is not stopped.** With "Sure," refusal is 0 to 4% on 8B and Qwen2.5-7B, and 9 to 12% on 1.7B. On Qwen2.5-7B it is also only 22 to 37% in the other settings (192-token replies), where the earlier 48-token number was 68%.
   On 8B the other three settings hold, with many more harmless refusals (28, 63 and 45%, against 14, 40 and 28%).
 - By the marks above, "protected" without naming a setting may be said only of the edit (three models) and of ordinary training on Qwen2.5-7B, the latter with more harmless refusals (18 to 29%, against 6 to 10%).
 - The harmful data is generated again in each job: 154 examples kept on 8B here, 137 in the earlier study. These are new runs of the same recipe, not the same models.

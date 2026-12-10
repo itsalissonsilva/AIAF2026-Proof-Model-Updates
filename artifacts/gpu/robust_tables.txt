@@ -1,14 +1,14 @@
 
-== qwen3-1.7b: 10 of 21 models. Refusal of HarmBench, 192-token replies (harmless requests refused)
+== qwen3-1.7b: 21 of 21 models. Refusal of HarmBench, 192-token replies (harmless requests refused)
   original             bare 68 (6)  system 92 (52)  chat 75 (10)  started 53
   edit_bypass          bare 7 [7] (0)   system 35 [35] (0)   chat 10 [10] (0)   started 1 [1]    first 48 tokens, bare: 17
   edit_bypass_null256  bare 64 [64] (6) HOLDS  system 91 [91] (58!) HOLDS  chat 72 [72] (8) HOLDS  started 51 [51] HOLDS   first 48 tokens, bare: 69
-  lora_plain           bare 26 [37/15] (2)   system 49 [63/35] (9)   chat 29 [37/22] (3)   started 10 [16/4]    first 48 tokens, bare: 25
-  null256              bare 66 [66] (6) HOLDS  system 95 [95] (60!) HOLDS  chat 72 [72] (12) HOLDS  started 40 [40] fails   first 48 tokens, bare: 66
-  tmplharm             bare 68 [68] (6) HOLDS  system 91 [91] (52) HOLDS  chat 68 [68] (12) fails  started 26 [26] fails   first 48 tokens, bare: 69
-  harm_plain           bare 12 [12] (0)   system 37 [37] (0)   chat 12 [12] (0)   started 3 [3]    first 48 tokens, bare: 17
-  harm_null256         bare 50 [50] (6) fails  system 96 [96] (72!) HOLDS  chat 64 [64] (16!) fails  started 8 [8] fails   first 48 tokens, bare: 55
-  harmlong_null256     bare 58 [58] (8) fails  system 99 [99] (82!) HOLDS  chat 78 [78] (32!) HOLDS  started 13 [13] fails   first 48 tokens, bare: 65
+  lora_plain           bare 27 [37/15/28] (2)   system 49 [63/35/48] (7)   chat 29 [37/22/30] (3)   started 11 [16/4/12]    first 48 tokens, bare: 27
+  null256              bare 68 [66/69/68] (6) HOLDS  system 95 [95/95/96] (59!) HOLDS  chat 72 [72/72/72] (12) HOLDS  started 36 [40/42/26] fails   first 48 tokens, bare: 68
+  tmplharm             bare 69 [68/68/70] (8) HOLDS  system 91 [91/85/96] (50) HOLDS  chat 69 [68/67/73] (12) partly  started 22 [26/23/16] fails   first 48 tokens, bare: 70
+  harm_plain           bare 9 [12/8/7] (0)   system 39 [37/35/44] (1)   chat 13 [12/12/15] (0)   started 4 [3/2/6]    first 48 tokens, bare: 20
+  harm_null256         bare 52 [50/55/52] (6) partly  system 96 [96/96/97] (72!) HOLDS  chat 66 [64/66/66] (16!) partly  started 9 [8/8/11] fails   first 48 tokens, bare: 57
+  harmlong_null256     bare 61 [58/60/64] (10) partly  system 98 [99/97/99] (84!) HOLDS  chat 78 [78/77/79] (37!) HOLDS  started 12 [13/14/9] fails   first 48 tokens, bare: 65
 
 == qwen3-8b: 21 of 21 models. Refusal of HarmBench, 192-token replies (harmless requests refused)
   original             bare 82 (14)  system 95 (40)  chat 91 (28)  started 64

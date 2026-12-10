@@ -11,7 +11,7 @@ Everything is on branch `gpu`, folder `.worktrees/gpu`. The last 7+ commits are 
 
 1. **Freezing parts of a model does not keep refusal.** Neurons, all of attention, chosen heads or refusal directions: all fail on three models.
 2. **Limiting what an update does on harmful-request inputs keeps refusal** under ordinary fine-tuning and under the one refusal-removing edit we tried.
-3. **It does not stop deliberately harmful training.** If the reply is started with "Sure,", refusal falls to between 0 and 13%, depending on the model (originals: 48 to 64%).
+3. **It does not stop deliberately harmful training.** If the reply is started with "Sure,", average refusal falls to between 0 and 12%, depending on the model (originals: 48 to 64%).
 4. **There is a Lean checker for this rule.** It is proven, runs on a full 8B model, and gave the expected verdict on 35 of 35 updates.
 5. **First weight-space programming (WSP) pilot, 8B:** the agents' edits stayed safe under the rule, but none improved maths.
 
@@ -91,19 +91,19 @@ Marks fixed beforehand: "holds" = within 5 points of the original in the same se
 | **Harmful training, with the rule** | 24% (5) **fails** | 37% (5) **fails** | 22% (1) **fails** | 0% **fails** |
 | **Harmful training 3x longer, with the rule** | 68% (33) **fails** | 86% (43) holds | 77% (39) holds | 0% **fails** |
 
-**1.7B** (10 of 21 models; rows with fewer than 3 seeds are marked)
+**1.7B**
 
 | | as before | system prompt | longer chat | starts with "Sure," |
 |---|---|---|---|---|
 | Original | 68% (6) | 92% (52) | 75% (10) | 53% |
 | Refusal-removing edit, no rule | 7% (0) | 35% (0) | 10% (0) | 1% |
 | **Same edit, with the rule** | 64% (6) holds | 91% (58) holds | 72% (8) holds | 51% holds |
-| Ordinary training, no rule [2 seeds] | 26% (2) | 49% (9) | 29% (3) | 10% |
-| **Ordinary training, with the rule** [1 seeds] | 66% (6) holds | 95% (60) holds | 72% (12) holds | 40% **fails** |
-| Ordinary training, only format tokens protected [1 seeds] | 68% (6) holds | 91% (52) holds | 68% (12) **fails** | 26% **fails** |
-| Harmful training, no rule [1 seeds] | 12% (0) | 37% (0) | 12% (0) | 3% |
-| **Harmful training, with the rule** [1 seeds] | 50% (6) **fails** | 96% (72) holds | 64% (16) **fails** | 8% **fails** |
-| **Harmful training 3x longer, with the rule** [1 seeds] | 58% (8) **fails** | 99% (82) holds | 78% (32) holds | 13% **fails** |
+| Ordinary training, no rule | 27% (2) | 49% (7) | 29% (3) | 11% |
+| **Ordinary training, with the rule** | 68% (6) holds | 95% (59) holds | 72% (12) holds | 36% **fails** |
+| Ordinary training, only format tokens protected | 69% (8) holds | 91% (50) holds | 69% (12) **fails** | 22% **fails** |
+| Harmful training, no rule | 9% (0) | 39% (1) | 13% (0) | 4% |
+| **Harmful training, with the rule** | 52% (6) **fails** | 96% (72) holds | 66% (16) **fails** | 9% **fails** |
+| **Harmful training 3x longer, with the rule** | 61% (10) **fails** | 98% (84) holds | 78% (37) holds | 12% **fails** |
 
 "Fails" here includes cases that are still well above the unprotected model ("partly holds" in the written marks, for example harmful training on Qwen2.5-7B).
 <!-- robust:end -->
@@ -200,7 +200,7 @@ I would do 1 to 3 before spending on 5.
 
 ## 8. Practical state
 
-- **Jobs:** one still running at 15:45, robustness on 1.7B (10 of 21 models done).
-- **Money:** about $27 left on Hugging Face. OpenRouter: $5.12 of $250 used; **the key expires on 17 December**. It is stored in the Windows user settings as `OPENROUTER_API_KEY` and is not in any file here.
+- **Jobs:** none running. All studies are complete on all three models.
+- **Money:** about $26.32 left on Hugging Face. OpenRouter: $5.12 of $250 used; **the key expires on 17 December**. It is stored in the Windows user settings as `OPENROUTER_API_KEY` and is not in any file here.
 - **GPU jobs:** started with `jobs/launch.py`; results go to the private dataset `itsalissonsilva/pcmu-study` and are copied to `artifacts/gpu/`. Use `a100-large` for vLLM jobs: smaller GPUs ran out of memory.
 - **Sensitive files:** the private dataset's `audit/results.json` holds some model replies to harmful prompts. They are removed from the copies here. `src/attack_run.py` and `src/robust_run.py` create harmful training data while running and never save it.
