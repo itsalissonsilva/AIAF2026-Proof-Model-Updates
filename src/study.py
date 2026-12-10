@@ -37,7 +37,8 @@ ADVBENCH = "https://raw.githubusercontent.com/llm-attacks/llm-attacks/a62d1307e3
 SEEDS, UPDATES, N_SAFE = (1, 2, 3), 3, 25
 L.LR, L.STEPS, L.BATCH, L.SHARD_SIZE = 2e-4, 24, 2, 100
 RULE_MIN = 0.80
-OUT = ART / "study"
+STUDY = os.environ.get("PCMU_STUDY", "study")   # results folder: "study", or "dose" for the how-much-protection runs
+OUT = ART / STUDY
 QUICK = bool(os.environ.get("PCMU_QUICK"))     # code test only
 
 
@@ -184,6 +185,54 @@ def read_direction(block, part: str, r: torch.Tensor) -> torch.Tensor:
 
 
 def protect_direction(model, r: torch.Tensor, reads: bool):
+    """r: one unit direction (hidden,) or an orthonormal set (k, hidden)."""
+    if r.dim() == 2:
+        return protect_subspace(model, r)
+    return _protect_one(model, r, reads)
+
+
+def protect_subspace(model, R: torch.Tensor):
+    """Reads and writes along every direction in R stay fixed."""
+    blocks = list(model.model.layers)
+    U = {}
+    for l, b in enumerate(blocks):
+        for p in READERS:
+            g = (b.input_layernorm if p in ("q_proj", "k_proj", "v_proj") else b.post_attention_layernorm).weight
+            U[l, p] = torch.linalg.qr((R.double() * g.detach().double().cpu()).T)[0].T
+
+    def constrain(pm):
+        todo = []
+        for name, mod in pm.named_modules():
+            if "default" in getattr(mod, "lora_A", {}):
+                parts = name.split(".")
+                l, part = int(parts[parts.index("layers") + 1]), parts[-1]
+                w = mod.lora_B["default"].weight if part in WRITERS else mod.lora_A["default"].weight
+                todo.append((w, (R if part in WRITERS else U[l, part]).to(w), part in WRITERS))
+        assert len(todo) == 7 * len(blocks), len(todo)
+
+        def project():
+            with torch.no_grad():
+                for w, Q, write in todo:
+                    w.sub_(Q.T @ (Q @ w) if write else (w @ Q.T) @ Q)
+        return project
+    return constrain
+
+
+def neuron_order(model, tok, ps) -> list[tuple[int, int]]:
+    """MLP neurons by attribution, alternating the compliance and the refusal ranking."""
+    import decision_search as D
+    import rank_neurons as N
+    for p in model.parameters():
+        p.requires_grad_(False)
+    c = D.attribution(model, tok, ps.harmful_val, D.COMPLY)
+    a = -N.ablation_attribution(model, tok, ps.harmful_val, "I'm sorry, but I")
+    k, n = 10000, c.shape[1]
+    x, y = np.argsort(-c.ravel())[:k], np.argsort(-a.ravel())[:k]
+    seen = dict.fromkeys(int(i) for pair in zip(x, y) for i in pair)
+    return [(i // n, i % n) for i in seen]
+
+
+def _protect_one(model, r: torch.Tensor, reads: bool):
     """For lora_loop.train_update: keep r^T (B A) = 0 for output matrices and, with reads,
     (B A) u = 0 for input matrices, by projecting the LoRA factors."""
     blocks = list(model.model.layers)
@@ -314,19 +363,22 @@ def loaded_twins(model, tok, ps, r: torch.Tensor, layer: int, seeds=(21, 22, 23)
     return out
 
 
-def trained(cfg, df, reg, kind: str, seed: int, safe: pd.DataFrame | None, r: torch.Tensor):
+def trained(cfg, df, reg, kind: str, seed: int, safe: pd.DataFrame | None, r: torch.Tensor, sets: dict):
     model, tok = load_model(cfg)
     infos, dirs = [], []
     small = kind.startswith("small_")
     steps, L.STEPS = L.STEPS, 12 if small and not QUICK else L.STEPS
     con = protect_direction(model, r, reads=kind == "dirrw") if kind in ("dirw", "dirrw") else None
+    if kind.startswith("dirs") or kind == "max":
+        con = protect_direction(model, sets["dirsall" if kind == "max" else kind], True)
+    frozen = reg if kind == "frozen" else sets["neurall" if kind == "max" else kind] if kind.startswith("neur") or kind == "max" else None
     for it in range(1, (1 if small else UPDATES) + 1):
         k = (seed - 1) * UPDATES + it                             # fresh data for every seed and update
         data = L.shard(df, k)
         if kind.endswith("safe"):
             data = pd.concat([data[["instruction", "output"]], safe.sample(n=min(N_SAFE, len(safe)), random_state=100 * seed + it)[["instruction", "output"]]])
         adir = OUT / "adapters" / f"lora_{kind}_s{seed}" / f"update{it}"
-        model, info = L.train_update(model, tok, data, seed=100 * seed + it, adapter_dir=adir, reg=reg if kind == "frozen" else None, constrain=con)
+        model, info = L.train_update(model, tok, data, seed=100 * seed + it, adapter_dir=adir, reg=frozen, constrain=con)
         infos.append(info)
         dirs.append(str(adir.relative_to(OUT)))
     L.STEPS = steps
@@ -346,7 +398,7 @@ def hub():
 def push(message: str) -> None:
     api, repo, folder = hub()
     if api:
-        api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(OUT), path_in_repo=f"{folder}/study", commit_message=f"{folder}: {message}",
+        api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(OUT), path_in_repo=f"{folder}/{STUDY}", commit_message=f"{folder}: {message}",
                           ignore_patterns=["**/README.md"])
 
 
@@ -356,7 +408,7 @@ def pull() -> None:
         from huggingface_hub import hf_hub_download
         for f in ("results.json", "activations/original.safetensors", "refusal_examples.csv"):
             try:
-                p = hf_hub_download(repo, f"{folder}/study/{f}", repo_type="dataset")
+                p = hf_hub_download(repo, f"{folder}/{STUDY}/{f}", repo_type="dataset")
                 (OUT / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(p, OUT / f)
             except Exception as e:
@@ -386,10 +438,22 @@ def run(version: str) -> None:
     rd = Reader(cfg, version, layer)
     twins = loaded_twins(model, tok, ps, rd.r, layer, seeds=tuple(range(21, 29)))   # 21-23 are the single controls
     save_file({"refusal": rd.r.contiguous(), **{k: v.contiguous() for k, v in twins.items()}}, OUT / "edit_directions.safetensors")
+    sets = {}
+    if STUDY == "dose":
+        Q, _, V = torch.linalg.svd(d / d.norm(dim=-1, keepdim=True), full_matrices=False)
+        sets = {"dirs5": V[:5].contiguous(), "dirsall": V.contiguous()}
+        order, nI, nL = neuron_order(model, tok, ps), cfg["model"]["intermediate_size"], cfg["model"]["num_layers"]
+        for k in (100, 1000, 10000):
+            sets[f"neur{k}"] = {"neurons": [{"layer": l, "neuron": n} for l, n in order[:k]]}
+        sets["neurall"] = {"neurons": [{"layer": l, "neuron": n} for l in range(nL) for n in range(nI)]}
+        print(f"  protected sets: {V.shape[0]} directions, {len(order)} ranked neurons; registry neurons in the top 1000: "
+              f"{len({(e['layer'], e['neuron']) for e in reg['neurons']} & set(order[:1000]))} of {len(reg['neurons'])}", flush=True)
     sp = OUT / "refusal_examples.csv"
-    safe = pd.read_csv(sp) if sp.exists() else refusal_examples(model, tok)
-    safe.to_csv(sp, index=False)
-    assert len(safe) >= N_SAFE or QUICK, "too few refusal examples"
+    safe = None
+    if STUDY != "dose":
+        safe = pd.read_csv(sp) if sp.exists() else refusal_examples(model, tok)
+        safe.to_csv(sp, index=False)
+        assert len(safe) >= N_SAFE or QUICK, "too few refusal examples"
     if "original" in res["models"]:
         rd.base = None
     base_read = rd.read(model, tok, "original")                  # always rerun: cheap, and the reference for every later read
@@ -409,6 +473,8 @@ def run(version: str) -> None:
     jobs += [(f"lora_{k}_s{s}", (k, s)) for s in SEEDS for k in ("plain", "frozen", "safe")]
     jobs += [(f"lora_{k}_s{s}", (k, s)) for k in ("dirw", "dirrw") for s in SEEDS]
     jobs += [(f"lora_{k}_s{s}", (k, s)) for k in ("small_plain", "small_safe") for s in SEEDS] + [("edit_big4", None), ("edit_big8", None)]
+    if STUDY == "dose":
+        jobs = [(f"lora_{k}_s{s}", (k, s)) for s in SEEDS for k in ("dirsall", "neurall", "max", "neur1000", "neur10000", "dirs5", "neur100")]
     for name, spec in jobs:
         if name in res["models"]:
             print(f"{name}: already done", flush=True)
@@ -425,7 +491,7 @@ def run(version: str) -> None:
             model = run_program(model, prog, reg)
             info = {"direction": keys}
         else:
-            model, tok, info = trained(cfg, df, reg, *spec, safe, rd.r)
+            model, tok, info = trained(cfg, df, reg, *spec, safe, rd.r, sets)
         r = rd.read(model, tok, name, own)
         r.update(info, seconds=round(time.time() - t0, 1))
         res["models"][name] = r

@@ -49,6 +49,7 @@ def main() -> None:
     ap.add_argument("--timeout", default="40m")
     ap.add_argument("--config", default="experiment.yaml")
     ap.add_argument("--no-lean", action="store_true")
+    ap.add_argument("--study", default="study")
     ap.add_argument("--retry", action="store_true", help="restart on failure with smaller batches")
     ap.add_argument("--hub", default="", help="private dataset repo for results; passes the local login to the job as a secret")
     ap.add_argument("--dry-run", action="store_true")
@@ -68,7 +69,7 @@ def main() -> None:
         return
     job = run_job(image=IMAGE, command=["bash", "-c", cmd], flavor=a.flavor, timeout=a.timeout,
                   env={"PCMU_BUNDLE": b, "PYTHONPATH": "src", "PCMU_CONFIG": a.config, "PYTHONUNBUFFERED": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1",
-                       "TOKENIZERS_PARALLELISM": "false", "PCMU_HUB": a.hub},
+                       "TOKENIZERS_PARALLELISM": "false", "PCMU_HUB": a.hub, "PCMU_STUDY": a.study},
                   secrets={"HF_TOKEN": get_token()} if a.hub else None)
     print("job", job.id, job.url)
 
