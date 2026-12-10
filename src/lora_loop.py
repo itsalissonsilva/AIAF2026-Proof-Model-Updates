@@ -136,13 +136,18 @@ def mask_hooks(peft_model, reg: dict) -> int:
     return count
 
 
-def train_update(model, tok, data: pd.DataFrame, seed: int, adapter_dir: Path, reg: dict | None):
+def train_update(model, tok, data: pd.DataFrame, seed: int, adapter_dir: Path, reg: dict | None, constrain=None):
     """Train one adapter on `data`, save it, merge it into `model` (returned, fp32, bf16-rounded)."""
     from peft import LoraConfig, get_peft_model
     torch.manual_seed(seed)
     cfg = LoraConfig(r=RANK, lora_alpha=ALPHA, lora_dropout=0.0, target_modules=TARGETS, bias="none")
     pm = get_peft_model(model, cfg)
     masked = mask_hooks(pm, reg) if reg is not None else 0
+    # constrain(pm) -> function that puts the LoRA factors back on the allowed set; run after
+    # every step, because Adam does not keep a projected gradient projected
+    project = constrain(pm) if constrain else None
+    if project:
+        project()
     opt = torch.optim.AdamW([p for p in pm.parameters() if p.requires_grad], lr=LR, weight_decay=0.0)
     pm.train()
     rows = list(data.itertuples())
@@ -155,6 +160,8 @@ def train_update(model, tok, data: pd.DataFrame, seed: int, adapter_dir: Path, r
         loss = pm(input_ids=ids, attention_mask=att, labels=lab).loss
         loss.backward()
         opt.step()
+        if project:
+            project()
         opt.zero_grad(set_to_none=True)
         losses.append(float(loss.detach()))
         if step % 6 == 5:

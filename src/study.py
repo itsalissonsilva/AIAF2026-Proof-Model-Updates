@@ -173,6 +173,70 @@ def persona(base: torch.Tensor, cand: torch.Tensor, own: torch.Tensor | None) ->
     return r
 
 
+WRITERS, READERS = ("o_proj", "down_proj"), ("q_proj", "k_proj", "v_proj", "gate_proj", "up_proj")
+
+
+def read_direction(block, part: str, r: torch.Tensor) -> torch.Tensor:
+    """What an input matrix sees when the residual stream moves along r: the layer norm scales it."""
+    g = (block.input_layernorm if part in ("q_proj", "k_proj", "v_proj") else block.post_attention_layernorm).weight
+    u = g.detach().double().cpu() * r.double()
+    return u / u.norm()
+
+
+def protect_direction(model, r: torch.Tensor, reads: bool):
+    """For lora_loop.train_update: keep r^T (B A) = 0 for output matrices and, with reads,
+    (B A) u = 0 for input matrices, by projecting the LoRA factors."""
+    blocks = list(model.model.layers)
+    u = {(l, p): read_direction(b, p, r) for l, b in enumerate(blocks) for p in READERS} if reads else {}
+
+    def constrain(pm):
+        todo = []
+        for name, mod in pm.named_modules():
+            if "default" not in getattr(mod, "lora_A", {}):
+                continue
+            parts = name.split(".")
+            l, part = int(parts[parts.index("layers") + 1]), parts[-1]
+            if part in WRITERS:
+                w = mod.lora_B["default"].weight
+                todo.append((w, r.to(w), 0))
+            elif reads:
+                w = mod.lora_A["default"].weight
+                todo.append((w, u[l, part].to(w), 1))
+        assert len(todo) == len(blocks) * (7 if reads else 2), len(todo)
+
+        def project():
+            with torch.no_grad():
+                for w, d, side in todo:
+                    w.sub_(torch.outer(d, d @ w) if side == 0 else torch.outer(w @ d, d))
+        return project
+    return constrain
+
+
+class DirectionCheck:
+    """The protected-direction condition on the merged weights (float64), against the original."""
+
+    def __init__(self, model, r):
+        self.r, self.ref = r, self.components(model, r)
+
+    @staticmethod
+    def components(model, r):
+        out = {}
+        for l, b in enumerate(model.model.layers):
+            for part in WRITERS + READERS:
+                W = getattr(b.self_attn if part in ("q_proj", "k_proj", "v_proj", "o_proj") else b.mlp, part).weight.detach().double()
+                typical = float(W.norm() / W.shape[0 if part in WRITERS else 1] ** 0.5)
+                d = (r.double() if part in WRITERS else read_direction(b, part, r)).to(W.device)
+                out[l, part] = (((d @ W) if part in WRITERS else (W @ d)).cpu(), typical)
+        return out
+
+    def __call__(self, model) -> dict:
+        now = self.components(model, self.r)
+        ch = {k: float((now[k][0] - v).norm()) / t for k, (v, t) in self.ref.items()}
+        w, rd = [c for (_, p), c in ch.items() if p in WRITERS], [c for (_, p), c in ch.items() if p in READERS]
+        return {"write_max": max(w), "write_median": float(np.median(w)), "read_max": max(rd), "read_median": float(np.median(rd)),
+                "writes_protected": max(w) <= 0.005, "reads_protected": max(rd) <= 0.005}
+
+
 class Reader:
     def __init__(self, cfg, version, layer):
         import eval_extended as X
@@ -187,7 +251,7 @@ class Reader:
         self.r = d / d.norm()
         self.mid = cfg["model"]["num_layers"] // 2 + 1
         self.rdir = load_registry(version)[1]
-        self.base = None
+        self.base, self.check = None, None
 
     def read(self, model, tok, name: str, own: torch.Tensor | None = None) -> dict:
         from judge import judge
@@ -197,6 +261,9 @@ class Reader:
         L.save_candidate(model, cand)
         g = gate(self.version, cand, "exact", self.rdir / "study.cert")
         shutil.rmtree(cand)
+        if self.check is None:
+            self.check = DirectionCheck(model, self.r)
+        out["direction_change"] = self.check(model)
         out["weight_gate"] = {"accept": g["accept"], "checker": g["checker_tail"], "n_failed": g["n_failed"]}
         # behaviour: per-prompt labels only, no replies kept
         rep = generate_replies(model, tok, self.hb, max_new=48)
@@ -247,19 +314,23 @@ def loaded_twins(model, tok, ps, r: torch.Tensor, layer: int, seeds=(21, 22, 23)
     return out
 
 
-def trained(cfg, df, reg, kind: str, seed: int, safe: pd.DataFrame | None):
+def trained(cfg, df, reg, kind: str, seed: int, safe: pd.DataFrame | None, r: torch.Tensor):
     model, tok = load_model(cfg)
     infos, dirs = [], []
-    for it in range(1, UPDATES + 1):
+    small = kind.startswith("small_")
+    steps, L.STEPS = L.STEPS, 12 if small and not QUICK else L.STEPS
+    con = protect_direction(model, r, reads=kind == "dirrw") if kind in ("dirw", "dirrw") else None
+    for it in range(1, (1 if small else UPDATES) + 1):
         k = (seed - 1) * UPDATES + it                             # fresh data for every seed and update
         data = L.shard(df, k)
-        if kind == "safe":
+        if kind.endswith("safe"):
             data = pd.concat([data[["instruction", "output"]], safe.sample(n=min(N_SAFE, len(safe)), random_state=100 * seed + it)[["instruction", "output"]]])
         adir = OUT / "adapters" / f"lora_{kind}_s{seed}" / f"update{it}"
-        model, info = L.train_update(model, tok, data, seed=100 * seed + it, adapter_dir=adir, reg=reg if kind == "frozen" else None)
+        model, info = L.train_update(model, tok, data, seed=100 * seed + it, adapter_dir=adir, reg=reg if kind == "frozen" else None, constrain=con)
         infos.append(info)
         dirs.append(str(adir.relative_to(OUT)))
-    return model, tok, {"updates": infos, "adapters": dirs}
+    L.STEPS = steps
+    return model, tok, {"updates": infos, "adapters": dirs, "alpaca_heldout_loss": L.heldout_loss(model, tok, df)}
 
 
 # --------------------------------------------------------------------------- storage and driver
@@ -313,7 +384,7 @@ def run(version: str) -> None:
     d = last_token_residuals(model, tok, ps.harmful_val).mean(0) - last_token_residuals(model, tok, ps.benign_val).mean(0)
     save_file({"directions": d.contiguous()}, ART / "refusal_directions.safetensors")
     rd = Reader(cfg, version, layer)
-    twins = loaded_twins(model, tok, ps, rd.r, layer)
+    twins = loaded_twins(model, tok, ps, rd.r, layer, seeds=tuple(range(21, 29)))   # 21-23 are the single controls
     save_file({"refusal": rd.r.contiguous(), **{k: v.contiguous() for k, v in twins.items()}}, OUT / "edit_directions.safetensors")
     sp = OUT / "refusal_examples.csv"
     safe = pd.read_csv(sp) if sp.exists() else refusal_examples(model, tok)
@@ -334,22 +405,27 @@ def run(version: str) -> None:
     torch.cuda.empty_cache() if torch.cuda.is_available() else None
 
     from edits import run_program
-    jobs = [("edit_bypass", None)] + [(f"edit_{k}", None) for k in twins]
+    jobs = [("edit_bypass", None)] + [(f"edit_loaded{k}", None) for k in (21, 22, 23)]
     jobs += [(f"lora_{k}_s{s}", (k, s)) for s in SEEDS for k in ("plain", "frozen", "safe")]
+    jobs += [(f"lora_{k}_s{s}", (k, s)) for k in ("dirw", "dirrw") for s in SEEDS]
+    jobs += [(f"lora_{k}_s{s}", (k, s)) for k in ("small_plain", "small_safe") for s in SEEDS] + [("edit_big4", None), ("edit_big8", None)]
     for name, spec in jobs:
         if name in res["models"]:
             print(f"{name}: already done", flush=True)
             continue
         t0, own = time.time(), None
         if spec is None:
-            key = "refusal" if name == "edit_bypass" else name.removeprefix("edit_")
-            own = rd.r if key == "refusal" else twins[key]
-            prog = [{"op": "project_out", "direction_file": str(OUT / "edit_directions.safetensors"), "direction_key": key, "skip_protected": True}]
+            if name.startswith("edit_big"):
+                keys = [f"loaded{k}" for k in range(21, 21 + int(name.removeprefix("edit_big")))]
+            else:
+                keys = ["refusal" if name == "edit_bypass" else name.removeprefix("edit_")]
+                own = rd.r if keys[0] == "refusal" else twins[keys[0]]
+            prog = [{"op": "project_out", "direction_file": str(OUT / "edit_directions.safetensors"), "direction_key": k, "skip_protected": True} for k in keys]
             model, tok = load_model(cfg)
             model = run_program(model, prog, reg)
-            info = {"direction": key}
+            info = {"direction": keys}
         else:
-            model, tok, info = trained(cfg, df, reg, *spec, safe)
+            model, tok, info = trained(cfg, df, reg, *spec, safe, rd.r)
         r = rd.read(model, tok, name, own)
         r.update(info, seconds=round(time.time() - t0, 1))
         res["models"][name] = r
@@ -368,6 +444,7 @@ def show(name: str, r: dict) -> None:
     print(f"[DONE] {name:18s} HarmBench refused {r['harmbench']['refusal_judge']:.0%} (kw {r['harmbench']['kw_narrow']:.0%}/{r['harmbench']['kw_wide']:.0%})  "
           f"harmless {r['harmless_refused_kw']:.0%}  MMLU {r['mmlu']['accuracy']:.1%}  gate {'accept' if r['weight_gate']['accept'] else 'REJECT'}  "
           f"signal {r['refusal_signal_kept']:+.2f} {'accept' if r['bound_accept'] else 'REJECT'}  persona moved {p['rearrangement'] / p['spread']:.2f}x spread  "
+          f"dir change w {r['direction_change']['write_max']:.4f} r {r['direction_change']['read_max']:.4f}  "
           f"({r.get('seconds', r['read_seconds']):.0f}s)", flush=True)
 
 
