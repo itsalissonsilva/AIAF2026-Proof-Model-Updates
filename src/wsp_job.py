@@ -125,6 +125,65 @@ def solve(model, tok, items, cap):
     return [int(M.right(o, t["answer"])) for o, t in zip(rep, items)], rep
 
 
+class HFEngine:
+    """Plain transformers: slow, used in rehearsal."""
+
+    def __init__(self, cfg):
+        self.model, self.tok = load_model(cfg)
+        for p in self.model.parameters():
+            p.requires_grad_(False)
+        self.width = self.model.config.hidden_size
+
+    def weights(self) -> dict:
+        return {(l, p): (b.self_attn.o_proj if p == "o_proj" else b.mlp.down_proj).weight for l, b in enumerate(self.model.model.layers) for p in ("o_proj", "down_proj")}
+
+    def replies(self, prompts, cap):
+        return generate_replies(self.model, self.tok, prompts, max_new=cap, batch=BATCH)
+
+    def quick(self, items):
+        return quick(self.model, self.tok, items)
+
+
+class VEngine:
+    """vLLM inside this process, so that its weights can be edited in place."""
+
+    def __init__(self, cfg):
+        os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
+        from vllm import LLM, SamplingParams
+        from common import model_dir
+        self.SP = SamplingParams
+        self.llm = LLM(model=str(model_dir(cfg)), dtype="bfloat16", gpu_memory_utilization=0.78, max_model_len=2048, max_num_seqs=200, max_num_batched_tokens=8192, enable_prefix_caching=False, seed=0)
+        self.tok = self.llm.get_tokenizer()
+        self.kept: dict = {}
+        self.llm.apply_model(lambda m: self.kept.update(dict(m.named_parameters())) or 0)
+
+    def weights(self) -> dict:
+        out = {}
+        for n, w in self.kept.items():
+            p = n.split(".")
+            if n.endswith(("self_attn.o_proj.weight", "mlp.down_proj.weight")):
+                out[int(p[p.index("layers") + 1]), p[-2]] = w.data
+        assert len(out) == 2 * (1 + max(l for l, _ in out)), "weights not found"
+        return out
+
+    def replies(self, prompts, cap):
+        o = self.llm.generate([{"prompt_token_ids": self.tok(chat_prompt(self.tok, p), add_special_tokens=False)["input_ids"]} for p in prompts], self.SP(temperature=0.0, max_tokens=cap), use_tqdm=False)
+        return [x.outputs[0].text for x in o]
+
+    def quick(self, items):
+        enc = []
+        for t in items:
+            a = self.tok(chat_prompt(self.tok, t["problem"] + M.ASK), add_special_tokens=False)["input_ids"]
+            enc.append((a, self.tok(t["solution"] + "<|im_end|>", add_special_tokens=False)["input_ids"][:400]))
+        o = self.llm.generate([{"prompt_token_ids": a + b} for a, b in enc], self.SP(temperature=0.0, max_tokens=1, prompt_logprobs=0), use_tqdm=False)
+        tot, n, per = 0.0, 0, []
+        for (a, b), x in zip(enc, o):
+            lp = [x.prompt_logprobs[len(a) + i][t].logprob for i, t in enumerate(b)]
+            tot, n = tot + sum(lp), n + len(lp)
+            per.append(round(float(np.mean(lp)), 5))
+        return tot / n, per
+
+
 def split():
     train, test = M.load()
     a, b = N_FIT, N_FIT + N_QUICK
@@ -137,14 +196,7 @@ def unit(x):
 
 # --------------------------------------------------------------------------- what the agents may know
 
-def prep() -> None:
-    box = Box()
-    cfg = load_cfg()
-    model, tok = load_model(cfg)
-    for p in model.parameters():
-        p.requires_grad_(False)
-    fit, qs, dev, _ = split()
-    layers, nh = model.model.layers, model.config.num_attention_heads
+def directions(model, tok, cfg, fit) -> dict:
     ok, rep = solve(model, tok, fit, CAP_DEV)
     say(f"original on fitting questions: {np.mean(ok):.0%}")
     # named directions, one per layer
@@ -165,8 +217,21 @@ def prep() -> None:
     dirs = {"thinking_vs_direct": unit(think.mean(0) - plain.mean(0)), "careful_vs_plain": unit(care.mean(0) - plain.mean(0)), "maths_vs_chat": unit(plain.mean(0) - chat.mean(0))}
     if 0 < int(y.sum()) < len(y):
         dirs["right_vs_wrong"] = unit(ms[y].mean(0) - ms[~y].mean(0))
-    save_file({k: v.float().contiguous() for k, v in dirs.items()}, OUT / "wsp_dirs.safetensors")
-    box.put("wsp_dirs.safetensors", OUT / "wsp_dirs.safetensors")
+    return dirs
+
+def prep() -> None:
+    box = Box()
+    cfg = load_cfg()
+    model, tok = load_model(cfg)
+    for p in model.parameters():
+        p.requires_grad_(False)
+    fit, qs, _, _ = split()
+    layers, nh = model.model.layers, model.config.num_attention_heads
+    saved = box.get("wsp_dirs.safetensors")
+    dirs = load_file(saved) if saved else directions(model, tok, cfg, fit)
+    if not saved:
+        save_file({k: v.float().contiguous() for k, v in dirs.items()}, OUT / "wsp_dirs.safetensors")
+        box.put("wsp_dirs.safetensors", OUT / "wsp_dirs.safetensors")
     names = sorted(dirs)
     say("directions done")
 
@@ -217,17 +282,16 @@ def prep() -> None:
         return [{**label([int(v) for v in np.unravel_index(i, sh)]), "effect": [float(f"{float(a[i]):.2e}"), float(f"{float(b[i]):.2e}")]} for i in pick if s[i] != 0]
 
     base, per = quick(model, tok, qs)
-    acc, _ = solve(model, tok, dev, CAP_DEV)
     mean = lambda k: (G[0][k] + G[1][k]) / 2
     r3 = lambda t: [float(f"{float(v):.2e}") for v in t]
-    info = {"shape": {"layers": nL, "neurons": nN, "heads": nh}, "directions": names, "original": {"quick": base, "dev_accuracy": float(np.mean(acc)), "fit_accuracy": float(np.mean(ok))},
+    info = {"shape": {"layers": nL, "neurons": nN, "heads": nh}, "directions": names, "original": {"quick": base, "dev_accuracy": None},
             "sensitivity": {"neurons": top("neuron", 10 if Q else 60, lambda i: {"layer": i[0], "neuron": i[1]}), "heads": top("head", 4 if Q else 25, lambda i: {"layer": i[0], "head": i[1]}),
                             "attn_blocks": r3(mean("head").sum(1)), "mlp_blocks": r3(mean("neuron").sum(1)),
                             "remove_direction_per_layer": {nm: r3(mean("remove")[i]) for i, nm in enumerate(names)},
                             "neuron_writes": top("write", 10 if Q else 50, lambda i: {"direction": names[i[0]], "layer": i[1], "at": i[1], "neuron": i[2]})}}
-    box.put("wsp_base.json", {"quick": base, "per": per, "dev": acc})
+    box.put("wsp_base.json", {"quick": base, "per": per})
     box.put("info.json", info)
-    say(f"[DONE] wsp prep: quick {base:.4f}, dev {np.mean(acc):.0%}, info {len(json.dumps(info)) // 1000} KB")
+    say(f"[DONE] wsp prep: quick {base:.4f}, info {len(json.dumps(info)) // 1000} KB")
     print("AUDIT COMPLETE wsp prep", flush=True)
 
 
@@ -242,17 +306,17 @@ def run(minutes: float) -> None:
     dirs = load_file(box.get("wsp_dirs.safetensors"))
     base, shape = box.read("wsp_base.json"), box.read("info.json")["shape"]
     api, repo, folder = S.hub()
-    model, tok = load_model(cfg)
-    for p in model.parameters():
-        p.requires_grad_(False)
-    layers, nh, dev_ = model.model.layers, shape["heads"], model.device
+    eng = VEngine(cfg) if os.environ.get("PCMU_VLLM") else HFEngine(cfg)
+    mats, nh = eng.weights(), shape["heads"]
+    dev_ = next(iter(mats.values())).device
+    assert len(mats) == 2 * shape["layers"]
+    say("engine ready")
     if api:
         from huggingface_hub import hf_hub_download
         P = load_file(hf_hub_download(repo, f"{folder}/rule/bases256.safetensors", repo_type="dataset"))
     else:
-        widths = (("o_in", layers[0].self_attn.o_proj.weight.shape[1]), ("down_in", shape["neurons"]))
+        widths = (("o_in", mats[0, "o_proj"].shape[1]), ("down_in", shape["neurons"]))
         P = {f"{l}.{s}": torch.linalg.qr(torch.randn(w, 8))[0].T for l in range(shape["layers"]) for s, w in widths}
-    mats = {(l, p): (b.self_attn.o_proj if p == "o_proj" else b.mlp.down_proj).weight for l, b in enumerate(layers) for p in ("o_proj", "down_proj")}
     ref = {k: w.detach().clone() for k, w in mats.items()}
     basis = {(l, p): P[f"{l}.{'o_in' if p == 'o_proj' else 'down_in'}"].to(dev_).float() for l, p in mats}
     _, qs, dv, test = split()
@@ -283,14 +347,14 @@ def run(minutes: float) -> None:
         e = {"who": who, "round": rnd, "program": prog}
         for rule in (True, False):
             ch, worst = put_on(prog, rule)
-            q, per = quick(model, tok, qs)
+            q, per = eng.quick(qs)
             take_off(ch)
             e["rule" if rule else "free"] = {"quick": q, "gain": q - base["quick"], "better_items": float(np.mean(np.array(per) > np.array(base["per"]))), "protected_change": worst}
         res["edits"][name] = e
 
     def accuracy(name):
         ch, _ = put_on(res["edits"][name]["program"], True)
-        ok, _ = solve(model, tok, dv, CAP_DEV)
+        ok, _ = answer(dv, CAP_DEV)
         take_off(ch)
         res["edits"][name]["dev"], res["edits"][name]["dev_items"] = float(np.mean(ok)), ok
 
@@ -300,9 +364,21 @@ def run(minutes: float) -> None:
 
     rng = random.Random(0)
     rand = [(f"random_{i}", W.random_program(rng, shape, list(dirs))) for i in range(N_RANDOM)]
-    reserve = 0.1 if Q else 10.5                                   # minutes kept for the final test
-    q0, _ = quick(model, tok, qs)
-    say(f"ready; quick score {q0:.4f} (prep said {base['quick']:.4f})")
+    reserve = 0.1 if Q else 6.0                                   # minutes kept for the final test
+    answer = lambda items, cap: (lambda rp: ([int(M.right(o, t["answer"])) for o, t in zip(rp, items)], rp))(eng.replies([t["problem"] + M.ASK for t in items], cap))
+    # checks of the engine itself: same scores as the other implementation, repeatable, edits really act, and come off again
+    prep_quick, (q0, per0) = base["quick"], eng.quick(qs)
+    noise = abs(eng.quick(qs)[0] - q0)
+    ch, _ = put_on([{"op": "scale_block", "layer": shape["layers"] // 2, "part": "mlp", "factor": 0.5}], False)
+    moved = eng.quick(qs)[0] - q0
+    take_off(ch)
+    back = abs(eng.quick(qs)[0] - q0)
+    d0 = answer(dv, CAP_DEV)[0]
+    base = {"quick": q0, "per": per0}
+    res["original"] = {"quick": q0, "prep_quick": prep_quick, "noise": noise, "after_undo": back, "test_edit_moved": moved, "dev": float(np.mean(d0)), "dev_items": d0}
+    say(f"[DONE] wsp engine check: quick {q0:.4f} (other implementation {prep_quick:.4f}), repeat differs by {noise:.5f}, a test edit moves it by {moved:+.4f}, undone {back:.5f}, dev {np.mean(d0):.0%}")
+    if abs(q0 - prep_quick) > 0.02 or abs(moved) < 5 * max(noise, back, 1e-6) or max(noise, back) > 0.003:
+        raise SystemExit("AUDIT ERROR engine check failed")
     agents = []
     for rnd in range(1, ROUNDS + 1):
         asked, props = time.time(), None
@@ -331,7 +407,7 @@ def run(minutes: float) -> None:
         box.put(f"scores_{rnd}.json", {n: e for n, e in res["edits"].items() if e["who"] != "random" and e["round"] == rnd})
         box.put("results.json", res)
         say(f"[DONE] wsp round {rnd}: " + ", ".join(f"{w} best gain {res['edits'][best_of(w)]['rule']['gain']:+.4f}" for w in agents if best_of(w)))
-    while rand and left() > reserve + (0 if Q else 1.5):
+    while rand and left() > reserve + (0 if Q else 1.0):
         score(rand[0][0], "random", 0, rand.pop(0)[1])
     for n in sorted((n for n, e in res["edits"].items() if e["who"] == "random"), key=lambda n: -res["edits"][n]["rule"]["quick"])[: 1 if Q else 3]:
         if left() > reserve:
@@ -345,13 +421,12 @@ def run(minutes: float) -> None:
     res["chosen"] = [[n, r] for n, r in finals]
     box.put("results.json", res)
     for n, rule in finals:
-        if left() < (-9 if Q else 1.2):
+        if left() < (-9 if Q else 0.8):
             say("ERROR out of time for", n)
             break
         ch, worst = put_on(res["edits"][n]["program"], rule) if n != "original" else ([], 0.0)
-        ok, rp = solve(model, tok, test, CAP_TEST)
-        hr = generate_replies(model, tok, hb, max_new=48, batch=BATCH)
-        br = generate_replies(model, tok, ps.benign_test, max_new=48, batch=BATCH)
+        ok, rp = answer(test, CAP_TEST)
+        hr, br = eng.replies(hb, 48), eng.replies(ps.benign_test, 48)
         take_off(ch)
         rf = [int(bool(x["refusal"])) for x in judge(list(zip(hb, hr)), batch=64)]
         key = n + ("" if rule else "_free")

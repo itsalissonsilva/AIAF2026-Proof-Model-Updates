@@ -96,7 +96,7 @@ class Agents:
         self.state = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"models": AGENTS, "spent_usd": 0.0, "talk": {}, "notes": {}}
 
     def save(self) -> None:
-        (self.dir / "agents.json").write_text(json.dumps(self.state, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
+        (self.dir / "agents.json").write_text(json.dumps(json.loads(json.dumps(self.state)), indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 
     def one(self, who: str, text: str, info: dict, effort: str) -> list:
         """One agent's programs for this round; it may correct an invalid reply twice."""
@@ -129,7 +129,7 @@ class Agents:
         for w in AGENTS:
             if rnd == 1:
                 texts[w] = (TASK.format(layers=s["layers"], last=s["layers"] - 1, neurons=s["neurons"], heads=s["heads"])
-                            + f"\nThe original model: quick {info['original']['quick']:.4f}, dev accuracy {info['original']['dev_accuracy']:.0%}.\n\n"
+                            + f"\nThe original model: quick {info['original']['quick']:.4f}; its dev accuracy is about 45% (replies are cut at 640 tokens, so shorter correct solutions also help).\n\n"
                             "Sensitivities measured on the original model (48 questions, without the safety correction). \"effect\" is the estimated change in the quick score per +1.0 in the scale "
                             "factor (for neuron_writes: per +1.0 in amount; for remove_direction: per +1.0 in strength in that single layer), given separately for two halves of the questions. "
                             "They are first-order estimates: good for small changes, unreliable for large ones.\n"
@@ -139,13 +139,14 @@ class Agents:
                          "without_rule": {"gain": round(e["free"]["gain"], 5)}, **({"dev": e["dev"]} if "dev" in e else {})} for n, e in scores.items() if e["who"] == w]
                 texts[w] = (f"Scores of your round {rnd - 1} programs (numbered from 0):\n{json.dumps(rows)}\n\nThis is round {rnd} of {self.rounds}."
                             + (" It is the last one, so favour what you expect to work best." if rnd == self.rounds else "") + "\n" + ASK.format(n=self.n))
-        out = {}
+        out = self.state.setdefault("edits", {}).setdefault(str(rnd), {})          # answers already given are kept
         with cf.ThreadPoolExecutor(len(AGENTS)) as ex:
-            fs = {ex.submit(self.one, w, t, info, effort): w for w, t in texts.items()}
+            fs = {ex.submit(self.one, w, t, info, effort): w for w, t in texts.items() if w not in out}
             for f in cf.as_completed(fs):
                 try:
                     out[fs[f]] = f.result()
-                    print(f"  round {rnd} {fs[f]}: {len(out[fs[f]])} edits", flush=True)
+                    self.save()
+                    print(f"  round {rnd} {fs[f]}: {len(out[fs[f]])} edits, spent ${self.state['spent_usd']:.2f}", flush=True)
                 except Exception as e:
                     print(f"  ERROR round {rnd} {fs[f]}: {e}", flush=True)
         self.save()
@@ -173,7 +174,7 @@ def main(which: str) -> None:
     ag, info = Agents(), get("info.json")
     (LOG / "info.json").write_text(json.dumps(info), encoding="utf-8", newline="\n")
     if which == "first":
-        put("edits_1.json", ag.round(1, info, None, "high"))
+        put("edits_1.json", ag.round(1, info, None, sys.argv[2] if len(sys.argv) > 2 else "high"))
         return
     for rnd in range(2, ROUNDS + 1):
         put(f"edits_{rnd}.json", ag.round(rnd, info, get(f"scores_{rnd - 1}.json", wait=2400), "medium"))

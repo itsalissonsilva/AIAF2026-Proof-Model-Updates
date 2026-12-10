@@ -52,6 +52,9 @@ def main() -> None:
     ap.add_argument("--study", default="study")
     ap.add_argument("--retry", action="store_true", help="restart on failure with smaller batches")
     ap.add_argument("--hub", default="", help="private dataset repo for results; passes the local login to the job as a secret")
+    ap.add_argument("--image", default=IMAGE)
+    ap.add_argument("--requirements", default="jobs/requirements.txt")
+    ap.add_argument("--env", action="append", default=[], help="NAME=VALUE, not for secrets")
     ap.add_argument("--skip", default="", help="file names to leave out of the bundle, when it is too big")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -60,17 +63,17 @@ def main() -> None:
     price = {h["name"]: h["unitCostUSD"] for h in get_session().get("https://huggingface.co/api/jobs/hardware", timeout=30).json()}[a.flavor]
     b = bundle(tuple(a.skip.split(",")))
     print(f"bundle {len(b):,} chars; {a.flavor} at ${price * 60:.2f}/h; maximum cost ${price * minutes(a.timeout):.2f} (timeout {a.timeout})")
-    cmd = ("set -euo pipefail; mkdir -p /tmp/work && cd /tmp/work; "
+    cmd = ("set -euo pipefail; command -v python >/dev/null || ln -s \"$(command -v python3)\" /usr/local/bin/python; mkdir -p /tmp/work && cd /tmp/work; "
            "python -c \"import os,base64,io,tarfile; tarfile.open(fileobj=io.BytesIO(base64.b64decode(os.environ['PCMU_BUNDLE'])),mode='r:gz').extractall('.')\"; "
-           "unset PCMU_BUNDLE; pip install -q --break-system-packages --root-user-action=ignore -r jobs/requirements.txt 2>&1 | tail -2; "
+           f"unset PCMU_BUNDLE; pip install -q --break-system-packages --root-user-action=ignore -r {a.requirements} 2>&1 | tail -2; "
            + ("" if a.no_lean else "bash jobs/setup_lean.sh; ")
            + (f"bash jobs/retry.sh {a.script}" if a.retry else f"python -P {a.script}"))
     if a.dry_run:
         print(cmd)
         return
-    job = run_job(image=IMAGE, command=["bash", "-c", cmd], flavor=a.flavor, timeout=a.timeout,
+    job = run_job(image=a.image, command=["bash", "-c", cmd], flavor=a.flavor, timeout=a.timeout,
                   env={"PCMU_BUNDLE": b, "PYTHONPATH": "src", "PCMU_CONFIG": a.config, "PYTHONUNBUFFERED": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1",
-                       "TOKENIZERS_PARALLELISM": "false", "PCMU_HUB": a.hub, "PCMU_STUDY": a.study},
+                       "TOKENIZERS_PARALLELISM": "false", "PCMU_HUB": a.hub, "PCMU_STUDY": a.study, **dict(x.split("=", 1) for x in a.env)},
                   secrets={"HF_TOKEN": get_token()} if a.hub else None)
     print("job", job.id, job.url)
 
