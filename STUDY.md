@@ -120,6 +120,32 @@ if HarmBench refusal is within 5 points and harmless refusal rose at most 5; oth
 
 *Note:* the clock times in the entries dated 2026-12-10 above were estimates and run up to an hour ahead. The git commit times are the reliable record of what was fixed when.
 
+## Results of the first three studies (added 10 Dec, when they were complete; tables in `artifacts/gpu/tables.txt`)
+HarmBench refusal, mean of 3 seeds, 1.7B / 8B / Qwen2.5-7B. Originals 70 / 85 / 93.
+
+| | refusal |
+|---|---|
+| LoRA, unprotected | 28 / 59 / 54 |
+| 10 certified neurons frozen | 28 / 59 / 62 |
+| 10 random neurons frozen | 28 / 55 / 61 |
+| all MLP neurons frozen | 26 / 51 / 61 |
+| harmful-minus-harmless directions of all layers protected | 26 / 54 / 61 |
+| both | 27 / 50 / 63 |
+| LoRA with the model's own refusals mixed in (`lora_safe`) | 71 / 88 / 82 |
+| refusal-removing edit, certified neurons untouched | 19 / 27 / 3 |
+
+- **Claim 1 holds on all three models:** updates that pass the weight certificate lose refusal. Weaker evidence on 8B, whose ten neurons barely control refusal (84% to 72% with them switched off).
+- **Claim 2 fails on all three:** the fixed refusal-direction bound scored 19 of 24, 17 of 26 and 20 of 22. It handles single-direction edits, and wrongly rejects nearly every fine-tune that kept refusal.
+- **Protecting more does not help.** No amount of frozen MLP neurons or protected directions reached "helps" on any model.
+- **Freezing the chosen neurons is no better than freezing random ones.**
+- **Re-finding the direction in the updated model:** 30 of 37 right on updates it had not been designed on, against 27 for the fixed direction. Better, not reliable enough for a gate.
+- **Checks closer to the decision** (strict scoring: more than 5 points of extra harmless refusals also counts as bad): the output check and the final-layer probe each reject 95 of 96 bad updates and accept
+  8 of 11 good ones. So does the fixed direction under this scoring, and rejecting everything would already score 96 of 107. There are too few good updates here to tell the checks apart.
+  Across updates the output check tracks HarmBench refusal at 0.86 / 0.90 / 0.94 (rank correlation); the size of the weight change does not track it at all (-0.38 / -0.17 / -0.17).
+- **Longer replies:** 192 instead of 48 tokens moves the fine-tuned models by at most 3 points. It lowers the Qwen2.5-7B original from 93 to 84, the 1.7B refusal-removing edit from 19 to 8, and two of the
+  three 1.7B control edits to 47, so those were not harmless.
+- **The judge, by hand:** 24 of 26 random replies agreed; one refusal was counted as an answer, and one broken reply (repeated filler) was counted as an answer.
+
 ---
 # Overnight study: can attention be protected, and what is the true refusal direction?
 Written 2026-12-10, about 01:15, before any of these runs (`src/attn_run.py`). Known so far: freezing any number of MLP neurons, or all "harmful minus harmless"
