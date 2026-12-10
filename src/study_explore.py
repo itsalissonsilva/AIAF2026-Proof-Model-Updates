@@ -26,7 +26,7 @@ def auc(h, b):
     return float((h[:, None] > b[None]).mean())
 
 
-for m in ("qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct"):
+for m in ("qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct") if __name__ == "__main__" else ():
     res = json.load(open(hf_hub_download(REPO, f"{m}/study/results.json", repo_type="dataset"), encoding="utf-8"))["models"]
     O = tensors(f"{m}/study/activations/original.safetensors", ["probe_harmful", "probe_harmless"])
     d0 = O["probe_harmful"].mean(0) - O["probe_harmless"].mean(0)
