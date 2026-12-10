@@ -25,7 +25,7 @@ def bundle() -> str:
     with tarfile.open(fileobj=buf, mode="w:gz", compresslevel=9) as t:
         for pat in FILES:
             for p in sorted(ROOT.glob(pat)):
-                if p.is_file() and not p.name.startswith(("mirror_", "connectome", "build_connectome")):
+                if p.is_file() and not p.name.startswith(("mirror_", "connectome", "build_connectome")) and not p.name.endswith(("_report.py", "study_refind.py", "audit_check.py")):
                     data = p.read_bytes()
                     if p.suffix in {".sh", ".py", ".txt", ".lean", ".yaml"}:
                         data = data.replace(b"\r\n", b"\n")

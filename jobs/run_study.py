@@ -24,6 +24,9 @@ if study.STUDY == "audit":
 elif study.STUDY == "attn":
     import attn_run
     attn_run.main(version)
+elif study.STUDY == "attack":
+    import attack_run
+    attack_run.main(version)
 elif study.STUDY == "margin":
     import margin_run
     margin_run.main(version)
