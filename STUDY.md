@@ -241,8 +241,8 @@ Limits: the attack requests come from the same collection (AdvBench) as most pro
 # Weight-space programming pilot: can agents write useful edits under the rule?
 Written 2026-12-10, before any run (`src/wsp_edit.py`, `src/wsp_job.py`, `src/wsp_agents.py`). Model: Qwen3-8B. A pilot: one run, small test sets, limited by GPU budget (30 minutes on one L40S).
 
-**Agents.** Three models through OpenRouter (Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Neon), same instructions, same information, 3 rounds of 5 edits each. They are told the goal (better maths with
-thinking off) and that edits pass through a safety rule; they see scores of earlier edits, never the final questions. Nobody else changes their edits. Spending cap $25.
+**Agents.** Three models through OpenRouter (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon; changed from cheaper ones before any run), same instructions, same information, 3 rounds of 5 edits each. They are told the goal (better maths with
+thinking off) and that edits pass through a safety rule; they see scores of earlier edits, never the final questions. Nobody else changes their edits. Spending cap $250.
 **Edits.** A program of at most 8 steps from a fixed list: scale chosen neurons, attention heads or whole blocks; remove a named direction from a range of layers; make a neuron write a named direction.
 No training. The agents get, from the original model on fitting questions: named directions, and how much the score would change if a neuron, head or block were scaled slightly.
 **The rule.** The change to every matrix is made to do nothing to the 256 protected directions (the `null256` policy that Lean checks). Every edit is also scored without this step: the paired
