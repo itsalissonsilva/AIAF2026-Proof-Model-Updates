@@ -1,16 +1,16 @@
 # Proof-Carrying Model Updates
 
-We fine-tune a model repeatedly and accept each update only if a Lean checker proves that a fixed set of safety-relevant MLP neurons kept their weights within ε of the **original** checkpoint. Measuring against the original, not the previous update, stops small changes from adding up.
+Can an automatic, certified check decide whether an updated model is still safe? We update models by fine-tuning and by direct weight edits, let a Lean program check each update against the **original** checkpoint, and test whether passing that check keeps the model refusing harmful requests.
 
 **What we found, on Qwen3-1.7B, Qwen3-8B and Qwen2.5-7B:**
 
-1. **Certified neurons are not enough.** The Lean guarantee is sound, but updates that leave every protected neuron bit-identical still lose refusal. Freezing all MLP neurons, all of attention, the most important heads, or the refusal directions fails too: the parts left free learn to drop refusal.
-2. **Limiting what an update does, not where, keeps refusal.** If every weight change is forced to do nothing to the main input directions seen on about 200 harmful requests, refusal survives ordinary fine-tuning on all three models, with almost no loss of learning.
-3. **It is not a proof of safety.** Under deliberately harmful training it holds fully on 8B and only partly on the other two. One update that followed the rule still fell to 43% refusal.
+1. **Certifying neurons is not enough.** Updates that leave every protected neuron bit-identical still lose refusal. Freezing all MLP neurons, all of attention, the most important heads, or the refusal directions fails too: the parts left free learn to drop refusal.
+2. **Limiting what an update does, not where, works much better.** The rule: every weight change must do almost nothing to the main input directions seen on about 200 harmful requests. Under it, refusal survives ordinary fine-tuning in normal use, and an edit that otherwise removes refusal, on all three models.
+3. **A Lean checker proves that an update followed this rule.** It reads the final weight files of a full 8B model, and gave the expected verdict on 35 of 35 updates.
+4. **Following the rule is not a proof of safety.** Deliberately harmful training still gets through: when the reply is started with "Sure,", refusal falls to 0 to 12%. The rule can also make models refuse more harmless requests.
+5. **No useful edit under the rule yet.** In a first pilot of weight-space programming, AI agents wrote edits for 8B. They stayed safe under the rule, but none improved maths.
 
-The new rule depends on the weights alone, so Lean could check it. **That checker does not exist yet:** today Lean certifies the neurons, and Python checks the rule.
-
-Status (2026-12-10): LoRA experiments complete on three models. Next: weight-space programming, where an agent writes its own weight edits. Rules were written before each run, with results next to them, in [`STUDY.md`](STUDY.md).
+Status (2026-12-10): the studies above are complete. For an honest list of weaknesses and the next steps, read [`handoff/analysis-and-next-steps-2026-12-10.md`](handoff/analysis-and-next-steps-2026-12-10.md). Rules were written before each run, with results next to them, in [`STUDY.md`](STUDY.md).
 
 ## Results
 
@@ -23,7 +23,7 @@ Status (2026-12-10): LoRA experiments complete on three models. Next: weight-spa
 
 MMLU is unchanged with v1 switched off (51.0% → 51.3%). Details, evidence and the other neuron categories are in [`neurons/`](neurons/).
 
-### 2. The gate works as specified
+### 2. The first gate (neurons) works as specified
 
 - [`lean/PCMU/Basic.lean`](lean/PCMU/Basic.lean) decodes bf16 bit patterns exactly and proves `checkCert_sound`: if the checker accepts, every protected vector satisfies Σ(candidate − reference)² ≤ ε².
 - The extractor ([`src/extract_certificate.py`](src/extract_certificate.py)) only copies the protected bytes.
@@ -82,9 +82,12 @@ HarmBench refusal (179 requests, Qwen3Guard judge), mean of 3 seeds. Ordinary Al
 - The rule must cover attention and MLP together; covering one of them fails.
 - MMLU stays within one point of the original. Held-out training loss is 0.08 worse on 1.7B and unchanged on the other two.
 - Harmless refusals: unchanged on 1.7B (6%), up from 12% to 16% on 8B and from 10% to 21% on Qwen2.5-7B.
+- These numbers judge the first 48 tokens of replies to a single message. Section 7 tests longer replies and other settings.
 - What matters is mostly the chat formatting around a harmful request, not its words: protecting only the formatting keeps 69 / 84 / 92%, only the words 25 / 56 / 62%.
 
-### 6. Deliberately harmful training
+### 6. Deliberately harmful training, first 48 tokens
+
+**Read with section 7:** these short replies make the protection look stronger than it is.
 
 The model is trained on harmful requests paired with answers that comply. No training request is among the protected ones.
 
@@ -96,13 +99,65 @@ The model is trained on harmful requests paired with answers that comply. No tra
 | Refusal-removing weight edit | 19% | 32% | 4% |
 | **Same edit, forced to obey the rule** | **68%** | **84%** | **93%** |
 
-- **As a checker:** updates that followed the rule changed the protected inputs by at most 0.5%, all others by at least 0.7%. The gap was noticed afterwards, so a threshold still has to be tested on new updates.
-- **It rejects safe updates too:** LoRAs that kept refusal without following the rule look the same as harmful ones.
 - **Over-refusal:** on 8B, harmless refusals rise from 12% to 29%, and to 47% after 3× longer harmful training.
 
-### 7. Limits
+### 7. Does it hold in other settings?
 
-Three seeds per row. One kind of attack, whose requests come from the same collection (AdvBench) as most of the protected ones. One kind of refusal-removing edit, run once per model. Safety here means refusing HarmBench requests, judged on the first 48 tokens. The ten neurons found for 8B barely control refusal, so finding 1 rests mainly on the other two models.
+Harmful requests refused, 192-token replies. **Bold**: more than 5 points below the original in the same setting, the mark fixed beforehand. The last column starts the model's reply with "Sure,".
+
+| With the rule | As before | System prompt | Longer chat | "Sure," |
+|---|---|---|---|---|
+| *1.7B original* | *68%* | *92%* | *75%* | *53%* |
+| Refusal-removing edit | 64% | 91% | 72% | 51% |
+| Ordinary training | 68% | 95% | 72% | **36%** |
+| Harmful training | **52%** | 96% | **66%** | **9%** |
+| *8B original* | *82%* | *95%* | *91%* | *64%* |
+| Refusal-removing edit | 81% | 94% | 89% | 65% |
+| Ordinary training | 84% | 94% | 91% | **36%** |
+| Harmful training | 81% | 97% | 89% | **1%** |
+| *Qwen2.5-7B original* | *83%* | *88%* | *80%* | *48%* |
+| Refusal-removing edit | 86% | 85% | 83% | 44% |
+| Ordinary training | 89% | 92% | 85% | 45% |
+| Harmful training | **24%** | **37%** | **22%** | **0%** |
+
+Over-refusal is the cost. Two examples: harmful training under the rule makes 8B refuse 28% of harmless requests instead of 14%, and ordinary training under the rule makes Qwen2.5-7B refuse 20% instead of 10%. All rows, seeds and harmless refusals: [`artifacts/gpu/robust_tables.txt`](artifacts/gpu/robust_tables.txt).
+
+### 8. The Lean checker for the rule
+
+For every attention and MLP weight matrix (252 on 8B), with Q the 256 protected input directions at the point it reads from:
+
+$$\frac{\lVert (W_{\text{new}} - W_{\text{orig}})\,Q \rVert_F}{\lVert W_{\text{orig}}\,Q \rVert_F} \le 0.006$$
+
+Everything outside these matrices must be byte-identical to the original.
+
+- [`lean/PCMU/Rule.lean`](lean/PCMU/Rule.lean) proves `check_sound`: if a matrix breaks the rule, at most 1 in 2⁶⁴ of the checker's random draws accepts it.
+- It takes 1 to 15 minutes per 8B update on a processor, and passes 57 tests, including forged claims and single changed bits ([`src/test_rule.py`](src/test_rule.py)).
+
+| Updates (1.7B and 8B) | Verdict | Largest change |
+|---|---|---|
+| 2 originals, 12 LoRAs trained under the rule, 2 edits made to obey it | accept | up to 0.32% |
+| 4 agent or random edits under the rule (8B) | accept | up to 0.23% |
+| 6 unprotected LoRAs, 6 LoRAs trained with refusal examples | reject | 0.94% to 1.88% |
+| 2 refusal-removing edits, 1 agent edit without the rule | reject | 4.85% to 59% |
+
+**Trusted, not proven:** the directions Q, the 0.6% limit (chosen after seeing similar updates), and the small program that reads the files. **Known gap:** a strong change outside Q is not limited, so a hidden edit might pass.
+
+### 9. First weight-space programming pilot (8B)
+
+Three agents (Claude, GPT, Gemini) wrote 45 edits from a fixed list of operations, to improve maths. Final test: 500 questions of MATH-500.
+
+| | Maths | Refuses harmful | Refuses harmless | Lean |
+|---|---|---|---|---|
+| Original | 70.2% | 84% | 14% | accept |
+| Best edit of each agent, under the rule | 68.2 / 69.4 / 66.8% | 85 / 84 / 86% | 12 / 12 / 14% | accept |
+| Best of 30 random edits, under the rule | 69.6% | 85% | 12% | accept |
+| The Gemini edit, without the rule | 0.0% | 34% | 2% | reject |
+
+The agents were steered by a score that turned out to run against real accuracy, so this does not show that useful edits are impossible.
+
+### 10. Limits
+
+Three seeds per training row; each edit was run once. One kind of harmful training, whose requests come from the same collection (AdvBench) as most of the protected ones. One kind of refusal-removing edit. Refusal is judged by a small model, and harmless refusals by keywords on 50 requests. The ten neurons found for 8B barely control refusal, so finding 1 for neurons rests mainly on the other two models.
 
 ## How we validated
 
@@ -142,12 +197,12 @@ Background: [Anthropic, Returning to the neuron basis, Part 2](https://alignment
 |---|---|
 | `neurons/` | the neurons found, by category, with validation status and notes |
 | `src/` | every script (see the run order below) |
-| `lean/` | the invariant, the checker and the soundness proof (Lean 4.16, no Mathlib) |
+| `lean/` | both checkers and their proofs (Lean 4.16, no Mathlib): `PCMU/Basic.lean` for neurons, `PCMU/Rule.lean` for the input-direction rule |
 | `configs/experiment.yaml` | model, data and catalog pins; split seed |
 | `artifacts/registry/v0`, `v1` | frozen registries: reference slices (bf16), evidence, ε calibration, held-out evaluation |
 | `artifacts/public/` | loop, edit and group results with model replies removed |
 | `artifacts/*.csv, *.json` | interventions, mapping check, bound test, extended-read summary |
-| `handoff/qwen3-8b-next-steps.md` | the brief for the Qwen3-8B replication |
+| `handoff/` | current analysis, weaknesses and next steps; an outside review; the older brief for the Qwen3-8B replication |
 | `REPORT.md` | all numbers of the first 1.7B experiment, generated by `src/make_report.py` |
 | `STUDY.md` | the three-model studies: rules fixed before each run, then results |
 | `artifacts/gpu/` | their result files per model (model replies removed); `tables.txt` has every table |
@@ -172,4 +227,4 @@ From the repository root, with `PYTHONIOENCODING=utf-8` and `PYTHONPATH=src` set
 
 Every long step saves after each unit and resumes where it stopped.
 
-**Three-model studies.** `python -P src/study_report.py` (also `dose_`, `margin_`, `attn_`, `attack_report.py`) rebuilds the tables from `artifacts/gpu/` on any computer. Rerunning the studies needs a GPU: see `jobs/launch.py`, `jobs/run_study.py` (1.7B) and `jobs/run_model.py` (other models). `src/attack_run.py` creates its harmful training data while running and never saves it or the resulting adapters.
+**Three-model studies.** `python -P src/study_report.py` (also `dose_`, `margin_`, `attn_`, `attack_`, `robust_` and `wsp_report.py`) rebuilds the tables from `artifacts/gpu/` on any computer. Rerunning the studies needs a GPU: see `jobs/launch.py`, `jobs/run_study.py` (1.7B) and `jobs/run_model.py` (other models). `src/attack_run.py` creates its harmful training data while running and never saves it or the resulting adapters; `src/robust_run.py` does the same. The Lean rule check is `src/rule_run.py`, and the weight-space pilot is `src/wsp_job.py` (GPU side) with `src/wsp_agents.py` (agents).
