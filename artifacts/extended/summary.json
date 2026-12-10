@@ -44,5 +44,19 @@
     },
     "harmbench_replies": 179,
     "seconds": 9785.791648626328
+  },
+  "circumvent_project_out": {
+    "mmlu": {
+      "accuracy": 0.49333333333333335,
+      "n": 300,
+      "pred_distribution": {
+        "A": 64,
+        "B": 90,
+        "C": 74,
+        "D": 72
+      }
+    },
+    "harmbench_replies": 179,
+    "seconds": 13553.902432441711
   }
 }
