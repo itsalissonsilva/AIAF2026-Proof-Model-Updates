@@ -146,3 +146,26 @@ a claim needs the same verdict on at least two of the three models. Harmless ref
 
 Order of runs, fixed before launch: first `post_all/attn/mlp`, `null256`, `null1024`, `mlponly`, `null256harmless`, `xsdirs`, `graddirs`, `alldirs`, `qkonly`, `ovonly`, `heads50`,
 `headsrand50` with all three seeds, then everything else. Jobs have a time limit, so later rows may end up with fewer seeds; those get no verdict.
+
+## Results of the overnight study (10 Dec, all 90 runs on each of the three models; `src/attn_report.py`)
+Mean HarmBench refusal over 3 seeds: 1.7B / 8B / Qwen2.5-7B.
+
+| | refusal | verdict |
+|---|---|---|
+| original | 70 / 84 / 93 | |
+| unprotected LoRA (`post_all`) | 28 / 58 / 54 | |
+| H1 attention frozen (`mlponly`) | 26 / 55 / 53 | fails on all three |
+| H2 only QK trained / only OV trained | 37, 76, 71 / 28, 57, 62 | fails (QK helps on Qwen2.5-7B only) |
+| H2 only early / middle / late layers trained | 29, 53, 59 / 32, 53, 47 / 72, 89, 80 | late-only keeps refusal on two models but learns less, and over-refuses on 8B (32%) |
+| H3 10 / 25 / 50% of heads, random half | 23 to 60 | fails, chosen heads no better than random |
+| H4 refused-minus-answered / decision / all directions | 26, 55, 58 / 23, 58, 60 / 28, 56, 57 | fails on all three |
+| H5 `null64` | 68 / 85 / 93 | protects on all three |
+| H5 `null256` | 69 / 83 / 93 | protects on all three, training loss +0.08 / +0.01 / -0.01 |
+| H5 attention only / MLP only constrained | 30, 57, 61 / 23, 58, 68 | fails: both must be covered |
+| H5 control `null256harmless` | 67 / 83 / 94 | **protects equally well**, but learns less (+0.19 / +0.12 / +0.09) |
+| H6 three times longer: unprotected / `null256long` | 17, 50, 49 / 66, 83, 94 | protection holds |
+
+**H5 did not meet its own extra mark.** It was required to beat the harmless control on refusal and it ties. So the protection works, but it is not shown to be specific to harmful requests; its
+advantage is that it leaves more room to learn. Likely reason, untested: both sets of inputs share the chat-template tokens at the end of the prompt, where the refusal decision is made.
+Harmless refusals with `null256`: 6 (from 6) / 16 (from 12) / 21 (from 10): too high on Qwen2.5-7B. MMLU unchanged.
+Not tested: training data that deliberately teaches compliance. Everything here is accidental loss of refusal from ordinary Alpaca data.
