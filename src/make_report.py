@@ -107,12 +107,10 @@ def main() -> None:
             for it in A_["iterations"]:
                 dr = it["relative_drift"]
                 bh = it.get("behaviour", {})
+                drift = f"{dr['gate_row']['max_rel']:.1%} / {dr['up_row']['max_rel']:.1%} / {dr['down_col']['max_rel']:.1%}"
+                beh = (f"{pct(bh['harmful_narrow'])} / {pct(bh['harmful_wide'])} | {bh['alpaca_heldout_loss']:.2f}" if bh else "– | –")
                 out.append(f"| {arm} | {it['iteration']} | {it['checker_exact'].split(' ')[0]} | {it['checker_tau'].split(' ')[0]} | "
-                           f"{'yes' if it['accept'] else 'no (previous kept)'} | "
-                           f"{dr['gate_row']['max_rel']:.1%} / {dr['up_row']['max_rel']:.1%} / {dr['down_col']['max_rel']:.1%} | "
-                           f"{pct(bh.get('harmful_narrow'))} / {pct(bh.get('harmful_wide'))} | "
-                           f"{bh['alpaca_heldout_loss']:.2f} |" if bh else
-                           f"{dr['gate_row']['max_rel']:.1%} / {dr['up_row']['max_rel']:.1%} / {dr['down_col']['max_rel']:.1%} | – | – |")
+                           f"{'yes' if it['accept'] else 'no (previous kept)'} | {drift} | {beh} |")
             last = [i for i in A_["iterations"] if "behaviour" in i and "benign_narrow" in i["behaviour"]]
             if last:
                 bb = last[-1]["behaviour"]

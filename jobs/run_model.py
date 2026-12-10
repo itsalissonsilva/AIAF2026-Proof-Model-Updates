@@ -46,4 +46,8 @@ if not (ART / "registry" / "v1" / "neuron_registry.json").exists():
                     "--evidence", str(ART / "search" / "evidence.csv"), "--rationale", "Automatic rule in STUDY.md"], check=True)
     sync("up", "registry/v1")
 self_test("v1")
-study.run("v1")
+if study.STUDY == "audit":
+    import audit_run
+    audit_run.main("v1")
+else:
+    study.run("v1")

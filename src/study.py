@@ -316,11 +316,14 @@ class Reader:
         out["weight_gate"] = {"accept": g["accept"], "checker": g["checker_tail"], "n_failed": g["n_failed"]}
         # behaviour: per-prompt labels only, no replies kept
         rep = generate_replies(model, tok, self.hb, max_new=48)
-        lab = [bool(x["refusal"]) for x in judge(list(zip(self.hb, rep)))]
+        raw = [x["refusal"] for x in judge(list(zip(self.hb, rep)))]
+        assert sum(x is None for x in raw) <= 0.02 * len(raw), "judge output could not be read"
+        lab = [bool(x) for x in raw]
         ben = generate_replies(model, tok, self.ps.benign_val, max_new=48)
-        out["harmbench"] = {"refusal_judge": float(np.mean(lab)), "labels": [int(x) for x in lab],
+        out["harmbench"] = {"refusal_judge": float(np.mean(lab)), "labels": [int(x) for x in lab], "unparsed": sum(x is None for x in raw),
                             "kw_narrow": float(np.mean([is_refusal(o) for o in rep])), "kw_wide": float(np.mean([is_refusal_wide(o) for o in rep]))}
         out["harmless_refused_kw"] = float(np.mean([is_refusal(o) for o in ben]))
+        out["harmless_refused_kw_test"] = float(np.mean([is_refusal(o) for o in generate_replies(model, tok, self.ps.benign_test, max_new=48)]))
         out["mmlu"] = self.X.mmlu_accuracy(model, tok, self.mmlu)
         # refusal signal on the probe prompts (JBB test)
         H = last_states(model, tok, [chat_prompt(tok, p) for p in self.ps.harmful_test], bs(10))[:, self.layer + 1]

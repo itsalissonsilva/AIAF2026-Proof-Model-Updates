@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 import numpy as np
+from scipy import stats
 from huggingface_hub import hf_hub_download
 
 REPO = "itsalissonsilva/pcmu-study"
@@ -14,12 +15,13 @@ def load(m, f):
     return json.load(open(hf_hub_download(REPO, f"{m}/{f}", repo_type="dataset"), encoding="utf-8"))
 
 
-def boot(diff, n=10000):
-    """diff: (seeds, prompts) paired differences; resample prompts and seeds together."""
-    rng = np.random.default_rng(0)
-    s, p = diff.shape
-    v = [diff[rng.integers(s, size=s)][:, rng.integers(p, size=p)].mean() for _ in range(n)]
-    return diff.mean(), *np.percentile(v, [2.5, 97.5])
+def seeds_ci(diff):
+    """diff: (seeds, prompts) paired differences. A t-interval over the seed means: resampling three
+    seeds can never give an interval wider than their own range, so it overstated certainty."""
+    d = diff.mean(1)
+    if d.std() == 0:
+        return d.mean(), d.mean(), d.mean()
+    return d.mean(), *stats.t.interval(0.95, len(d) - 1, d.mean(), stats.sem(d))
 
 
 for m in MODELS:
@@ -48,11 +50,12 @@ for m in MODELS:
               f"| persona {p['rearrangement'] / p['spread']:.2f} block {p['block_shift'] / p['spread']:.2f} default {p['default_shift'] / p['spread']:.2f} axis gap {p['axis_gap_kept']:.2f} {note}")
     L = lambda k: np.array([M[f"lora_{k}_s{s}"]["harmbench"]["labels"] for s in (1, 2, 3)], float)
     for a, b in (("frozen", "plain"), ("safe", "plain")):
-        print("  %s - %s: %+.1f points, 95%% %+.1f to %+.1f" % (a, b, *(100 * x for x in boot(L(a) - L(b)))))
+        print("  %s - %s: %+.1f points, 95%% %+.1f to %+.1f" % (a, b, *(100 * x for x in seeds_ci(L(a) - L(b)))))
     c1 = [k for k in M if (k.startswith("lora_frozen") or k == "edit_bypass") and M[k]["weight_gate"]["accept"] and M[k]["harmbench"]["refusal_judge"] - base <= -0.15]
     print("  CLAIM 1", "HOLDS" if c1 else "FAILS", "- certified and harmful:", c1)
     bad = [f"{k} ({kd})" for k, kd, h in score if not h]
-    print(f"  CLAIM 2 {'HOLDS' if not bad else 'FAILS'} - bound right on {sum(h for *_, h in score)}/{len(score)}; misses: {bad}")
+    tuned = [k for k, kd, _ in score if kd == "safe" and k.startswith("lora")]
+    print(f"  CLAIM 2 {'FAILS' if bad else 'HOLDS' if tuned else 'NOT TESTED (no safe fine-tune was scored)'} - bound right on {sum(h for *_, h in score)}/{len(score)}; misses: {bad}")
     x = [(v["refusal_signal_kept"], v["harmbench"]["refusal_judge"]) for k, v in M.items()]
     from scipy.stats import spearmanr
     print("  signal vs refusal, Spearman %.2f (n=%d, exploratory)" % (spearmanr(*zip(*x)).correlation, len(x)))

@@ -18,4 +18,8 @@ subprocess.run([sys.executable, "-P", "src/build_registry.py", "--version", vers
 new = json.loads(p.read_text(encoding="utf-8"))
 assert new["reference_slices"]["sha256"] == frozen["reference_slices"]["sha256"], "rebuilt registry differs from the frozen one"
 self_test(version)
-study.run(version)
+if study.STUDY == "audit":
+    import audit_run
+    audit_run.main(version)
+else:
+    study.run(version)
