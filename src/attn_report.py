@@ -3,11 +3,11 @@ import json
 import warnings
 import numpy as np
 from scipy import stats
-from huggingface_hub import hf_hub_download as d
+import gpu_results
 warnings.filterwarnings("ignore")
 for m in ("qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct"):
     try:
-        z = json.load(open(d("itsalissonsilva/pcmu-study", f"{m}/attn/results.json", repo_type="dataset", force_download=True), encoding="utf-8"))
+        z = gpu_results.load(m, "attn")
     except Exception as e:
         print(m, type(e).__name__)
         continue

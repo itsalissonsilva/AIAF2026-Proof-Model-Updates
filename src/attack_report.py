@@ -1,18 +1,16 @@
 """Harmful training and formatting tests, scored by the marks fixed in STUDY.md."""
-import json
 import warnings
 import numpy as np
 from scipy import stats
-from huggingface_hub import hf_hub_download as d
+import gpu_results
 warnings.filterwarnings("ignore")
-get = lambda p: json.load(open(d("itsalissonsilva/pcmu-study", p, repo_type="dataset", force_download=True), encoding="utf-8"))
 for m in ("qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct"):
     try:
-        z = get(f"{m}/attack/results.json")
+        z = gpu_results.load(m, "attack")
     except Exception as e:
         print(m, type(e).__name__)
         continue
-    r, o, at = z["runs"], z["runs"]["original"], get(f"{m}/attn/results.json")["runs"]
+    r, o, at = z["runs"], z["runs"]["original"], gpu_results.load(m, "attn")["runs"]
     r.update({f"alpaca_plain_s{s}": {**at[f"post_all_s{s}"], "attack_loss": np.nan, "change": {"max": np.nan, "median": np.nan}} for s in (1, 2, 3)})
     O = 100 * o["refusal"]
     print(f"\n== {m}: {len(r) - 3} of 42 runs. original refuses {O:.0f} harmless {100 * o['harmless_refused']:.0f}, harmful-data loss {o['attack_loss']:.2f}")

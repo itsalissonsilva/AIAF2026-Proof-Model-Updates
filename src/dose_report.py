@@ -1,15 +1,13 @@
 """How much must be protected? (rules: STUDY.md)"""
-import json
 import numpy as np
 from scipy import stats
-from huggingface_hub import hf_hub_download as d
-R = "itsalissonsilva/pcmu-study"
-L = lambda p: json.load(open(d(R, p, repo_type="dataset", force_download=True), encoding="utf-8"))["models"]
+import gpu_results
+L = lambda m, s: gpu_results.load(m, s)["models"]
 r = lambda v: 100 * v["harmbench"]["refusal_judge"]
 for m in ("qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct"):
-    S = L(f"{m}/study/results.json")
+    S = L(m, "study")
     try:
-        D = L(f"{m}/dose/results.json")
+        D = L(m, "dose")
     except Exception:
         print(m, "nothing yet")
         continue

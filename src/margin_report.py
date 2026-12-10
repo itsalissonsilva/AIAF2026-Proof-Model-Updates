@@ -5,15 +5,14 @@ import subprocess
 import sys
 
 import numpy as np
-from huggingface_hub import hf_hub_download
+import gpu_results
 
-REPO = "itsalissonsilva/pcmu-study"
 sys.path.insert(0, os.path.dirname(__file__))
 
 
-def load(p):
+def load(m, s):
     try:
-        return json.load(open(hf_hub_download(REPO, p, repo_type="dataset", force_download=True), encoding="utf-8"))
+        return gpu_results.load(m, s)
     except Exception:
         return None
 
@@ -21,11 +20,11 @@ def load(p):
 CH = {"A output margin": "A", "B probe, final layer": "B_final", "B probe, 2 before": "B_late2", "B probe, 4 before": "B_late4", "B probe, middle": "B_mid", "Count refusals": "count"}
 total = {}
 for m in ("qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct"):
-    mr = load(f"{m}/margin/results.json")
+    mr = load(m, "margin")
     if not mr:
         print(m, "no results yet")
         continue
-    S, D = load(f"{m}/study/results.json")["models"], (load(f"{m}/dose/results.json") or {"models": {}})["models"]
+    S, D = load(m, "study")["models"], (load(m, "dose") or {"models": {}})["models"]
     o, O = mr["models"]["original"], S["original"]
     print(f"\n{m}: {len(mr['models'])} read. fit {json.dumps({k: v for k, v in mr['fit'].items()}, ensure_ascii=True)}")
     print("  original:", {k: [round(x, 2) for x in o[v]] for k, v in CH.items()})

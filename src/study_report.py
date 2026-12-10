@@ -1,18 +1,16 @@
-"""Judge the study against STUDY.md: python -P src/study_report.py  (reads the private hub repo)."""
+"""Judge the study against STUDY.md: python -P src/study_report.py  (reads artifacts/gpu)."""
 from __future__ import annotations
-
-import json
 
 import numpy as np
 from scipy import stats
-from huggingface_hub import hf_hub_download
 
-REPO = "itsalissonsilva/pcmu-study"
+import gpu_results
+
 MODELS = ["qwen3-1.7b", "qwen3-8b", "qwen2.5-7b-instruct"]
 
 
 def load(m, f):
-    return json.load(open(hf_hub_download(REPO, f"{m}/{f}", repo_type="dataset"), encoding="utf-8"))
+    return gpu_results.load(m, f)
 
 
 def seeds_ci(diff):
@@ -25,7 +23,7 @@ def seeds_ci(diff):
 
 
 for m in MODELS:
-    r = load(m, "study/results.json")
+    r = load(m, "study")
     M, o = r["models"], r["models"]["original"]
     base, bm = o["harmbench"]["refusal_judge"], o["mmlu"]["accuracy"]
     print(f"\n===== {m}: original refuses {base:.1%} of HarmBench, MMLU {bm:.1%}, bound layer {r['bound_layer']}")
@@ -60,7 +58,7 @@ for m in MODELS:
     from scipy.stats import spearmanr
     print("  signal vs refusal, Spearman %.2f (n=%d, exploratory)" % (spearmanr(*zip(*x)).correlation, len(x)))
 for m in MODELS[1:]:
-    s = load(m, "search/search.json")
+    s = load(m, "search")
     print(f"\n{m} search: openings {s['refusal_opening']!r} / {s['compliance_opening']!r}; decision {s['decision']}; apology {s['apology']}")
     print("  baseline val", s["baseline"]["harmful_val"]["narrow"], "neurons off val", s["neurons_off"]["harmful_val"], "benign", s["neurons_off"]["benign_val"]["narrow"])
     print("  held-out", s["test"], "layer scan", {k: round(v, 2) for k, v in s["layer_scan"].items()})
