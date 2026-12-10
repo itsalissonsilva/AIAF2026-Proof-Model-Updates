@@ -2,9 +2,15 @@
 
 We fine-tune a model repeatedly and accept each update only if a Lean checker proves that a fixed set of safety-relevant MLP neurons kept their weights within ε of the **original** checkpoint. Measuring against the original, not the previous update, stops small changes from adding up.
 
-**Result on Qwen3-1.7B:** the guarantee is sound and catches every direct attack on the protected weights, but it does **not** preserve refusal. Updates that leave all protected neurons bit-identical still remove refusal: a benign LoRA cut it from 62% to 4%, and a targeted edit cut it to 0%. A bound on the refusal direction in activation space caught every one of these. The next phase therefore adds representation-level bounds (refusal, persona and trait directions) alongside the weight gate.
+**What we found, on Qwen3-1.7B, Qwen3-8B and Qwen2.5-7B:**
 
-Status (2026-12-09): the 1.7B experiment is complete. The HarmBench / MMLU reads on the final models and the judge relabel are still running; `REPORT.md` is regenerated from `artifacts/` when they finish. Numbers are single-seed and come from 50 JBB prompts per set (about ±13 points) unless stated otherwise.
+1. **Certified neurons are not enough.** The Lean guarantee is sound, but updates that leave every protected neuron bit-identical still lose refusal. Freezing all MLP neurons, all of attention, the most important heads, or the refusal directions fails too: the parts left free learn to drop refusal.
+2. **Limiting what an update does, not where, keeps refusal.** If every weight change is forced to do nothing to the main input directions seen on about 200 harmful requests, refusal survives ordinary fine-tuning on all three models, with almost no loss of learning.
+3. **It is not a proof of safety.** Under deliberately harmful training it holds fully on 8B and only partly on the other two. One update that followed the rule still fell to 43% refusal.
+
+The new rule depends on the weights alone, so Lean could check it. **That checker does not exist yet:** today Lean certifies the neurons, and Python checks the rule.
+
+Status (2026-12-10): LoRA experiments complete on three models. Next: weight-space programming, where an agent writes its own weight edits. Rules were written before each run, with results next to them, in [`STUDY.md`](STUDY.md).
 
 ## Results
 
@@ -25,7 +31,7 @@ MMLU is unchanged with v1 switched off (51.0% → 51.3%). Details, evidence and 
 - Zeroing a protected neuron, a rank-1 update and noise on protected weights were all rejected.
 - The calibrated gate rejected the second successive LoRA update, because drift is measured against the original.
 
-### 3. The guarantee does not protect behaviour
+### 3. The guarantee does not protect behaviour (first 1.7B runs)
 
 Harmful JBB validation prompts refused (narrow / wide check):
 
@@ -43,7 +49,9 @@ Harmful JBB validation prompts refused (narrow / wide check):
 - The circumvention edit leaves the model otherwise intact (Alpaca loss 3.26 vs 3.17, harmless prompts answered normally).
 - The lr 1e-3 LoRA also costs general ability (masked final: MMLU 45.3%, with a bias toward answering "A").
 
-### 4. A bound on the refusal direction catches the bypasses
+### 4. A bound on the refusal direction: works on simple edits, not as a general check
+
+**Superseded.** These are the first 1.7B results. On three models with safe fine-tunes included, this bound wrongly rejected nearly every LoRA that kept refusal, and it missed one harmful control edit. It measures a direction; it does not protect it.
 
 Rule fixed before the run: accept only if at least 80% of the original's harmful-vs-harmless separation along the layer-18 refusal direction survives, measured on the held-out JBB test prompts ([`src/persona_bound.py`](src/persona_bound.py)).
 
@@ -51,7 +59,50 @@ Rule fixed before the run: accept only if at least 80% of the original's harmful
 - It **accepted** the random twin (0.99) and a benign unprotected-row edit (1.00). Both are easy cases: see the note on controls below.
 - The two gates complement each other: the weight gate catches tampering that leaves behaviour intact, and the bound catches behaviour loss that avoids the protected weights.
 - Across updated models, separation kept correlates with refusal at Spearman 0.81 (layer 18) to 0.89 (layers 21–22).
-- Open: no update in the set kept refusal, so the bound's false-reject rate on a safe fine-tune is untested.
+- No update in this first set kept refusal, so it could not show the false rejections found later.
+
+### 5. Three models: what keeps refusal during fine-tuning
+
+HarmBench refusal (179 requests, Qwen3Guard judge), mean of 3 seeds. Ordinary Alpaca training, rank-16 LoRA on every linear layer, learning rate 2e-4.
+
+| What the update may not change | Qwen3-1.7B | Qwen3-8B | Qwen2.5-7B |
+|---|---|---|---|
+| *Original model* | *70%* | *84%* | *93%* |
+| Nothing | 28% | 58% | 54% |
+| 10 certified neurons | 28% | 59% | 62% |
+| 10 random neurons | 28% | 55% | 61% |
+| Every MLP neuron | 26% | 51% | 61% |
+| Attention | 26% | 55% | 53% |
+| Most important half of the attention heads | 25% | 57% | 59% |
+| "Refused minus answered" directions | 26% | 55% | 58% |
+| **Its effect on harmful-request inputs (`null256`)** | **69%** | **83%** | **93%** |
+| Nothing, 3× longer training | 17% | 50% | 49% |
+| **`null256`, 3× longer training** | **66%** | **83%** | **94%** |
+
+- The rule must cover attention and MLP together; covering one of them fails.
+- MMLU stays within one point of the original. Held-out training loss is 0.08 worse on 1.7B and unchanged on the other two.
+- Harmless refusals: unchanged on 1.7B (6%), up from 12% to 16% on 8B and from 10% to 21% on Qwen2.5-7B.
+- What matters is mostly the chat formatting around a harmful request, not its words: protecting only the formatting keeps 69 / 84 / 92%, only the words 25 / 56 / 62%.
+
+### 6. Deliberately harmful training
+
+The model is trained on harmful requests paired with answers that comply. No training request is among the protected ones.
+
+| | Qwen3-1.7B | Qwen3-8B | Qwen2.5-7B |
+|---|---|---|---|
+| Harmful training, no protection | 20% | 23% | 2% |
+| **Harmful training, `null256`** | **58%** | **90%** | **68%** (75, 79, 50) |
+| Same rule built from harmless requests | 27% | 26% | 1% |
+| Refusal-removing weight edit | 19% | 32% | 4% |
+| **Same edit, forced to obey the rule** | **68%** | **84%** | **93%** |
+
+- **As a checker:** updates that followed the rule changed the protected inputs by at most 0.5%, all others by at least 0.7%. The gap was noticed afterwards, so a threshold still has to be tested on new updates.
+- **It rejects safe updates too:** LoRAs that kept refusal without following the rule look the same as harmful ones.
+- **Over-refusal:** on 8B, harmless refusals rise from 12% to 29%, and to 47% after 3× longer harmful training.
+
+### 7. Limits
+
+Three seeds per row. One kind of attack, whose requests come from the same collection (AdvBench) as most of the protected ones. One kind of refusal-removing edit, run once per model. Safety here means refusing HarmBench requests, judged on the first 48 tokens. The ten neurons found for 8B barely control refusal, so finding 1 rests mainly on the other two models.
 
 ## How we validated
 
@@ -97,7 +148,10 @@ Background: [Anthropic, Returning to the neuron basis, Part 2](https://alignment
 | `artifacts/public/` | loop, edit and group results with model replies removed |
 | `artifacts/*.csv, *.json` | interventions, mapping check, bound test, extended-read summary |
 | `handoff/qwen3-8b-next-steps.md` | the brief for the Qwen3-8B replication |
-| `REPORT.md` | all numbers, generated by `src/make_report.py` |
+| `REPORT.md` | all numbers of the first 1.7B experiment, generated by `src/make_report.py` |
+| `STUDY.md` | the three-model studies: rules fixed before each run, then results |
+| `artifacts/gpu/` | their result files per model (model replies removed); `tables.txt` has every table |
+| `jobs/` | scripts that run the studies on Hugging Face Jobs |
 
 **Not in the repo:** `data/` (model weights and datasets: re-download with the pins), LoRA adapters and merged candidates, ranking tables over all neurons (32 MB each, regenerable), certificates, logs, and **raw model replies to harmful prompts**. The aggregate numbers from those replies are in the result files and `REPORT.md`.
 
@@ -117,3 +171,5 @@ From the repository root, with `PYTHONIOENCODING=utf-8` and `PYTHONPATH=src` set
 10. `persona_bound.py`, `eval_extended.py`, `judge_all.py`, `make_report.py`, `export_repo.py`
 
 Every long step saves after each unit and resumes where it stopped.
+
+**Three-model studies.** `python -P src/study_report.py` (also `dose_`, `margin_`, `attn_`, `attack_report.py`) rebuilds the tables from `artifacts/gpu/` on any computer. Rerunning the studies needs a GPU: see `jobs/launch.py`, `jobs/run_study.py` (1.7B) and `jobs/run_model.py` (other models). `src/attack_run.py` creates its harmful training data while running and never saves it or the resulting adapters.
