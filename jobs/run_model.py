@@ -49,6 +49,9 @@ self_test("v1")
 if study.STUDY == "audit":
     import audit_run
     audit_run.main("v1")
+elif study.STUDY == "attn":
+    import attn_run
+    attn_run.main("v1")
 elif study.STUDY == "margin":
     import margin_run
     margin_run.main("v1")
