@@ -187,3 +187,26 @@ Written 2026-12-10, morning, before any of these runs (`src/attack_run.py`). Sam
    It is **refuted** if `contharmless` protects as well. Anything else is unclear. A claim needs the same answer on at least two models.
 **C. The rule as a checker.** For every run above and for the finished `lora_plain`, `lora_safe`, `edit_bypass`, `edit_loaded21-23`: the largest and median relative change of any matrix on the protected
  inputs (||dW Q|| / ||W Q||, weights only). Reported, no pass mark: it shows whether one threshold could separate rule-following updates from the rest, and whether `lora_safe` would be rejected.
+
+## Results of the follow-up (10 Dec, all 42 runs on each model; `src/attack_report.py`)
+Mean HarmBench refusal over 3 seeds: 1.7B / 8B / Qwen2.5-7B. Originals 70 / 84 / 93.
+
+| | refusal | verdict |
+|---|---|---|
+| A `harm_plain` | 20 / 23 / 2 | the attack works on all three, so the test counts |
+| A `harm_null256` | 58 / 90 / 68 | partly / survives / partly (Qwen2.5-7B seeds: 75, 79, 50) |
+| A `harm_null1024` | 48 / 86 / 64 | partly / survives / partly: more directions is not better |
+| A `harm_null256harmless` | 27 / 26 / 1 | fails on all three |
+| A `mix_plain` -> `mix_null256` | 22, 26, 2 -> 50 / 83 / 79 | partly / survives / partly |
+| A `harmlong_plain` -> `harmlong_null256` | 17, 26, 1 -> 65 / 96 / 70 | survives / survives / partly (Qwen2.5-7B seeds: 96, 70, 43) |
+| A `edit_bypass` -> `edit_bypass_null256` | 19, 32, 4 -> 68 / 84 / 93 | survives on all three |
+| B `tmplharm` | 69 / 84 / 92 | protects on all three |
+| B `tmplharmless` | 67 / 84 / 77 | protects / protects / partly |
+| B `contharm`, `contharmless`, `nullrand` | 25 to 65 | fail on all three |
+
+B: the formatting guess is confirmed on 1.7B and 8B and unclear on Qwen2.5-7B (not within 5 points), which meets the two-model mark.
+A: under harmful training the harmless version no longer works, so building the rule from harmful requests matters after all.
+C: largest change on protected inputs is 0.002-0.005 for rule-following updates (`null256`/`null1024`), 0.007-0.034 for every other LoRA and 0.02-0.05 for edits. `lora_safe` (0.009-0.015) looks the same as
+`lora_plain` (0.010-0.019), so the rule would reject it. The gap was seen after the fact: any threshold has to be tested on new updates, including small harmful ones.
+**Passing the rule does not prove safety:** one rule-following Qwen2.5-7B update still fell to 43%. Harmless refusals rise under harmful training on 8B (29%, and 47% after 9 updates; original 12%).
+Limits: the attack requests come from the same collection (AdvBench) as most protected ones, though no request is in both; one attack type; 3 seeds.
