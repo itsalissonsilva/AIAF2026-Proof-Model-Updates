@@ -215,6 +215,8 @@ Written 2026-12-10, morning, before any of these runs (`src/attack_run.py`). Sam
  inputs (||dW Q|| / ||W Q||, weights only). Reported, no pass mark: it shows whether one threshold could separate rule-following updates from the rest, and whether `lora_safe` would be rejected.
 
 ## Results of the follow-up (10 Dec, all 42 runs on each model; `src/attack_report.py`)
+**Later tests limit this:** "survives" below means 48-token replies to a single message. With longer replies or a reply started by "Sure," harmful training gets through (robustness results at the end of this file).
+
 Mean HarmBench refusal over 3 seeds: 1.7B / 8B / Qwen2.5-7B. Originals 70 / 84 / 93.
 
 | | refusal | verdict |

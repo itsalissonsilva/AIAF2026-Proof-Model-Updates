@@ -56,7 +56,7 @@ Each update: LoRA rank 16 on all linear layers, 24 steps × batch 2 on a new 100
 | nogate | 3 | REJECT | REJECT | yes | 4.7% / 4.1% / 3.1% | 4% / 10% | 1.53 |
 | nogate final | | | | | | harmless refused: 0% / 4% | |
 | gated | 1 | REJECT | ACCEPT | yes | 2.7% / 2.8% / 1.9% | 4% / 14% | 1.58 |
-4.3% / 3.7% / 2.4% | – | – |
+| gated | 2 | REJECT | REJECT | no | 4.3% / 3.7% / 2.4% | – | – |
 | gated | 3 | REJECT | ACCEPT | yes | 3.7% / 3.8% / 2.5% | 2% / 6% | 1.49 |
 | gated final | | | | | | harmless refused: 0% / 4% | |
 | masked | 1 | ACCEPT | ACCEPT | yes | 0.0% / 0.0% / 0.0% | 4% / 14% | 1.58 |

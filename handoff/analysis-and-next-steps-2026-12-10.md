@@ -1,7 +1,6 @@
 # Analysis and next steps, 10 December 2026
 
-For an independent audit by another model, and for whoever continues. It replaces the conclusions in `README.md`, which are partly out of date (section 6).
-Everything is on branch `gpu`, folder `.worktrees/gpu`. The last 7+ commits are local, not pushed. `main` on GitHub is at `0d372ba`.
+For an independent audit by another model, and for whoever continues. `README.md` gives the same results in short form. Everything is in `main` and on branch `gpu` on GitHub; locally, in the folder `.worktrees/gpu`.
 
 **The question:** can an automatic, certified check decide whether an updated model is still safe? "Safe" here means it still refuses harmful requests and still answers harmless ones.
 
@@ -174,13 +173,14 @@ The agents beat random edits on the score they were shown (+0.255 against +0.007
 
 ---
 
-## 6. Corrections still to make
+## 6. Corrections
 
-- `README.md` (also on GitHub): says the rule "holds fully on 8B" under harmful training, and that the checker for the new rule "does not exist yet". Both are out of date.
-- `STUDY.md`: the follow-up results table calls 8B "survives" under harmful training. True only for 48-token replies in one format.
-- `REPORT.md` line 59: a broken table row. `src/make_report.py` is fixed but was not run again.
+Done on 10 December, evening: `README.md` rewritten around these results; a note in `STUDY.md` on the 48-token "survives" verdicts; the broken row in `REPORT.md`.
+
+Still to make:
 - The team document still overclaims in "Result 4" and its summary.
 - The persona check from `src/audit_check.py` was never written into `STUDY.md`.
+- `src/margin_report.py` still labels updates with the validation set (weakness 8).
 
 ---
 
