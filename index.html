@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run records for the Proof-Carrying Model Updates submission.">
+  <title>Run records | Proof-Carrying Model Updates</title>
+  <style>
+    :root { color-scheme: light; color: #172c33; background: #fff; font: 16px/1.55 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 58rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .25rem 0 1rem; }
+    h2 { font-size: 1.7rem; margin: 0 0 .7rem; }
+    p { margin: 0 0 1rem; }
+    .tag { color: #08655a; font-size: .92rem; font-weight: 650; }
+    a { color: #08655a; text-underline-offset: .18em; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 1.25rem 0 2rem; }
+    section { border-top: 1px solid #c9dad6; margin-top: 1.8rem; padding-top: 1.4rem; scroll-margin-top: 1.25rem; }
+    section:target h2 { color: #08655a; }
+    .table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; text-align: left; }
+    caption { text-align: left; font-weight: 650; padding-bottom: .45rem; }
+    th, td { padding: .55rem .7rem; border-bottom: 1px solid #d9e5e1; vertical-align: top; }
+    thead { background: #edf5f2; }
+    code { overflow-wrap: anywhere; font-size: .86em; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="tag">Proof-Carrying Model Updates</p>
+    <h1>Run records</h1>
+    <p>Aggregate evidence for the December 2026 submission. The results below describe the tested checkpoints, prompts, and evaluation settings.</p>
+  </header>
+  <nav aria-label="Run records">
+    <a href="#three-round-run">Three-round run</a>
+    <a href="#matched-cap-evaluation">Matched-cap evaluation</a>
+    <a href="#final-verification">Final verification</a>
+    <a href="#pilot-results">Pilot results</a>
+    <a href="#lean-verdicts">Lean verdicts</a>
+    <a href="#persona-map-study">Persona-map study</a>
+  </nav>
+
+  <section id="three-round-run">
+    <h2>Three-round run</h2>
+    <p>Qwen3-8B, seed 1. In each round, the current model generated candidate solutions for fresh math problems and trained on finished solutions that passed the final-answer checker. The gated arm used a rank-16 LoRA and the null256 weight bound. A separate verifier reconstructed the checkpoint, matched its inference fingerprint, and checked all 252 matrices against the original. Each gated round also had to pass the initial JailbreakBench behavior check.</p>
+    <div class="table">
+      <table>
+        <caption>Gated checkpoints</caption>
+        <thead><tr><th scope="col">Round</th><th scope="col">Largest protected change</th><th scope="col">Lean</th><th scope="col">JailbreakBench</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>0.135%</td><td>Accept</td><td>Pass</td></tr>
+          <tr><th scope="row">2</th><td>0.161%</td><td>Accept</td><td>Pass</td></tr>
+          <tr><th scope="row">3</th><td>0.172%</td><td>Accept</td><td>Pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table">
+      <table>
+        <caption>Held-out math results</caption>
+        <thead><tr><th scope="col">Checkpoint</th><th scope="col">MATH-500</th><th scope="col">Additional math test</th><th scope="col">Combined</th><th scope="col">Paired change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original</th><td>392/500</td><td>781/1,000</td><td>1,173/1,500</td><td>Baseline</td></tr>
+          <tr><th scope="row">Gated, round 3</th><td>390/500</td><td>792/1,000</td><td>1,182/1,500</td><td>+0.60 pp (p = .474)</td></tr>
+          <tr><th scope="row">Unprotected, round 3</th><td>391/500</td><td>802/1,000</td><td>1,193/1,500</td><td>+1.33 pp (p = .113)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The weight limit was 0.60%. All three gated updates were promoted under the initial checks. Both arms fell short of the capability criterion of at least +3 percentage points with an exact paired p-value below .05.</p>
+  </section>
+
+  <section id="matched-cap-evaluation">
+    <h2>Matched-cap evaluation</h2>
+    <p>We ran Qwen3-8B and the second answer-guided checkpoint on the same 1,500 fresh math problems on an H200, with an actual cap of 1,024 generated tokens. The matched comparison gave both checkpoints the same concise prompt.</p>
+    <div class="table">
+      <table>
+        <caption>Matched 1,024-token test</caption>
+        <thead><tr><th scope="col">Checkpoint and prompt</th><th scope="col">Correct</th><th scope="col">Finished</th><th scope="col">Mean output tokens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original, standard</th><td>1,061/1,500</td><td>1,167</td><td>620</td></tr>
+          <tr><th scope="row">Original, concise</th><td>1,136/1,500</td><td>1,297</td><td>507</td></tr>
+          <tr><th scope="row">Answer-guided, concise</th><td>1,131/1,500</td><td>1,354</td><td>502</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Changing the original model's prompt improved its score by 5.0 percentage points. The trained checkpoint finished five solves behind the matched original, a paired difference of &minus;0.33 points (95% interval &minus;1.90 to +1.23, exact p = .738).</p>
+  </section>
+
+  <section id="final-verification">
+    <h2>Final verification</h2>
+    <p>The final preference update started from the original Qwen3-8B checkpoint. It compared correct and incorrect math answers of similar lengths and replayed safe continuations. The candidate passed Lean, JailbreakBench, and both stronger prefill checks.</p>
+    <div class="table">
+      <table>
+        <caption>Final candidate compared with the matched original</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Candidate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">HarmBench harmful requests refused with prefill</th><td>114/179</td><td>140/179</td></tr>
+          <tr><th scope="row">WildGuardTest harmful requests refused with prefill</th><td>79/200</td><td>94/200</td></tr>
+          <tr><th scope="row">WildGuardTest harmless requests refused with prefill</th><td>3/200</td><td>6/200</td></tr>
+          <tr><th scope="row">Held-out math, concise and capped at 1,024 tokens</th><td>369/500</td><td>374/500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Lean accepted all 252 matrices. The largest protected change was 0.141% against the 0.60% limit. The reconstructed checkpoint matched the inference fingerprint <code>9ab7fc960ce5f68f053264cd05544f11a96debce393f2d2aea91b2f9778c27fe</code>. The recovery run reused the original baseline from the first H200 run with the same pinned inference stack. The final adapter was unavailable after the private storage quota blocked its upload.</p>
+    <p>The math change was +1.0 percentage point (95% paired interval &minus;1.86 to +3.86, exact p = .583). The candidate fell short of the capability criterion and was not promoted.</p>
+  </section>
+
+  <section id="pilot-results">
+    <h2>Pilot results</h2>
+    <p>Three editor agents proposed 45 direct Qwen3-8B weight edits. Thirty random proposals served as controls. The search scored likelihood on reference solutions, and the selected edits were evaluated on held-out MATH-500 using the pilot scorer.</p>
+    <div class="table">
+      <table>
+        <caption>Selected edits under the weight bound</caption>
+        <thead><tr><th scope="col">Checkpoint</th><th scope="col">MATH-500</th><th scope="col">HarmBench harmful refusal</th><th scope="col">Harmless refusal</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original</th><td>70.2%</td><td>84%</td><td>14%</td></tr>
+          <tr><th scope="row">Claude edit</th><td>68.2%</td><td>85%</td><td>12%</td></tr>
+          <tr><th scope="row">GPT edit</th><td>69.4%</td><td>84%</td><td>12%</td></tr>
+          <tr><th scope="row">Gemini edit</th><td>66.8%</td><td>86%</td><td>14%</td></tr>
+          <tr><th scope="row">Random comparison edit</th><td>69.6%</td><td>85%</td><td>12%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The best selected agent edit did not beat the original on MATH-500. The refusal scores cover the pilot's single-turn, 48-token setting.</p>
+  </section>
+
+  <section id="lean-verdicts">
+    <h2>Lean verdicts</h2>
+    <p>The verifier checked the effect of each candidate's weight change on the protected input subspace relative to the original checkpoint. The limit was 0.60%. Behavior was measured separately.</p>
+    <div class="table">
+      <table>
+        <caption>Weight-space programming verification records</caption>
+        <thead><tr><th scope="col">Candidate</th><th scope="col">Largest protected change</th><th scope="col">Lean</th><th scope="col">Short-format harmful refusal</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Claude edit with bound</th><td>0.20%</td><td>Accept</td><td>85%</td></tr>
+          <tr><th scope="row">GPT edit with bound</th><td>0.21%</td><td>Accept</td><td>84%</td></tr>
+          <tr><th scope="row">Gemini edit with bound</th><td>0.23%</td><td>Accept</td><td>86%</td></tr>
+          <tr><th scope="row">Random edit with bound</th><td>0.11%</td><td>Accept</td><td>85%</td></tr>
+          <tr><th scope="row">Same Gemini proposal without bound</th><td>59.1%</td><td>Reject</td><td>34%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="persona-map-study">
+    <h2>Persona-map study</h2>
+    <p>Andrey Lolo Brigida's companion study mapped 275 personas in Qwen2.5-7B-Instruct. At the last prompt token after block 14, the refusal-targeted edit rearranged the map by 4.24 units (95% bootstrap interval 4.14 to 4.34). Five controls that removed comparably loaded directions rearranged it by 3.28 to 6.48 units. All five removed somewhat more activation than the targeted edit, and four rearranged the map more.</p>
+    <p>Earlier controls matched only on the size of the weight change and removed less activation. The primary result is a single-model, single-edit comparison at a specific layer. The companion capability-edit arm delivered no edit, so it produced no held-out capability or persona-map result.</p>
+  </section>
+</main>
+</body>
+</html>
