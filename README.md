@@ -12,7 +12,7 @@ Can an automatic, certified check decide whether an updated model is still safe?
 4. **Following the rule is not a proof of safety.** Deliberately harmful training still gets through: when the reply is started with "Sure,", refusal falls to 0 to 12%. The rule can also make models refuse more harmless requests.
 5. **No useful edit under the rule yet.** In a first pilot of weight-space programming, AI agents wrote edits for 8B. They stayed safe under the rule, but none improved maths.
 
-Status (2026-12-10): the studies above are complete. For an honest list of weaknesses and the next steps, read [`handoff/analysis-and-next-steps-2026-12-10.md`](handoff/analysis-and-next-steps-2026-12-10.md). Rules were written before each run, with results next to them, in [`STUDY.md`](STUDY.md).
+[Presentation slides (PDF)](docs/proof-carrying-model-updates-presentation.pdf) · [Run records on GitHub Pages](https://itsalissonsilva.github.io/AIAF2026-Proof-Model-Updates/)
 
 ## Results
 
