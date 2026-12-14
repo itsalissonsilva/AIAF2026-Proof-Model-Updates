@@ -1,5 +1,7 @@
 # Proof-Carrying Model Updates
 
+Current research on structural invariants, compositional verification and matched evaluation is indexed in [research/README.md](research/README.md).
+
 Can an automatic, certified check decide whether an updated model is still safe? We update models by fine-tuning and by direct weight edits, let a Lean program check each update against the **original** checkpoint, and test whether passing that check keeps the model refusing harmful requests.
 
 **What we found, on Qwen3-1.7B, Qwen3-8B and Qwen2.5-7B:**

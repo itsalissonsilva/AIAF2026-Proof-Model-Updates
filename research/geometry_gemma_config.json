@@ -1,0 +1,12 @@
+{
+  "seed": 20261213,
+  "fit_prompts_per_class": 25,
+  "holdout_prompts_per_class": 25,
+  "content_tokens_per_prompt": 4,
+  "prefix_tokens_per_prompt": 2,
+  "suffix_tokens_per_prompt": 2,
+  "max_prompt_tokens": 192,
+  "layers": [0, 8, 17],
+  "ranks": [1, 4, 16, 32, 64],
+  "batch_size": 4
+}

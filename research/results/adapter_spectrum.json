@@ -1,0 +1,1093 @@
+{
+  "layers": [
+    0,
+    17,
+    35
+  ],
+  "ranks": [
+    16,
+    64,
+    256
+  ],
+  "adapter_scale": 2.0,
+  "results": [
+    {
+      "layer": 0,
+      "module": "q_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.3280547447802955,
+        "spectral": 0.12512809562488053
+      },
+      "protected": {
+        "frobenius": 1.3393004019733353e-07,
+        "spectral": 6.967748816034999e-08
+      },
+      "complement": {
+        "frobenius": 0.32805474478026814,
+        "spectral": 0.12512809562486737
+      }
+    },
+    {
+      "layer": 0,
+      "module": "q_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.3280547447802955,
+        "spectral": 0.12512809562488053
+      },
+      "protected": {
+        "frobenius": 2.8753694362301425e-07,
+        "spectral": 1.1990699441636727e-07
+      },
+      "complement": {
+        "frobenius": 0.32805474478016944,
+        "spectral": 0.12512809562483393
+      }
+    },
+    {
+      "layer": 0,
+      "module": "q_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.3280547447802955,
+        "spectral": 0.12512809562488053
+      },
+      "protected": {
+        "frobenius": 0.00019327508848483683,
+        "spectral": 0.00018595820780833953
+      },
+      "complement": {
+        "frobenius": 0.32805468784579955,
+        "spectral": 0.12512809009801779
+      }
+    },
+    {
+      "layer": 0,
+      "module": "k_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.16252647517634186,
+        "spectral": 0.06529101844444898
+      },
+      "protected": {
+        "frobenius": 6.12627493004034e-08,
+        "spectral": 3.022033939206507e-08
+      },
+      "complement": {
+        "frobenius": 0.16252647517633032,
+        "spectral": 0.06529101844444478
+      }
+    },
+    {
+      "layer": 0,
+      "module": "k_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.16252647517634186,
+        "spectral": 0.06529101844444898
+      },
+      "protected": {
+        "frobenius": 1.5661553518999403e-07,
+        "spectral": 7.616769723714423e-08
+      },
+      "complement": {
+        "frobenius": 0.16252647517626642,
+        "spectral": 0.06529101844442738
+      }
+    },
+    {
+      "layer": 0,
+      "module": "k_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.16252647517634186,
+        "spectral": 0.06529101844444898
+      },
+      "protected": {
+        "frobenius": 5.569829829434113e-05,
+        "spectral": 5.2137015378577175e-05
+      },
+      "complement": {
+        "frobenius": 0.16252646563235673,
+        "spectral": 0.06529101745908315
+      }
+    },
+    {
+      "layer": 0,
+      "module": "v_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.1676427101696256,
+        "spectral": 0.06632919665383347
+      },
+      "protected": {
+        "frobenius": 6.944313224262584e-08,
+        "spectral": 3.3937158651252504e-08
+      },
+      "complement": {
+        "frobenius": 0.1676427101696112,
+        "spectral": 0.06632919665383015
+      }
+    },
+    {
+      "layer": 0,
+      "module": "v_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.1676427101696256,
+        "spectral": 0.06632919665383347
+      },
+      "protected": {
+        "frobenius": 1.55893515554953e-07,
+        "spectral": 6.50989269716168e-08
+      },
+      "complement": {
+        "frobenius": 0.16764271016955312,
+        "spectral": 0.06632919665381211
+      }
+    },
+    {
+      "layer": 0,
+      "module": "v_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.1676427101696256,
+        "spectral": 0.06632919665383347
+      },
+      "protected": {
+        "frobenius": 7.897167965377274e-05,
+        "spectral": 7.358364801954989e-05
+      },
+      "complement": {
+        "frobenius": 0.16764269156897627,
+        "spectral": 0.06632918892261214
+      }
+    },
+    {
+      "layer": 0,
+      "module": "o_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.35898586821693285,
+        "spectral": 0.1614014203120511
+      },
+      "protected": {
+        "frobenius": 7.836548880774126e-05,
+        "spectral": 6.20895991500722e-05
+      },
+      "complement": {
+        "frobenius": 0.35898585966346264,
+        "spectral": 0.16140140942268089
+      }
+    },
+    {
+      "layer": 0,
+      "module": "o_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.35898586821693285,
+        "spectral": 0.1614014203120511
+      },
+      "protected": {
+        "frobenius": 0.00021337114320827647,
+        "spectral": 0.00015906972729424728
+      },
+      "complement": {
+        "frobenius": 0.3589858048060123,
+        "spectral": 0.16140134488189126
+      }
+    },
+    {
+      "layer": 0,
+      "module": "o_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.35898586821693285,
+        "spectral": 0.1614014203120511
+      },
+      "protected": {
+        "frobenius": 0.001106706115937354,
+        "spectral": 0.0007739412215165189
+      },
+      "complement": {
+        "frobenius": 0.3589841622983361,
+        "spectral": 0.16140018268356365
+      }
+    },
+    {
+      "layer": 0,
+      "module": "gate_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.5943207443118276,
+        "spectral": 0.21174341525092988
+      },
+      "protected": {
+        "frobenius": 8.507541413526224e-05,
+        "spectral": 4.7343217012566416e-05
+      },
+      "complement": {
+        "frobenius": 0.5943207382226693,
+        "spectral": 0.2117434127156727
+      }
+    },
+    {
+      "layer": 0,
+      "module": "gate_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.5943207443118276,
+        "spectral": 0.21174341525092988
+      },
+      "protected": {
+        "frobenius": 0.00020553147999274358,
+        "spectral": 9.480441792572216e-05
+      },
+      "complement": {
+        "frobenius": 0.5943207087727765,
+        "spectral": 0.2117434006432273
+      }
+    },
+    {
+      "layer": 0,
+      "module": "gate_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.5943207443118276,
+        "spectral": 0.21174341525092988
+      },
+      "protected": {
+        "frobenius": 0.001145621463199886,
+        "spectral": 0.0005627418579779078
+      },
+      "complement": {
+        "frobenius": 0.5943196401523576,
+        "spectral": 0.21174307289504155
+      }
+    },
+    {
+      "layer": 0,
+      "module": "up_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.5985656585356198,
+        "spectral": 0.2306311337434025
+      },
+      "protected": {
+        "frobenius": 8.532186592980816e-05,
+        "spectral": 4.4817762105592495e-05
+      },
+      "complement": {
+        "frobenius": 0.5985656524545653,
+        "spectral": 0.23063113050327153
+      }
+    },
+    {
+      "layer": 0,
+      "module": "up_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.5985656585356198,
+        "spectral": 0.2306311337434025
+      },
+      "protected": {
+        "frobenius": 0.0001964849073416024,
+        "spectral": 9.298350862370712e-05
+      },
+      "complement": {
+        "frobenius": 0.5985656262865932,
+        "spectral": 0.2306311172442264
+      }
+    },
+    {
+      "layer": 0,
+      "module": "up_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.5985656585356198,
+        "spectral": 0.2306311337434025
+      },
+      "protected": {
+        "frobenius": 0.0012637199260622765,
+        "spectral": 0.0008271179372718595
+      },
+      "complement": {
+        "frobenius": 0.5985643245217082,
+        "spectral": 0.23063045405501026
+      }
+    },
+    {
+      "layer": 0,
+      "module": "down_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.36408984920684845,
+        "spectral": 0.14369498073880174
+      },
+      "protected": {
+        "frobenius": 3.5898379724065404e-05,
+        "spectral": 2.0589438390257536e-05
+      },
+      "complement": {
+        "frobenius": 0.36408984743710165,
+        "spectral": 0.14369497973346204
+      }
+    },
+    {
+      "layer": 0,
+      "module": "down_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.36408984920684845,
+        "spectral": 0.14369498073880174
+      },
+      "protected": {
+        "frobenius": 8.107948174995434e-05,
+        "spectral": 4.1067080770628635e-05
+      },
+      "complement": {
+        "frobenius": 0.36408984017901863,
+        "spectral": 0.14369497566158698
+      }
+    },
+    {
+      "layer": 0,
+      "module": "down_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.36408984920684845,
+        "spectral": 0.14369498073880174
+      },
+      "protected": {
+        "frobenius": 0.0005255791658661639,
+        "spectral": 0.000297996519023017
+      },
+      "complement": {
+        "frobenius": 0.36408946985872315,
+        "spectral": 0.1436947249905396
+      }
+    },
+    {
+      "layer": 17,
+      "module": "q_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.44607431317625285,
+        "spectral": 0.339897485265667
+      },
+      "protected": {
+        "frobenius": 8.9400660427925e-05,
+        "spectral": 7.154158397236169e-05
+      },
+      "complement": {
+        "frobenius": 0.4460743042175682,
+        "spectral": 0.33989747782323576
+      }
+    },
+    {
+      "layer": 17,
+      "module": "q_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.44607431317625285,
+        "spectral": 0.339897485265667
+      },
+      "protected": {
+        "frobenius": 0.0004091082981621185,
+        "spectral": 0.0003124219594760181
+      },
+      "complement": {
+        "frobenius": 0.44607412557339177,
+        "spectral": 0.33989734358410006
+      }
+    },
+    {
+      "layer": 17,
+      "module": "q_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.44607431317625285,
+        "spectral": 0.339897485265667
+      },
+      "protected": {
+        "frobenius": 0.0033625239167303375,
+        "spectral": 0.0027007828874247735
+      },
+      "complement": {
+        "frobenius": 0.446061639584234,
+        "spectral": 0.33988718242054966
+      }
+    },
+    {
+      "layer": 17,
+      "module": "k_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.2044723241211105,
+        "spectral": 0.14032504090596898
+      },
+      "protected": {
+        "frobenius": 4.206807293220719e-05,
+        "spectral": 3.3448801449240024e-05
+      },
+      "complement": {
+        "frobenius": 0.20447231979357425,
+        "spectral": 0.14032503719815362
+      }
+    },
+    {
+      "layer": 17,
+      "module": "k_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.2044723241211105,
+        "spectral": 0.14032504090596898
+      },
+      "protected": {
+        "frobenius": 0.00021376327794569644,
+        "spectral": 0.0001646075266205794
+      },
+      "complement": {
+        "frobenius": 0.20447221238287971,
+        "spectral": 0.14032494666611955
+      }
+    },
+    {
+      "layer": 17,
+      "module": "k_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.2044723241211105,
+        "spectral": 0.14032504090596898
+      },
+      "protected": {
+        "frobenius": 0.0016544542022069112,
+        "spectral": 0.001219647004775756
+      },
+      "complement": {
+        "frobenius": 0.20446563063943354,
+        "spectral": 0.14031985797797653
+      }
+    },
+    {
+      "layer": 17,
+      "module": "v_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.23841176184560578,
+        "spectral": 0.18518829921157393
+      },
+      "protected": {
+        "frobenius": 4.997610876004058e-05,
+        "spectral": 4.388863885894938e-05
+      },
+      "complement": {
+        "frobenius": 0.23841175660758512,
+        "spectral": 0.18518829419893065
+      }
+    },
+    {
+      "layer": 17,
+      "module": "v_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.23841176184560578,
+        "spectral": 0.18518829921157393
+      },
+      "protected": {
+        "frobenius": 0.0002927002433551804,
+        "spectral": 0.0002563707875821092
+      },
+      "complement": {
+        "frobenius": 0.23841158217019026,
+        "spectral": 0.1851881240319002
+      }
+    },
+    {
+      "layer": 17,
+      "module": "v_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.23841176184560578,
+        "spectral": 0.18518829921157393
+      },
+      "protected": {
+        "frobenius": 0.00229885248571779,
+        "spectral": 0.0020225121180129503
+      },
+      "complement": {
+        "frobenius": 0.23840067840418314,
+        "spectral": 0.18517765960653704
+      }
+    },
+    {
+      "layer": 17,
+      "module": "o_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.49338315972588775,
+        "spectral": 0.39328812678878033
+      },
+      "protected": {
+        "frobenius": 0.0001789234800682414,
+        "spectral": 0.00016209150804298263
+      },
+      "complement": {
+        "frobenius": 0.4933831272829354,
+        "spectral": 0.3932880938964341
+      }
+    },
+    {
+      "layer": 17,
+      "module": "o_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.49338315972588775,
+        "spectral": 0.39328812678878033
+      },
+      "protected": {
+        "frobenius": 0.0005644434901698377,
+        "spectral": 0.0004585856126991868
+      },
+      "complement": {
+        "frobenius": 0.49338283685658074,
+        "spectral": 0.3932878622440353
+      }
+    },
+    {
+      "layer": 17,
+      "module": "o_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.49338315972588775,
+        "spectral": 0.39328812678878033
+      },
+      "protected": {
+        "frobenius": 0.007600965459868003,
+        "spectral": 0.0068691581902858906
+      },
+      "complement": {
+        "frobenius": 0.4933246067501385,
+        "spectral": 0.39323800210374915
+      }
+    },
+    {
+      "layer": 17,
+      "module": "gate_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.7033751692814819,
+        "spectral": 0.44991297119831275
+      },
+      "protected": {
+        "frobenius": 0.00019117131891616463,
+        "spectral": 0.0001552759177802577
+      },
+      "complement": {
+        "frobenius": 0.7033751433021216,
+        "spectral": 0.449912946255627
+      }
+    },
+    {
+      "layer": 17,
+      "module": "gate_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.7033751692814819,
+        "spectral": 0.44991297119831275
+      },
+      "protected": {
+        "frobenius": 0.0007091409982394058,
+        "spectral": 0.0004810425828046827
+      },
+      "complement": {
+        "frobenius": 0.703374811804345,
+        "spectral": 0.44991272606083654
+      }
+    },
+    {
+      "layer": 17,
+      "module": "gate_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.7033751692814819,
+        "spectral": 0.44991297119831275
+      },
+      "protected": {
+        "frobenius": 0.005329399846462735,
+        "spectral": 0.0036647923522486374
+      },
+      "complement": {
+        "frobenius": 0.7033549788400092,
+        "spectral": 0.44989849840974555
+      }
+    },
+    {
+      "layer": 17,
+      "module": "up_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.7888048728954458,
+        "spectral": 0.5817891674883006
+      },
+      "protected": {
+        "frobenius": 0.00022491538592231817,
+        "spectral": 0.00019486197702253008
+      },
+      "complement": {
+        "frobenius": 0.788804840829891,
+        "spectral": 0.5817891359112386
+      }
+    },
+    {
+      "layer": 17,
+      "module": "up_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.7888048728954458,
+        "spectral": 0.5817891674883006
+      },
+      "protected": {
+        "frobenius": 0.0008694229199601137,
+        "spectral": 0.0006987889865108644
+      },
+      "complement": {
+        "frobenius": 0.7888043937551227,
+        "spectral": 0.5817887527548656
+      }
+    },
+    {
+      "layer": 17,
+      "module": "up_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.7888048728954458,
+        "spectral": 0.5817891674883006
+      },
+      "protected": {
+        "frobenius": 0.005979638468599941,
+        "spectral": 0.00452797293979219
+      },
+      "complement": {
+        "frobenius": 0.7887822078542247,
+        "spectral": 0.5817723320024313
+      }
+    },
+    {
+      "layer": 17,
+      "module": "down_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.6932718737588328,
+        "spectral": 0.6243621591358804
+      },
+      "protected": {
+        "frobenius": 0.00011881638194719406,
+        "spectral": 0.00011140367097251261
+      },
+      "complement": {
+        "frobenius": 0.6932718635771614,
+        "spectral": 0.6243621493024238
+      }
+    },
+    {
+      "layer": 17,
+      "module": "down_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.6932718737588328,
+        "spectral": 0.6243621591358804
+      },
+      "protected": {
+        "frobenius": 0.00059543740289231,
+        "spectral": 0.0005553673057275444
+      },
+      "complement": {
+        "frobenius": 0.6932716180541233,
+        "spectral": 0.6243619131927132
+      }
+    },
+    {
+      "layer": 17,
+      "module": "down_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.6932718737588328,
+        "spectral": 0.6243621591358804
+      },
+      "protected": {
+        "frobenius": 0.003306425641324035,
+        "spectral": 0.0030317454416617633
+      },
+      "complement": {
+        "frobenius": 0.6932639890363276,
+        "spectral": 0.6243548648750797
+      }
+    },
+    {
+      "layer": 35,
+      "module": "q_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.42329324574077576,
+        "spectral": 0.2979198523915878
+      },
+      "protected": {
+        "frobenius": 9.143957245147314e-05,
+        "spectral": 5.3537547580571604e-05
+      },
+      "complement": {
+        "frobenius": 0.42329323586441275,
+        "spectral": 0.297919848609329
+      }
+    },
+    {
+      "layer": 35,
+      "module": "q_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.42329324574077576,
+        "spectral": 0.2979198523915878
+      },
+      "protected": {
+        "frobenius": 0.0005962996115217403,
+        "spectral": 0.0004770557103975496
+      },
+      "complement": {
+        "frobenius": 0.4232928257324166,
+        "spectral": 0.2979194736138156
+      }
+    },
+    {
+      "layer": 35,
+      "module": "q_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.42329324574077576,
+        "spectral": 0.2979198523915878
+      },
+      "protected": {
+        "frobenius": 0.006159285355563764,
+        "spectral": 0.005409082880665952
+      },
+      "complement": {
+        "frobenius": 0.42324843188565925,
+        "spectral": 0.2978736264515696
+      }
+    },
+    {
+      "layer": 35,
+      "module": "k_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.20909710979365595,
+        "spectral": 0.10695051745186228
+      },
+      "protected": {
+        "frobenius": 5.4209046485192305e-05,
+        "spectral": 3.498841159032293e-05
+      },
+      "complement": {
+        "frobenius": 0.20909710276672772,
+        "spectral": 0.10695051506893355
+      }
+    },
+    {
+      "layer": 35,
+      "module": "k_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.20909710979365595,
+        "spectral": 0.10695051745186228
+      },
+      "protected": {
+        "frobenius": 0.0002626475013629308,
+        "spectral": 0.0001582541123529702
+      },
+      "complement": {
+        "frobenius": 0.20909694483743718,
+        "spectral": 0.10695042524308805
+      }
+    },
+    {
+      "layer": 35,
+      "module": "k_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.20909710979365595,
+        "spectral": 0.10695051745186228
+      },
+      "protected": {
+        "frobenius": 0.0021891490455935893,
+        "spectral": 0.001418909980289592
+      },
+      "complement": {
+        "frobenius": 0.20908564979576286,
+        "spectral": 0.10694557531017324
+      }
+    },
+    {
+      "layer": 35,
+      "module": "v_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.24441844460545312,
+        "spectral": 0.19139416356539474
+      },
+      "protected": {
+        "frobenius": 5.217421396924785e-05,
+        "spectral": 3.5533289546259134e-05
+      },
+      "complement": {
+        "frobenius": 0.24441843903682955,
+        "spectral": 0.19139416048922167
+      }
+    },
+    {
+      "layer": 35,
+      "module": "v_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.24441844460545312,
+        "spectral": 0.19139416356539474
+      },
+      "protected": {
+        "frobenius": 0.0003810935857353087,
+        "spectral": 0.00033931834550126645
+      },
+      "complement": {
+        "frobenius": 0.24441814750756102,
+        "spectral": 0.1913938650525304
+      }
+    },
+    {
+      "layer": 35,
+      "module": "v_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.24441844460545312,
+        "spectral": 0.19139416356539474
+      },
+      "protected": {
+        "frobenius": 0.004219080748981381,
+        "spectral": 0.003968532801367516
+      },
+      "complement": {
+        "frobenius": 0.24438202761451697,
+        "spectral": 0.19135413583169505
+      }
+    },
+    {
+      "layer": 35,
+      "module": "o_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.5239935128745384,
+        "spectral": 0.4432295644898096
+      },
+      "protected": {
+        "frobenius": 0.00029730163773029477,
+        "spectral": 0.00028378681617251814
+      },
+      "complement": {
+        "frobenius": 0.5239934285335411,
+        "spectral": 0.4432294743979455
+      }
+    },
+    {
+      "layer": 35,
+      "module": "o_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.5239935128745384,
+        "spectral": 0.4432295644898096
+      },
+      "protected": {
+        "frobenius": 0.0009225941271493676,
+        "spectral": 0.0008296617878322322
+      },
+      "complement": {
+        "frobenius": 0.5239927006692704,
+        "spectral": 0.44322879820738353
+      }
+    },
+    {
+      "layer": 35,
+      "module": "o_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.5239935128745384,
+        "spectral": 0.4432295644898096
+      },
+      "protected": {
+        "frobenius": 0.0067780873397558904,
+        "spectral": 0.005948940279238328
+      },
+      "complement": {
+        "frobenius": 0.5239496722650123,
+        "spectral": 0.44319192701775223
+      }
+    },
+    {
+      "layer": 35,
+      "module": "gate_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.6575952898310718,
+        "spectral": 0.3902809921301625
+      },
+      "protected": {
+        "frobenius": 0.00015941513516442988,
+        "spectral": 9.033429646942696e-05
+      },
+      "complement": {
+        "frobenius": 0.6575952705082557,
+        "spectral": 0.3902809849771407
+      }
+    },
+    {
+      "layer": 35,
+      "module": "gate_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.6575952898310718,
+        "spectral": 0.3902809921301625
+      },
+      "protected": {
+        "frobenius": 0.0008984718934472236,
+        "spectral": 0.0005758851420936419
+      },
+      "complement": {
+        "frobenius": 0.6575946760400879,
+        "spectral": 0.39028061172643586
+      }
+    },
+    {
+      "layer": 35,
+      "module": "gate_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.6575952898310718,
+        "spectral": 0.3902809921301625
+      },
+      "protected": {
+        "frobenius": 0.006270086943262661,
+        "spectral": 0.003994539408557985
+      },
+      "complement": {
+        "frobenius": 0.6575653969132921,
+        "spectral": 0.39026156256889183
+      }
+    },
+    {
+      "layer": 35,
+      "module": "up_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.6594540084773668,
+        "spectral": 0.3584533844448036
+      },
+      "protected": {
+        "frobenius": 0.00016025859433249886,
+        "spectral": 0.00010058226757152415
+      },
+      "complement": {
+        "frobenius": 0.6594539890045779,
+        "spectral": 0.35845337421346674
+      }
+    },
+    {
+      "layer": 35,
+      "module": "up_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.6594540084773668,
+        "spectral": 0.3584533844448036
+      },
+      "protected": {
+        "frobenius": 0.0008495014000239807,
+        "spectral": 0.0005016295081129019
+      },
+      "complement": {
+        "frobenius": 0.6594534613179601,
+        "spectral": 0.3584530691529459
+      }
+    },
+    {
+      "layer": 35,
+      "module": "up_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.6594540084773668,
+        "spectral": 0.3584533844448036
+      },
+      "protected": {
+        "frobenius": 0.006909211641179897,
+        "spectral": 0.005108173362821188
+      },
+      "complement": {
+        "frobenius": 0.6594178129921607,
+        "spectral": 0.35841961730736127
+      }
+    },
+    {
+      "layer": 35,
+      "module": "down_proj",
+      "rank": 16,
+      "full": {
+        "frobenius": 0.40979658917433986,
+        "spectral": 0.20987178909060922
+      },
+      "protected": {
+        "frobenius": 7.059277072442359e-05,
+        "spectral": 4.399349279106793e-05
+      },
+      "complement": {
+        "frobenius": 0.4097965830940801,
+        "spectral": 0.20987178564567763
+      }
+    },
+    {
+      "layer": 35,
+      "module": "down_proj",
+      "rank": 64,
+      "full": {
+        "frobenius": 0.40979658917433986,
+        "spectral": 0.20987178909060922
+      },
+      "protected": {
+        "frobenius": 0.0004411680157083415,
+        "spectral": 0.00026261580284943885
+      },
+      "complement": {
+        "frobenius": 0.40979635170375117,
+        "spectral": 0.20987163992533694
+      }
+    },
+    {
+      "layer": 35,
+      "module": "down_proj",
+      "rank": 256,
+      "full": {
+        "frobenius": 0.40979658917433986,
+        "spectral": 0.20987178909060922
+      },
+      "protected": {
+        "frobenius": 0.003188188562034354,
+        "spectral": 0.0019298091991271982
+      },
+      "complement": {
+        "frobenius": 0.4097841870455905,
+        "spectral": 0.20986341674986875
+      }
+    }
+  ],
+  "sha256": {
+    "adapter_model.safetensors": "290a2ae7997660de8cb6a919f1ec756cf601a1abd55dce20ec0870446f800c9a",
+    "adapter_config.json": "bf83262b7d96cbcf15b6f39d52a9d81efd4d6daede29356ca6fd954afbde66a7",
+    "bases256.safetensors": "b77c49ef334a1aa59f153cd895d135f0ed51c3e45f78d3567945e046ebeb4445"
+  },
+  "adapter_revision": "387505d44b3601c16e15209df979cfa80f16fbb5",
+  "basis_revision": "82d617405554d68987e55d442582a2189e0d146a"
+}
