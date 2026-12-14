@@ -14,6 +14,30 @@ Can an automatic, certified check decide whether an updated model is still safe?
 
 [Presentation slides (PDF)](docs/proof-carrying-model-updates-presentation.pdf) · [Run records on GitHub Pages](https://itsalissonsilva.github.io/AIAF2026-Proof-Model-Updates/)
 
+## The Frobenius bound and the current decomposition
+
+**Original bound.** For each attention and MLP matrix, let $W_0$ be the original weights, $W_1$ the updated weights and $\Delta W = W_1 - W_0$. In the rank-256 runs, the columns of $Q$ were the leading input directions fitted on activations from harmful requests. The rule limited the change on those directions to 0.6% of the original matrix's action on the same directions.
+
+$$
+\|\Delta W Q\|_F \le \varepsilon \|W_0 Q\|_F,\qquad \varepsilon = 0.006.
+$$
+
+The Frobenius norm is the square root of the sum of squared entries. Here it aggregates change across the protected directions. Each successive update uses the same original checkpoint and basis. The rule leaves the matrix's action on inputs outside the protected subspace unconstrained. [Historical checker](#8-the-lean-checker-for-the-rule)
+
+**Current decomposition.** Let $P=QQ^\top$ project onto the protected subspace for an orthonormal $Q$, and let $x_0$ and $x_1$ be the inputs to the same map before and after the update. With unchanged biases, the difference splits into three terms.
+
+$$
+W_1x_1-W_0x_0 = \Delta W P x_0 + \Delta W(I-P)x_0 + W_1(x_1-x_0).
+$$
+
+1. **Protected action.** The original rule bounds the first term by $\varepsilon\|W_0Q\|_F\|Q^\top x_0\|_2$.
+2. **Off-subspace action.** The second term is bounded by the update's operator norm on the complement times $\|(I-P)x_0\|_2$, the part of the reference activation outside the protected subspace.
+3. **Upstream drift.** The third term is bounded by $\|W_1\|_2\|x_1-x_0\|_2$. It accounts for changes that earlier layers make to this layer's input.
+
+The sum of these bounds gives a bound on how far the layer output can move on that trace. Splitting the terms exposes when a large weight change acts on a part of the input that carries very little activation. [Layerwise derivation](research/THEORY.md)
+
+**What we certify now.** The exact Gemma and Qwen suffix certificates restrict updates to the last MLP down projection. Its input $h$ is shared across the original and updated model, so the upstream term vanishes. For a specific LoRA update $\Delta W=BA$, we compute its effect $B(Ah)$ directly. For a family with fixed $A$ and $\|B\|_F\le\rho$, the possible effects form a ball of radius $\rho\|Ah\|_2$. In Gemma, the directional bound tracks how the same perturbation changes both the readout and the RMS normalization scale, preserving cancellation between them. Lean checks a positive lower bound on the signed comparison of two specified logits for the supplied trace. The guarantee concerns that token pair at that prefix. [Certificate methods](research/publication/METHODS.md)
+
 ## Results
 
 ### 1. The neurons: 10 neurons control whether Qwen3-1.7B refuses
