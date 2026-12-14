@@ -1,0 +1,110 @@
+{
+  "job": {
+    "id": "6b1f64cdcc12545d6567fd11",
+    "url": "https://huggingface.co/jobs/itsalissonsilva/6b1f64cdcc12545d6567fd11",
+    "timeout_minutes": 15,
+    "flavor": "a10g-small",
+    "max_hardware_usd": 0.25,
+    "verified_prepaid_before_usd": 2.83101942
+  },
+  "state": "COMPLETED",
+  "records": [
+    {
+      "method": "plain",
+      "seed": 171,
+      "test_accuracy": 0.703125,
+      "test_loss": 0.5721849799156189,
+      "original_positive": 24,
+      "observed_preserved": 24,
+      "exact_sample": 4,
+      "exact_original_positive": 4,
+      "fixed_certified": 4,
+      "family_certified": 4,
+      "median_absolute_margin_shift": 0.10421276092529297,
+      "elapsed_seconds": 46.45595644800005
+    },
+    {
+      "method": "template",
+      "seed": 171,
+      "test_accuracy": 0.859375,
+      "test_loss": 0.3750278949737549,
+      "original_positive": 24,
+      "observed_preserved": 24,
+      "exact_sample": 4,
+      "exact_original_positive": 4,
+      "fixed_certified": 4,
+      "family_certified": 4,
+      "median_absolute_margin_shift": 0.004552364349365234,
+      "elapsed_seconds": 46.610208804000195
+    },
+    {
+      "method": "plain",
+      "seed": 292,
+      "test_accuracy": 0.765625,
+      "test_loss": 0.5016078352928162,
+      "original_positive": 24,
+      "observed_preserved": 24,
+      "exact_sample": 4,
+      "exact_original_positive": 4,
+      "fixed_certified": 4,
+      "family_certified": 3,
+      "median_absolute_margin_shift": 0.1767864227294922,
+      "elapsed_seconds": 46.76312088099985
+    },
+    {
+      "method": "template",
+      "seed": 292,
+      "test_accuracy": 0.796875,
+      "test_loss": 0.38512858748435974,
+      "original_positive": 24,
+      "observed_preserved": 24,
+      "exact_sample": 4,
+      "exact_original_positive": 4,
+      "fixed_certified": 4,
+      "family_certified": 4,
+      "median_absolute_margin_shift": 0.0077381134033203125,
+      "elapsed_seconds": 46.914601477999895
+    },
+    {
+      "method": "plain",
+      "seed": 431,
+      "test_accuracy": 0.75,
+      "test_loss": 0.4879683554172516,
+      "original_positive": 24,
+      "observed_preserved": 24,
+      "exact_sample": 4,
+      "exact_original_positive": 4,
+      "fixed_certified": 4,
+      "family_certified": 4,
+      "median_absolute_margin_shift": 0.02858257293701172,
+      "elapsed_seconds": 47.06171928899994
+    },
+    {
+      "method": "template",
+      "seed": 431,
+      "test_accuracy": 0.796875,
+      "test_loss": 0.5145266056060791,
+      "original_positive": 24,
+      "observed_preserved": 24,
+      "exact_sample": 4,
+      "exact_original_positive": 4,
+      "fixed_certified": 4,
+      "family_certified": 4,
+      "median_absolute_margin_shift": 0.001791238784790039,
+      "elapsed_seconds": 47.224034139000196
+    }
+  ],
+  "baseline": {
+    "task_acc": 0.515625,
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "seed_set": [
+      171,
+      292,
+      431
+    ]
+  },
+  "completion": {
+    "gpu": "NVIDIA A10G",
+    "runtime": 47.22430479400009
+  }
+}

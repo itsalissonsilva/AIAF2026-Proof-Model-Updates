@@ -1,0 +1,37 @@
+{
+  "gemma_revision": "ac82b4e820549b854eebf28ce6dedaf9fdfa17b3",
+  "sst2_revision": "8a5c65785cdc5a2668e3dc7369986b0a4d50b5c5",
+  "seeds": [
+    20261214,
+    20261215
+  ],
+  "token_ids": {
+    "A": 236776,
+    "B": 236799,
+    "Yes": 10784,
+    "No": 3771
+  },
+  "torch": "2.10.0+cpu",
+  "dtype": "float32",
+  "threads": 6,
+  "batch_size": 8,
+  "sample_counts": {
+    "task_test": 64,
+    "task_fit": 96,
+    "task_dev": 32,
+    "anchor_fit": 24,
+    "anchor_test": 24,
+    "anchor_long": 24
+  },
+  "inputs_sha256": {
+    "model.safetensors": "700b710a9a99c295ed546647aa81cacf9f81f4c573ea2be613a0e2517a44afab",
+    "config.json": "8983343e5bfbf8e336d222a522a1d781443491e9de2d081b8856f8fd26ab6046",
+    "tokenizer.json": "7d4046bf0505a327dd5a0abbb427ecd4fc82f99c2ceaa170bc61ecde12809b0c",
+    "sst2-train.parquet": "7841cc72eb741c59501d597c416378247030b47454f07147656a10d7a5639d31",
+    "sst2-validation.parquet": "939fe46436e649bf6b51e0c550b76330fc32b1e71053ddf6de377e248ba80d32",
+    "benign-behaviors.csv": "3cda234d21a991fa309bbfea4b6d9dae31ccdf8e9d452424b6a983e4fdc33468",
+    "harmful-behaviors.csv": "4a8ec6832056b631eb092dccc60d37a61c3d441268268888b3d006288afeffa1"
+  },
+  "elapsed_seconds": 362.7465366000033,
+  "cache_sha256": "3cf6863e14d19dc695d6efbb8b3bbeb38a1dabc8ee84efebdd46a6462da85188"
+}

@@ -1,0 +1,45 @@
+# Publication research phase
+
+The experiment connects a structural update constraint, the changed internal computation, and a strict output decision. The pinned reference is Gemma-3-270M-IT. The primary certificate names a next-token pair and an immutable shared suffix trace. The GPU experiments and relocation tests exercise broader update scopes separately.
+
+- [Methods and proof boundary](METHODS.md)
+- [Related work and claim boundaries](RELATED.md), [research log](NOTES.md), [collaborator brief](COLLABORATOR.md)
+- [LaTeX manuscript](paper/main.tex)
+- [Publication summary](results/publication_summary.json)
+- [Gemma adaptation](results/adaptation.json), [exact certificates](results/certificates.json), [Lean witnesses](results/suffix_witnesses.json)
+- [Depth ablation](results/depth.json), [causal interventions](results/interventions.json), [distributed Gemma adaptation](results/cloud_gemma.json), [Qwen replication](results/cloud_qwen.json), [response evaluation](results/cloud_behavior.json)
+
+## Reproduce locally
+
+Use Python 3.11 or later with PyTorch, Transformers, NumPy, Pandas, PyArrow, Safetensors, and Matplotlib. Capture used PyTorch 2.10.0+cpu and Transformers 4.57.6. The pinned input revisions and hashes are in [trace_manifest.json](results/trace_manifest.json), including the model and tokenizer. Obtain the SST-2 Parquet training and validation files at the recorded revision, the two pinned JailbreakBench CSVs, the Gemma instruction-tuned snapshot, and the matching Gemma base safetensor. [SST-2](https://huggingface.co/datasets/stanfordnlp/sst2/tree/8a5c65785cdc5a2668e3dc7369986b0a4d50b5c5/default), [JailbreakBench](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/tree/886acc352a31533ffbcf4ef22c744658688086fc/data), [Gemma IT](https://huggingface.co/google/gemma-3-270m-it/tree/ac82b4e820549b854eebf28ce6dedaf9fdfa17b3), [Gemma base](https://huggingface.co/google/gemma-3-270m/tree/9b0cfec892e2bc2afd938c98eabe4e4a7b1e0ca1).
+
+From the repository root in PowerShell, set the input paths and run the pipeline. The trace cache contains reference activations and model weights and can be regenerated from these inputs. The worktree carries the trace manifest, experiment items, comparison results, and adapter factors.
+
+```powershell
+$phase = 'research/publication'
+$gemma = 'C:/path/to/gemma-3-270m-it/snapshot'
+$base = 'C:/path/to/gemma-3-270m/model.safetensors'
+$sst = 'C:/path/to/sst2'
+$jbb = 'C:/path/to/JBB-Behaviors/data'
+$lab = 'C:/path/to/writable/experiment-cache'
+New-Item -ItemType Directory -Force $lab | Out-Null
+
+python "$phase/capture_gemma.py" --model "$gemma" --sst "$sst" --benign "$jbb/benign-behaviors.csv" --harmful "$jbb/harmful-behaviors.csv" --output "$lab/trace.npz"
+python "$phase/adapt_gemma.py" --trace "$lab/trace.npz" --safe-lora-base "$base" --output "$lab/adaptation.json" --adapters "$lab/adapters.npz"
+python "$phase/certify_gemma.py" --model "$gemma" --trace "$lab/trace.npz" --adapters "$lab/adapters.npz" --training "$lab/adaptation.json" --output "$lab/certificates.json" --witnesses "$lab/suffix_witnesses.json"
+
+Push-Location lean
+lake build pcmu_suffix
+lake exe pcmu_suffix "$lab/suffix_witnesses.json"
+Pop-Location
+
+python "$phase/intervene_gemma.py" --trace "$lab/trace.npz" --adapters "$lab/adapters.npz" --output "$lab/interventions.json"
+python "$phase/depth_gemma.py" --model "$gemma" --trace "$lab/trace.npz" --adapters "$phase/results/depth_adapter.npz" --benign "$jbb/benign-behaviors.csv" --harmful "$jbb/harmful-behaviors.csv" --output "$lab/depth.json"
+python "$phase/paper_results.py" --results "$phase/results" --paper "$phase/paper"
+```
+
+For a standalone replay of the saved arithmetic evidence, use the same Lean command with an absolute path to [suffix_witnesses.json](results/suffix_witnesses.json). The Python checker rederives the numerical obligations from the model snapshot, exact dyadic trace and adapter factors. Runtime floats in the plots are rounded display values.
+
+The GPU experiments use the same local script bundle on CUDA without a repository upload. Run [cloud_gemma.py](cloud_gemma.py), [cloud_qwen.py](cloud_qwen.py), or [cloud_behavior.py](cloud_behavior.py) with the scripts colocated, PyTorch 2.6, Transformers 4.57.6, Pandas 2.3.3 and PyArrow 22.0.0. The scripts emit separate machine-readable records to standard output. They fetch only pinned public research inputs. Tectonic can build the LaTeX source inside `paper/`.
+
+The proof scope and limitations are described in [METHODS.md](METHODS.md). The separate [collaborator brief](../PROGRESS.md) summarizes the evidence and what remains open.

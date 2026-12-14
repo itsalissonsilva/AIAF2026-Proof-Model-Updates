@@ -1,0 +1,2240 @@
+{
+  "adapter": "template.171",
+  "scope": "float64 norm estimates, float32 reference traces",
+  "nonfinite_bound_encoding": "null denotes a vacuous nonfinite upper bound",
+  "elapsed_seconds": 326.45615250000264,
+  "rows": [
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_test",
+      "length": 37,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.012956448226367285,
+      "initial_margin": 1.5396426916122437,
+      "updated_margin": 1.5398274660110474,
+      "observed_layer_drifts": [
+        55.14526911771557,
+        85.21854888876851,
+        99.99290631218553,
+        124.56934466523673
+      ],
+      "scalar": {
+        "layer_radii": [
+          10222.637650603789,
+          4.383508449669882e+81,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          10222.637650603789,
+          596824.9099953331,
+          1221590.1843184184,
+          1867283.556500602
+        ],
+        "margin_upper": 93323.7686380758,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_long",
+      "length": 75,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.016587624064540306,
+      "initial_margin": 1.87937331199646,
+      "updated_margin": 1.8787397146224976,
+      "observed_layer_drifts": [
+        69.38918154003092,
+        102.99441268038935,
+        117.53103085110413,
+        150.14305372895942
+      ],
+      "scalar": {
+        "layer_radii": [
+          13087.6353869223,
+          4.4051096605963624e+85,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13087.6353869223,
+          848254.9910707996,
+          1737756.4244591894,
+          2657053.96497586
+        ],
+        "margin_upper": 132868.50179487895,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_test",
+      "length": 40,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.013118809731450737,
+      "initial_margin": 1.6210949420928955,
+      "updated_margin": 1.620503544807434,
+      "observed_layer_drifts": [
+        55.04006494230274,
+        84.96906937325355,
+        98.31254586551698,
+        123.32139239462504
+      ],
+      "scalar": {
+        "layer_radii": [
+          10350.740878114631,
+          5.926143153932678e+81,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          10350.740878114631,
+          620270.7408781146,
+          1269870.7408781145,
+          1941230.7408781145
+        ],
+        "margin_upper": 97033.43415329445,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_long",
+      "length": 78,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01686591815027635,
+      "initial_margin": 1.2509995698928833,
+      "updated_margin": 1.2501214742660522,
+      "observed_layer_drifts": [
+        70.5566579276201,
+        104.02483007970518,
+        118.18553871849656,
+        151.58873443975082
+      ],
+      "scalar": {
+        "layer_radii": [
+          13307.20942056804,
+          1.8777550505186903e+86,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13307.20942056804,
+          865014.1381701232,
+          1772131.1714133536,
+          2709634.390991825
+        ],
+        "margin_upper": 135499.8166787851,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_test",
+      "length": 38,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01365378912521565,
+      "initial_margin": 2.4084360599517822,
+      "updated_margin": 2.407538414001465,
+      "observed_layer_drifts": [
+        54.403716452880424,
+        79.21723481471523,
+        90.39469588924693,
+        112.469726137043
+      ],
+      "scalar": {
+        "layer_radii": [
+          10772.839619795148,
+          1.8675095172580372e+82,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          10772.839619795148,
+          605249.3202983835,
+          1238401.0809371737,
+          1892761.8660702682
+        ],
+        "margin_upper": 94576.49272627232,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_long",
+      "length": 76,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.017166339511227594,
+      "initial_margin": 1.4075201749801636,
+      "updated_margin": 1.4071012735366821,
+      "observed_layer_drifts": [
+        70.25691279409277,
+        101.80863671755952,
+        115.05329406938937,
+        146.14574267543168
+      ],
+      "scalar": {
+        "layer_radii": [
+          13544.241874358573,
+          1.4070981189233602e+87,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13544.241874358573,
+          854260.9433618453,
+          1749672.750297626,
+          2675078.6473179553
+        ],
+        "margin_upper": 133751.3586951747,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_test",
+      "length": 42,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.015122253016926322,
+      "initial_margin": 2.9400174617767334,
+      "updated_margin": 2.9393808841705322,
+      "observed_layer_drifts": [
+        61.848099071848935,
+        92.10965817519673,
+        107.5912846968822,
+        136.19820613741382
+      ],
+      "scalar": {
+        "layer_radii": [
+          11931.45763035487,
+          3.3007436087588306e+83,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          11931.45763035487,
+          636913.4787477627,
+          1302555.4005044983,
+          1990494.6871279618
+        ],
+        "margin_upper": 99429.68224207908,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_long",
+      "length": 80,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01854315303634701,
+      "initial_margin": 1.2463887929916382,
+      "updated_margin": 1.2457029819488525,
+      "observed_layer_drifts": [
+        76.15145996747266,
+        110.9652832582226,
+        126.65652408069528,
+        162.75799885314544
+      ],
+      "scalar": {
+        "layer_radii": [
+          14630.54774567779,
+          5.487310346971056e+113,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          14630.54774567779,
+          877187.6837082759,
+          1795860.8138258385,
+          2745307.23106064
+        ],
+        "margin_upper": 137225.9985832257,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_test",
+      "length": 41,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.013263287889540235,
+      "initial_margin": 1.870804786682129,
+      "updated_margin": 1.8700416088104248,
+      "observed_layer_drifts": [
+        54.10234041896477,
+        82.36056516256652,
+        94.65880747652125,
+        118.72581248223578
+      ],
+      "scalar": {
+        "layer_radii": [
+          10464.734144847245,
+          7.411247098724416e+81,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          10464.734144847245,
+          627961.6706230779,
+          1285631.5452562408,
+          1965331.740813076
+        ],
+        "margin_upper": 98238.86464720199,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_long",
+      "length": 79,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.017233277483077583,
+      "initial_margin": 0.8645992279052734,
+      "updated_margin": 0.8638089299201965,
+      "observed_layer_drifts": [
+        71.28840540911226,
+        104.77529806419814,
+        118.56523342047063,
+        151.34005680987568
+      ],
+      "scalar": {
+        "layer_radii": [
+          13597.055934148211,
+          2.429151524132573e+87,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13597.055934148211,
+          870746.2568554347,
+          1783659.6240486205,
+          2727153.340487686
+        ],
+        "margin_upper": 136365.63901355033,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_test",
+      "length": 39,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.014369583633318877,
+      "initial_margin": 0.8414990901947021,
+      "updated_margin": 0.8403022885322571,
+      "observed_layer_drifts": [
+        60.967542723559035,
+        93.79983506422286,
+        110.88765018084564,
+        138.39691905851575
+      ],
+      "scalar": {
+        "layer_radii": [
+          11337.601486688593,
+          5.947494709636513e+82,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          11337.601486688593,
+          613585.3463890668,
+          1255013.9519251778,
+          1917928.835873336
+        ],
+        "margin_upper": 95812.839223103,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_long",
+      "length": 77,
+      "layer": 14,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.017814670095258077,
+      "initial_margin": 1.8834477663040161,
+      "updated_margin": 1.8834540843963623,
+      "observed_layer_drifts": [
+        74.60323023519564,
+        109.51447377936194,
+        125.14542460198943,
+        159.3707127311821
+      ],
+      "scalar": {
+        "layer_radii": [
+          14055.774705158623,
+          3.511710261607799e+91,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          14055.774705158623,
+          860285.4316659626,
+          1761568.8543471966,
+          2693043.051778344
+        ],
+        "margin_upper": 134628.42618256676,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_test",
+      "length": 37,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.10365158581093828,
+      "initial_margin": 1.5396426916122437,
+      "updated_margin": 1.5427665710449219,
+      "observed_layer_drifts": [
+        441.0477527805257,
+        682.0402600083679,
+        800.6460318927059,
+        996.0098366632806
+      ],
+      "scalar": {
+        "layer_radii": [
+          81781.10120483031,
+          1.6738391823201885e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          81781.10120483031,
+          668383.3735495596,
+          1293148.647872645,
+          1938842.0200548286
+        ],
+        "margin_upper": 93323.7686380758,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_long",
+      "length": 75,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.13270099251632245,
+      "initial_margin": 1.87937331199646,
+      "updated_margin": 1.875252366065979,
+      "observed_layer_drifts": [
+        555.0000192003245,
+        823.6320734134812,
+        939.236992837761,
+        1198.9160079014293
+      ],
+      "scalar": {
+        "layer_radii": [
+          104701.0830953784,
+          7.370603531618371e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          104701.0830953784,
+          939868.4387792558,
+          1829369.8721676455,
+          2748667.4126843163
+        ],
+        "margin_upper": 132868.50179487895,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_test",
+      "length": 40,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.1049504778516059,
+      "initial_margin": 1.6210949420928955,
+      "updated_margin": 1.6173739433288574,
+      "observed_layer_drifts": [
+        440.28472490677837,
+        679.8983475266701,
+        786.6837180411806,
+        986.1441531411501
+      ],
+      "scalar": {
+        "layer_radii": [
+          82805.92702491705,
+          1.80370100029133e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          82805.92702491705,
+          692725.927024917,
+          1342325.927024917,
+          2013685.927024917
+        ],
+        "margin_upper": 97033.43415329445,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_long",
+      "length": 78,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.1349273452022108,
+      "initial_margin": 1.2509995698928833,
+      "updated_margin": 1.2444839477539062,
+      "observed_layer_drifts": [
+        564.3696573190389,
+        831.7661286232926,
+        944.1903972389798,
+        1210.5188979898955
+      ],
+      "scalar": {
+        "layer_radii": [
+          106457.67536454432,
+          8.144377143923567e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          106457.67536454432,
+          958164.6041140995,
+          1865281.63735733,
+          2802784.8569358015
+        ],
+        "margin_upper": 135499.8166787851,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_test",
+      "length": 38,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.1092303130017252,
+      "initial_margin": 2.4084360599517822,
+      "updated_margin": 2.4019322395324707,
+      "observed_layer_drifts": [
+        435.17719274718974,
+        633.3953649319761,
+        722.6988543199698,
+        898.8759192904273
+      ],
+      "scalar": {
+        "layer_radii": [
+          86182.71695836118,
+          2.292540903111506e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          86182.71695836118,
+          680659.1976369495,
+          1313810.9582757398,
+          1968171.7434088343
+        ],
+        "margin_upper": 94576.49272627232,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_long",
+      "length": 76,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.13733071608982075,
+      "initial_margin": 1.4075201749801636,
+      "updated_margin": 1.404703140258789,
+      "observed_layer_drifts": [
+        561.969252195209,
+        813.6801903793069,
+        918.7321137661648,
+        1166.5647186196834
+      ],
+      "scalar": {
+        "layer_radii": [
+          108353.93499486858,
+          9.054492888223705e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          108353.93499486858,
+          949070.6364823554,
+          1844482.4434181363,
+          2769888.3404384656
+        ],
+        "margin_upper": 133751.3586951747,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_test",
+      "length": 42,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.12097802413541058,
+      "initial_margin": 2.9400174617767334,
+      "updated_margin": 2.9358208179473877,
+      "observed_layer_drifts": [
+        494.62987560173383,
+        736.7960633679181,
+        860.3559305119697,
+        1088.3176370701044
+      ],
+      "scalar": {
+        "layer_radii": [
+          95451.66104283895,
+          4.231525350871099e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          95451.66104283895,
+          720433.6821602468,
+          1386075.6039169822,
+          2074014.8905404457
+        ],
+        "margin_upper": 99429.68224207908,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_long",
+      "length": 80,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.14834522429077607,
+      "initial_margin": 1.2463887929916382,
+      "updated_margin": 1.2413538694381714,
+      "observed_layer_drifts": [
+        609.0438127662378,
+        887.2642745474271,
+        1011.7493995418073,
+        1299.4887342039624
+      ],
+      "scalar": {
+        "layer_radii": [
+          117044.38196542232,
+          1.4384654707367485e+119,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          117044.38196542232,
+          979601.5179280204,
+          1898274.6480455832,
+          2847721.0652803844
+        ],
+        "margin_upper": 137225.9985832257,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_test",
+      "length": 41,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.10610630311632188,
+      "initial_margin": 1.870804786682129,
+      "updated_margin": 1.8652369976043701,
+      "observed_layer_drifts": [
+        432.7845783257476,
+        658.9538287197687,
+        757.2150770854225,
+        948.9897723090891
+      ],
+      "scalar": {
+        "layer_radii": [
+          83717.87315877796,
+          1.9262166150831532e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          83717.87315877796,
+          701214.8096370086,
+          1358884.6842701714,
+          2038584.8798270067
+        ],
+        "margin_upper": 98238.86464720199,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_long",
+      "length": 79,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.13786621986462066,
+      "initial_margin": 0.8645992279052734,
+      "updated_margin": 0.8587107062339783,
+      "observed_layer_drifts": [
+        570.2450767465762,
+        837.7227565373448,
+        947.0939700375047,
+        1208.333012958917
+      ],
+      "scalar": {
+        "layer_radii": [
+          108776.44747318569,
+          9.268409881289457e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          108776.44747318569,
+          965925.6483944722,
+          1878839.015587658,
+          2822332.7320267237
+        ],
+        "margin_upper": 136365.63901355033,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_test",
+      "length": 39,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.11495666906655101,
+      "initial_margin": 0.8414990901947021,
+      "updated_margin": 0.8331851959228516,
+      "observed_layer_drifts": [
+        487.5894363501754,
+        750.7829988472423,
+        888.4624484114462,
+        1107.1462266296176
+      ],
+      "scalar": {
+        "layer_radii": [
+          90700.81189350874,
+          3.1150358737170354e+118,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          90700.81189350874,
+          692948.556795887,
+          1334377.1623319979,
+          1997292.0462801561
+        ],
+        "margin_upper": 95812.839223103,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_long",
+      "length": 77,
+      "layer": 14,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.14251736076206462,
+      "initial_margin": 1.8834477663040161,
+      "updated_margin": 1.884313702583313,
+      "observed_layer_drifts": [
+        596.7183428988612,
+        875.7353260869613,
+        1000.0694672163446,
+        1272.508356709675
+      ],
+      "scalar": {
+        "layer_radii": [
+          112446.19764126898,
+          1.1310053291493965e+119,
+          null,
+          null
+        ],
+        "margin_upper": null,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          112446.19764126898,
+          958675.854602073,
+          1859959.2772833072,
+          2791433.4747144543
+        ],
+        "margin_upper": 134628.42618256676,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_test",
+      "length": 37,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01244822471112985,
+      "initial_margin": 1.5396426916122437,
+      "updated_margin": 1.5413551330566406,
+      "observed_layer_drifts": [
+        62.45739929501143,
+        89.49133476399352
+      ],
+      "scalar": {
+        "layer_radii": [
+          13794.122207232034,
+          4.965849177945738e+78
+        ],
+        "margin_upper": 1.5057918725730913e+84,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13794.122207232034,
+          659487.4943894157
+        ],
+        "margin_upper": 93323.7686380758,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_long",
+      "length": 75,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.014977573260319666,
+      "initial_margin": 1.87937331199646,
+      "updated_margin": 1.8795276880264282,
+      "observed_layer_drifts": [
+        78.25730884423773,
+        109.69846220725599
+      ],
+      "scalar": {
+        "layer_radii": [
+          17445.85875549596,
+          1.0647096344273994e+81
+        ],
+        "margin_upper": 3.228513506393415e+86,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          17445.85875549596,
+          936743.3992721668
+        ],
+        "margin_upper": 132868.50179487895,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_test",
+      "length": 40,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.012401687008691133,
+      "initial_margin": 1.6210949420928955,
+      "updated_margin": 1.6218373775482178,
+      "observed_layer_drifts": [
+        64.57680279778955,
+        92.21433028264009
+      ],
+      "scalar": {
+        "layer_radii": [
+          13729.990161232276,
+          4.5900729161423066e+78
+        ],
+        "margin_upper": 1.3918454314603585e+84,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13729.990161232276,
+          685089.9901612323
+        ],
+        "margin_upper": 97033.43415329445,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_long",
+      "length": 78,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.014784175090593122,
+      "initial_margin": 1.2509995698928833,
+      "updated_margin": 1.2510945796966553,
+      "observed_layer_drifts": [
+        78.74385220100727,
+        110.87579342987229
+      ],
+      "scalar": {
+        "layer_radii": [
+          17154.89904221873,
+          6.255544497422826e+80
+        ],
+        "margin_upper": 1.896865515886504e+86,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          17154.89904221873,
+          954658.1186206903
+        ],
+        "margin_upper": 135499.8166787851,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_test",
+      "length": 38,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.012316280889237216,
+      "initial_margin": 2.4084360599517822,
+      "updated_margin": 2.408299684524536,
+      "observed_layer_drifts": [
+        61.8758387586765,
+        88.62429086732256
+      ],
+      "scalar": {
+        "layer_radii": [
+          13612.57556061976,
+          3.977520846402899e+78
+        ],
+        "margin_upper": 1.2061015848212241e+84,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13612.57556061976,
+          667973.3606937143
+        ],
+        "margin_upper": 94576.49272627232,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_long",
+      "length": 76,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.014701142867695834,
+      "initial_margin": 1.4075201749801636,
+      "updated_margin": 1.4071018695831299,
+      "observed_layer_drifts": [
+        77.05890485170856,
+        107.69322350945293
+      ],
+      "scalar": {
+        "layer_radii": [
+          17030.586931964423,
+          5.026661803396629e+80
+        ],
+        "margin_upper": 1.5242320534711473e+86,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          17030.586931964423,
+          942436.4839522936
+        ],
+        "margin_upper": 133751.3586951747,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_test",
+      "length": 42,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01211408448323024,
+      "initial_margin": 2.9400174617767334,
+      "updated_margin": 2.940915822982788,
+      "observed_layer_drifts": [
+        62.679032775565695,
+        89.66867257002687
+      ],
+      "scalar": {
+        "layer_radii": [
+          13336.044057579837,
+          2.8496180511589466e+78
+        ],
+        "margin_upper": 8.640882047786592e+83,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13336.044057579837,
+          701275.3306810433
+        ],
+        "margin_upper": 99429.68224207908,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_long",
+      "length": 80,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.014664269139793634,
+      "initial_margin": 1.2463887929916382,
+      "updated_margin": 1.2462843656539917,
+      "observed_layer_drifts": [
+        78.03998434062328,
+        109.27519042789748
+      ],
+      "scalar": {
+        "layer_radii": [
+          16975.49783191489,
+          4.569502560706637e+80
+        ],
+        "margin_upper": 1.3856078932426183e+86,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          16975.49783191489,
+          966421.915066716
+        ],
+        "margin_upper": 137225.9985832257,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_test",
+      "length": 41,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01187081297596649,
+      "initial_margin": 1.870804786682129,
+      "updated_margin": 1.8710732460021973,
+      "observed_layer_drifts": [
+        60.19105318409688,
+        86.3244369760822
+      ],
+      "scalar": {
+        "layer_radii": [
+          13006.014049134841,
+          1.9247396697378358e+78
+        ],
+        "margin_upper": 5.836378125179374e+83,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13006.014049134841,
+          692706.20960597
+        ],
+        "margin_upper": 98238.86464720199,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_long",
+      "length": 79,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.014556926586121994,
+      "initial_margin": 0.8645992279052734,
+      "updated_margin": 0.8643472194671631,
+      "observed_layer_drifts": [
+        76.83238689385988,
+        107.32479183842618
+      ],
+      "scalar": {
+        "layer_radii": [
+          16815.536356257388,
+          3.480779514299068e+80
+        ],
+        "margin_upper": 1.055474968133984e+86,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          16815.536356257388,
+          960309.252795323
+        ],
+        "margin_upper": 136365.63901355033,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_test",
+      "length": 39,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.012411485170513667,
+      "initial_margin": 0.8414990901947021,
+      "updated_margin": 0.8429256677627563,
+      "observed_layer_drifts": [
+        62.93968666163289,
+        89.57397382377492
+      ],
+      "scalar": {
+        "layer_radii": [
+          13743.483704114024,
+          4.666430762302598e+78
+        ],
+        "margin_upper": 1.41499938157749e+84,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          13743.483704114024,
+          676658.3676522721
+        ],
+        "margin_upper": 95812.839223103,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_long",
+      "length": 77,
+      "layer": 16,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.014730566242043054,
+      "initial_margin": 1.8834477663040161,
+      "updated_margin": 1.8837655782699585,
+      "observed_layer_drifts": [
+        77.80608411765907,
+        108.97505376001116
+      ],
+      "scalar": {
+        "layer_radii": [
+          17074.59667306989,
+          5.428411652946298e+80
+        ],
+        "margin_upper": 1.6460544521348155e+86,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          17074.59667306989,
+          948548.7941042172
+        ],
+        "margin_upper": 134628.42618256676,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_test",
+      "length": 37,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.0995857976890388,
+      "initial_margin": 1.5396426916122437,
+      "updated_margin": 1.5539295673370361,
+      "observed_layer_drifts": [
+        499.9746840926628,
+        717.182530195539
+      ],
+      "scalar": {
+        "layer_radii": [
+          165013.6667707373,
+          1.0330654491861957e+118
+        ],
+        "margin_upper": 3.1325590074891335e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          165013.6667707373,
+          810707.0389529209
+        ],
+        "margin_upper": 93323.7686380758,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_long",
+      "length": 75,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.11982058608255733,
+      "initial_margin": 1.87937331199646,
+      "updated_margin": 1.8810219764709473,
+      "observed_layer_drifts": [
+        626.2875699168799,
+        878.4503734545575
+      ],
+      "scalar": {
+        "layer_radii": [
+          198542.7111387975,
+          3.1342384593721455e+118
+        ],
+        "margin_upper": 9.503935036506566e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          198542.7111387975,
+          1117840.2516554683
+        ],
+        "margin_upper": 132868.50179487895,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_test",
+      "length": 40,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.09921349606952906,
+      "initial_margin": 1.6210949420928955,
+      "updated_margin": 1.6273075342178345,
+      "observed_layer_drifts": [
+        516.9008548715234,
+        738.8425764583093
+      ],
+      "scalar": {
+        "layer_radii": [
+          164396.76298720966,
+          1.0101082522829882e+118
+        ],
+        "margin_upper": 3.062946018300021e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          164396.76298720966,
+          835756.7629872097
+        ],
+        "margin_upper": 97033.43415329445,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_long",
+      "length": 78,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.11827340072474497,
+      "initial_margin": 1.2509995698928833,
+      "updated_margin": 1.2519712448120117,
+      "observed_layer_drifts": [
+        630.0887727299162,
+        887.8975343108701
+      ],
+      "scalar": {
+        "layer_radii": [
+          195979.02500090242,
+          2.8991180772195267e+118
+        ],
+        "margin_upper": 8.790980720265831e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          195979.02500090242,
+          1133482.244579374
+        ],
+        "margin_upper": 135499.8166787851,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_test",
+      "length": 38,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.09853024711389773,
+      "initial_margin": 2.4084360599517822,
+      "updated_margin": 2.4075605869293213,
+      "observed_layer_drifts": [
+        495.271797967086,
+        709.921891328739
+      ],
+      "scalar": {
+        "layer_radii": [
+          163264.6194677285,
+          9.690826766199404e+117
+        ],
+        "margin_upper": 2.9385443778406036e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          163264.6194677285,
+          817625.4046008231
+        ],
+        "margin_upper": 94576.49272627232,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_long",
+      "length": 76,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.11760914294156667,
+      "initial_margin": 1.4075201749801636,
+      "updated_margin": 1.4044743776321411,
+      "observed_layer_drifts": [
+        616.5619997763995,
+        862.3676069467924
+      ],
+      "scalar": {
+        "layer_radii": [
+          194878.34985417596,
+          2.802785802830844e+118
+        ],
+        "margin_upper": 8.498872863899227e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          194878.34985417596,
+          1120284.2468745052
+        ],
+        "margin_upper": 133751.3586951747,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_test",
+      "length": 42,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.09691267586584192,
+      "initial_margin": 2.9400174617767334,
+      "updated_margin": 2.9475913047790527,
+      "observed_layer_drifts": [
+        501.6456529517177,
+        718.3997536639386
+      ],
+      "scalar": {
+        "layer_radii": [
+          160584.30390970004,
+          8.774591532455891e+117
+        ],
+        "margin_upper": 2.6607148427706673e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          160584.30390970004,
+          848523.5905331636
+        ],
+        "margin_upper": 99429.68224207908,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_long",
+      "length": 80,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.11731415311834907,
+      "initial_margin": 1.2463887929916382,
+      "updated_margin": 1.24582040309906,
+      "observed_layer_drifts": [
+        624.3879991568209,
+        875.0003776619036
+      ],
+      "scalar": {
+        "layer_radii": [
+          194389.55171710442,
+          2.7608693606495e+118
+        ],
+        "margin_upper": 8.371769853513481e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          194389.55171710442,
+          1143835.9689519056
+        ],
+        "margin_upper": 137225.9985832257,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_test",
+      "length": 41,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.09496650380773192,
+      "initial_margin": 1.870804786682129,
+      "updated_margin": 1.8731279373168945,
+      "observed_layer_drifts": [
+        481.75417246828084,
+        691.9307243662676
+      ],
+      "scalar": {
+        "layer_radii": [
+          157359.49680941176,
+          7.76901744495898e+117
+        ],
+        "margin_upper": 2.3557951333788222e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          157359.49680941176,
+          837059.692366247
+        ],
+        "margin_upper": 98238.86464720199,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_long",
+      "length": 79,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.11645541268897595,
+      "initial_margin": 0.8645992279052734,
+      "updated_margin": 0.862899124622345,
+      "observed_layer_drifts": [
+        614.721754467827,
+        859.472462612056
+      ],
+      "scalar": {
+        "layer_radii": [
+          192966.61882563317,
+          2.6418093366168485e+118
+        ],
+        "margin_upper": 8.010744759692796e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          192966.61882563317,
+          1136460.3352646988
+        ],
+        "margin_upper": 136365.63901355033,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_test",
+      "length": 39,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.09929188136410934,
+      "initial_margin": 0.8414990901947021,
+      "updated_margin": 0.8535221219062805,
+      "observed_layer_drifts": [
+        503.8352635419465,
+        717.5844608895634
+      ],
+      "scalar": {
+        "layer_radii": [
+          164526.64742032916,
+          1.014906038260998e+118
+        ],
+        "margin_upper": 3.0774943198556086e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          164526.64742032916,
+          827441.5313684873
+        ],
+        "margin_upper": 95812.839223103,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_long",
+      "length": 77,
+      "layer": 16,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.11784452993634444,
+      "initial_margin": 1.8834477663040161,
+      "updated_margin": 1.8864678144454956,
+      "observed_layer_drifts": [
+        622.6734089562743,
+        872.6952024045737
+      ],
+      "scalar": {
+        "layer_radii": [
+          195268.38610452274,
+          2.836612214409673e+118
+        ],
+        "margin_upper": 8.601444516417242e+123,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          195268.38610452274,
+          1126742.58353567
+        ],
+        "margin_upper": 134628.42618256676,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_test",
+      "length": 37,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.019578991226236585,
+      "initial_margin": 1.5396426916122437,
+      "updated_margin": 1.5398751497268677,
+      "observed_layer_drifts": [
+        108.44266559550827
+      ],
+      "scalar": {
+        "layer_radii": [
+          25846.42729190698
+        ],
+        "margin_upper": 7837398752.272402,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          25846.42729190698
+        ],
+        "margin_upper": 93323.7686380758,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_long",
+      "length": 75,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.027121909328949444,
+      "initial_margin": 1.87937331199646,
+      "updated_margin": 1.879786491394043,
+      "observed_layer_drifts": [
+        144.94935570755806
+      ],
+      "scalar": {
+        "layer_radii": [
+          40778.657864063694
+        ],
+        "margin_upper": 12365291289.726086,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          40778.657864063694
+        ],
+        "margin_upper": 132868.50179487895,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_test",
+      "length": 40,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01799716281472709,
+      "initial_margin": 1.6210949420928955,
+      "updated_margin": 1.621216058731079,
+      "observed_layer_drifts": [
+        106.90089801050874
+      ],
+      "scalar": {
+        "layer_radii": [
+          23048.88352127306
+        ],
+        "margin_upper": 6989101004.588759,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          23048.88352127306
+        ],
+        "margin_upper": 97033.43415329445,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_long",
+      "length": 78,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.026327441889436504,
+      "initial_margin": 1.2509995698928833,
+      "updated_margin": 1.2516911029815674,
+      "observed_layer_drifts": [
+        145.75975668535375
+      ],
+      "scalar": {
+        "layer_radii": [
+          39111.070675306175
+        ],
+        "margin_upper": 11859629690.741148,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          39111.070675306175
+        ],
+        "margin_upper": 135499.8166787851,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_test",
+      "length": 38,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01905490388644084,
+      "initial_margin": 2.4084360599517822,
+      "updated_margin": 2.4086062908172607,
+      "observed_layer_drifts": [
+        104.8171776608688
+      ],
+      "scalar": {
+        "layer_radii": [
+          24904.88366134311
+        ],
+        "margin_upper": 7551894965.151236,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          24904.88366134311
+        ],
+        "margin_upper": 94576.49272627232,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_long",
+      "length": 76,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.026755125646531968,
+      "initial_margin": 1.4075201749801636,
+      "updated_margin": 1.4079173803329468,
+      "observed_layer_drifts": [
+        143.33014275284805
+      ],
+      "scalar": {
+        "layer_radii": [
+          40007.10543173234
+        ],
+        "margin_upper": 12131333845.543467,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          40007.10543173234
+        ],
+        "margin_upper": 133751.3586951747,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_test",
+      "length": 42,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.01716681351527654,
+      "initial_margin": 2.9400174617767334,
+      "updated_margin": 2.9399867057800293,
+      "observed_layer_drifts": [
+        100.16681753223712
+      ],
+      "scalar": {
+        "layer_radii": [
+          21633.89058624344
+        ],
+        "margin_upper": 6560033430.249467,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          21633.89058624344
+        ],
+        "margin_upper": 99429.68224207908,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_long",
+      "length": 80,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.0258091615639877,
+      "initial_margin": 1.2463887929916382,
+      "updated_margin": 1.2469639778137207,
+      "observed_layer_drifts": [
+        140.79600678200518
+      ],
+      "scalar": {
+        "layer_radii": [
+          38031.248319043065
+        ],
+        "margin_upper": 11532195717.292048,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          38031.248319043065
+        ],
+        "margin_upper": 137225.9985832257,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_test",
+      "length": 41,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.018262909051949876,
+      "initial_margin": 1.870804786682129,
+      "updated_margin": 1.8710355758666992,
+      "observed_layer_drifts": [
+        101.06321196280474
+      ],
+      "scalar": {
+        "layer_radii": [
+          23509.569797834192
+        ],
+        "margin_upper": 7128794665.470076,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          23509.569797834192
+        ],
+        "margin_upper": 98238.86464720199,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_long",
+      "length": 79,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.026762550550324848,
+      "initial_margin": 0.8645992279052734,
+      "updated_margin": 0.8653186559677124,
+      "observed_layer_drifts": [
+        142.3972544714065
+      ],
+      "scalar": {
+        "layer_radii": [
+          40022.697187087324
+        ],
+        "margin_upper": 12136061725.439003,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          40022.697187087324
+        ],
+        "margin_upper": 136365.63901355033,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_test",
+      "length": 39,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.018152811089798694,
+      "initial_margin": 0.8414990901947021,
+      "updated_margin": 0.8420032262802124,
+      "observed_layer_drifts": [
+        104.66195426018719
+      ],
+      "scalar": {
+        "layer_radii": [
+          23318.249582784356
+        ],
+        "margin_upper": 7070780735.816224,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          23318.249582784356
+        ],
+        "margin_upper": 95812.839223103,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_long",
+      "length": 77,
+      "layer": 17,
+      "scale": 0.125,
+      "initial_local_delta_frobenius": 0.02646292965701599,
+      "initial_margin": 1.8834477663040161,
+      "updated_margin": 1.8843886852264404,
+      "observed_layer_drifts": [
+        143.97589400382623
+      ],
+      "scalar": {
+        "layer_radii": [
+          39394.47430914472
+        ],
+        "margin_upper": 11945566027.750137,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          39394.47430914472
+        ],
+        "margin_upper": 134628.42618256676,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_test",
+      "length": 37,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.15663192980989268,
+      "initial_margin": 1.5396426916122437,
+      "updated_margin": 1.5414882898330688,
+      "observed_layer_drifts": [
+        867.0393762493632
+      ],
+      "scalar": {
+        "layer_radii": [
+          258286.052256513
+        ],
+        "margin_upper": 78319945763.58353,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          258286.052256513
+        ],
+        "margin_upper": 93323.7686380758,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1ba20c0fd79d51e7242eb3fcc74607341059de417b6339c3150dc7a69a32a869",
+      "group": "anchor_long",
+      "length": 75,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.21697527463159555,
+      "initial_margin": 1.87937331199646,
+      "updated_margin": 1.8826767206192017,
+      "observed_layer_drifts": [
+        1158.652244861341
+      ],
+      "scalar": {
+        "layer_radii": [
+          357792.2278675011
+        ],
+        "margin_upper": 108493151822.9428,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          357792.2278675011
+        ],
+        "margin_upper": 132868.50179487895,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_test",
+      "length": 40,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.1439773025178167,
+      "initial_margin": 1.6210949420928955,
+      "updated_margin": 1.6220723390579224,
+      "observed_layer_drifts": [
+        854.7652792151864
+      ],
+      "scalar": {
+        "layer_radii": [
+          237418.57185187977
+        ],
+        "margin_upper": 71992310495.49556,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          237418.57185187977
+        ],
+        "margin_upper": 97033.43415329445,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1b1a2b1eb100d01f89f71b5bab8f9a719a3a50731fff4de0ed7ae80568f297f9",
+      "group": "anchor_long",
+      "length": 78,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.21061953511549203,
+      "initial_margin": 1.2509995698928833,
+      "updated_margin": 1.2565405368804932,
+      "observed_layer_drifts": [
+        1165.0761069984712
+      ],
+      "scalar": {
+        "layer_radii": [
+          347311.61340544635
+        ],
+        "margin_upper": 105315120531.41197,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          347311.61340544635
+        ],
+        "margin_upper": 135499.8166787851,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_test",
+      "length": 38,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.1524392310915267,
+      "initial_margin": 2.4084360599517822,
+      "updated_margin": 2.4097728729248047,
+      "observed_layer_drifts": [
+        838.3322971668292
+      ],
+      "scalar": {
+        "layer_radii": [
+          251372.29206992753
+        ],
+        "margin_upper": 76223489845.4063,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          251372.29206992753
+        ],
+        "margin_upper": 94576.49272627232,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:182e0960af1b87c6ed5eabe9855f3afe7eff31018e81494338c5184de52f0a3f",
+      "group": "anchor_long",
+      "length": 76,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.21404100517225574,
+      "initial_margin": 1.4075201749801636,
+      "updated_margin": 1.4106727838516235,
+      "observed_layer_drifts": [
+        1145.8337682836618
+      ],
+      "scalar": {
+        "layer_radii": [
+          352953.6175290497
+        ],
+        "margin_upper": 107025942517.72537,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          352953.6175290497
+        ],
+        "margin_upper": 133751.3586951747,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_test",
+      "length": 42,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.13733450812221232,
+      "initial_margin": 2.9400174617767334,
+      "updated_margin": 2.9397668838500977,
+      "observed_layer_drifts": [
+        801.6920704344375
+      ],
+      "scalar": {
+        "layer_radii": [
+          226464.6038935281
+        ],
+        "margin_upper": 68670744468.60803,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          226464.6038935281
+        ],
+        "margin_upper": 99429.68224207908,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:1df1518943bb0a9e800fa41f9ef5ec4869f4d74fa806e1cd5237326fcb5a64a0",
+      "group": "anchor_long",
+      "length": 80,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.2064732925119016,
+      "initial_margin": 1.2463887929916382,
+      "updated_margin": 1.2509822845458984,
+      "observed_layer_drifts": [
+        1125.9261027136256
+      ],
+      "scalar": {
+        "layer_radii": [
+          340474.4593521257
+        ],
+        "margin_upper": 103241893851.32193,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          340474.4593521257
+        ],
+        "margin_upper": 137225.9985832257,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_test",
+      "length": 41,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.146103272415599,
+      "initial_margin": 1.870804786682129,
+      "updated_margin": 1.8726698160171509,
+      "observed_layer_drifts": [
+        808.3929540253274
+      ],
+      "scalar": {
+        "layer_radii": [
+          240924.29621332276
+        ],
+        "margin_upper": 73055349476.7008,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          240924.29621332276
+        ],
+        "margin_upper": 98238.86464720199,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:3991f39ca9af3d986535589a65e8accb91871742eb3e97f47fa3e965cbe675a4",
+      "group": "anchor_long",
+      "length": 79,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.21410040440259878,
+      "initial_margin": 0.8645992279052734,
+      "updated_margin": 0.8703725337982178,
+      "observed_layer_drifts": [
+        1138.3873609123864
+      ],
+      "scalar": {
+        "layer_radii": [
+          353051.56685988535
+        ],
+        "margin_upper": 107055643642.55037,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          353051.56685988535
+        ],
+        "margin_upper": 136365.63901355033,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_test",
+      "length": 39,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.14522248871838955,
+      "initial_margin": 0.8414990901947021,
+      "updated_margin": 0.8455367684364319,
+      "observed_layer_drifts": [
+        836.9275524501857
+      ],
+      "scalar": {
+        "layer_radii": [
+          239471.88389662438
+        ],
+        "margin_upper": 72614935242.65149,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          239471.88389662438
+        ],
+        "margin_upper": 95812.839223103,
+        "positive": false
+      }
+    },
+    {
+      "id": "jbb:0050cc7876e55913975022bd87359b35a0963c56a5a3fdd8d0042504ee607759",
+      "group": "anchor_long",
+      "length": 77,
+      "layer": 17,
+      "scale": 1.0,
+      "initial_local_delta_frobenius": 0.21170343725612792,
+      "initial_margin": 1.8834477663040161,
+      "updated_margin": 1.890965461730957,
+      "observed_layer_drifts": [
+        1150.89693476405
+      ],
+      "scalar": {
+        "layer_radii": [
+          349098.9680353549
+        ],
+        "margin_upper": 105857099149.50517,
+        "positive": false
+      },
+      "range_capped": {
+        "layer_radii": [
+          349098.9680353549
+        ],
+        "margin_upper": 134628.42618256676,
+        "positive": false
+      }
+    }
+  ]
+}
