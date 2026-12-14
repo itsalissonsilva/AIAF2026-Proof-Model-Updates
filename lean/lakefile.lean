@@ -13,3 +13,6 @@ lean_exe pcmu_check where
 @[default_target]
 lean_exe pcmu_rule where
   root := `RuleMain
+
+lean_exe pcmu_suffix where
+  root := `Suffix
