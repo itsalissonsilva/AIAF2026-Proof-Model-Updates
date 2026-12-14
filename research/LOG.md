@@ -30,3 +30,7 @@ The sampled Qwen3-8B archived adapter had a median 0.76% of its unmerged Frobeni
 No resources were spent on the historical agent loops. Check live Hugging Face prepaid credits and actual job rates before any paid run. For later jobs record duration, hardware, actual invoice or metering, job and artifact IDs, stop reason, and retries. [Hugging Face Jobs billing](https://huggingface.co/docs/hub/main/en/jobs-pricing), [OpenRouter credits API](https://openrouter.ai/docs/api/api-reference/credits/get-credits)
 
 The CPU has AVX2 and a slow BF16 multiplication path. Re-ran the geometry forward passes using float32 with the same cached source weights, prompts and settings after a local 100×2048 by 2048×2048 matrix multiplication took about 0.11 seconds in float32 and 37 seconds in BF16 in one timing probe. This probe was for execution choice and was run with other CPU jobs active.
+
+## 004 · 2026-12-14 · Publication research on Gemma and Qwen
+
+Ran matched Gemma adaptation, developed exact conditional suffix certificates, and tested genuinely trained distributed Gemma updates and terminal Qwen adapters. The new record includes the response probe, depth failures, GPU expenditure, the exact Lean obligations, and the manuscript. [Publication-phase research log](publication/NOTES.md)

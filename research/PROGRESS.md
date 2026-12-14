@@ -1,5 +1,11 @@
 # Collaborator brief · December 2026
 
+## Publication phase · 14 December 2026
+
+Real Gemma and Qwen updates now have fixed-trace suffix certificates. The Gemma checker certified 964 of 966 positive token-pair decisions, and the directional factor-family certificate covered 361 cases. The deeper scalar bounds remained inconclusive. A one-seed Qwen response test also remained inconclusive. [Publication-phase collaborator brief](publication/COLLABORATOR.md), [LaTeX manuscript](publication/paper/main.tex)
+
+## Earlier findings
+
 **Research question.** Which checkable constraints on neural network updates preserve a particular computation while leaving room to learn?
 
 - **Empirical lead.** Across three historical Qwen cases, protecting chat-template tokens instead of request-content tokens improved short-response harmful refusal by 28 to 44 percentage points, despite lower overlap with the historical full-prompt basis. Harmless refusals increased in some conditions. The 192-token evaluation shows substantial losses after a change to the response prefix. [Reanalysis](results/historical.json)

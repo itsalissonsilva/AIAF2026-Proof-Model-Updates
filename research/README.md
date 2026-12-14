@@ -1,5 +1,7 @@
 # Structural invariants research
 
+[Publication phase](publication/README.md) adds real-transformer certificates, adaptation experiments, and a LaTeX manuscript.
+
 [Scientific state and audit](AUDIT.md) · [Literature review](LITERATURE.md) · [Roadmap and evaluation protocol](PROTOCOL.md) · [Mathematics and certificate design](THEORY.md) · [Research log](LOG.md) · [Manuscript draft](MANUSCRIPT.md) · [Collaborator brief](PROGRESS.md)
 
 The historical baseline is the repository at a31aefd. See [STUDY.md](../STUDY.md) for the original protocols and [artifacts/gpu](../artifacts/gpu/) for the saved inputs to the reanalysis. This directory contains the ongoing structural-invariant program.

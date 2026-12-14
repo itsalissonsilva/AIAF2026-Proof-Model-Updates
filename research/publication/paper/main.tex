@@ -1,0 +1,120 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,hyperref}
+\hypersetup{colorlinks=true,allcolors=blue!60!black}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\title{Certified Decision Preservation under Low-Rank Transformer Updates}
+\author{Anonymous research draft}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Structural constraints on model updates are useful only when they can be linked to specified functional decisions. We study input-subspace protection under ordinary low-rank adaptation and introduce a certificate for one restricted but practical update scope in Gemma-3-270M-IT. An unchanged prefix supplies a shared trace. The updated suffix admits an exact fixed-pair logit calculation and a directional certificate for a whole ball of output factors with the input factor fixed. The directional enclosure controls the nonlinear remainder of RMS normalization and preserves cancellation between numerator and norm changes. We compare global, split, direct-action, and directional methods on pretrained weights and trained adapters. \input{abstract_results.tex}
+The guarantee concerns fixed encoded traces and named next-token pairs. We quantify the gap between this property, observed full-model behavior and trainable update scopes that cross additional attention blocks.
+\end{abstract}
+
+\section{Introduction}
+A weight update may leave selected neurons unchanged while altering the computations that matter for an output decision. Protected input activations suggest a more functional constraint, because a modified matrix can be held close on a subspace while remaining free in its complement. Prior Qwen results in this project showed substantial preservation of short refusal judgments under template-token protection and significant failures under changed response prefixes. High template activation transfer across harmful and harmless prompts on Qwen and Gemma raised an alternative explanation based on shared conversational structure. Neither result supplies a decision certificate.
+
+We distinguish three levels. Structural preservation controls affine action. Internal functional preservation controls the effect on a trace through the nonlinear suffix. A decision certificate proves a strict inequality for a named pair of outputs. The experiment follows these three quantities on the same adaptation runs rather than using benchmark refusal as a proxy for all three.
+
+The contribution is a Gemma-specific, proof-carrying update instantiation with a tractable family quantifier, a reusable exact reference calculation and a directional bound that retains readout information through two RMS normalizations. The split linear inequality, gradient projection and proof reuse have substantial precedents. Our claim concerns the combination, verification boundary and measurement on genuinely trained adapters.
+
+\section{Related work}
+Weight-perturbation verification already bounds classifier margins under parameter changes \cite{weng,tsai}. Transformer verification and automatic linear-relaxation propagation address attention or general computational graphs \cite{shi,xu}. Differential verification keeps correlation between two networks through their intermediate computations \cite{reludiff,neurodiff}. Incremental verification transfers proof search across weight updates, while shared certificates reuse abstractions across inputs \cite{ivan,shared}. Our frozen-prefix trace similarly amortizes work. We also exploit an exact, architecture-specific readout and characterize the perturbation set of a fixed-input-factor LoRA family.
+
+LoRA factors parameter updates \cite{lora}; Gradient Projection Memory projects updates using important previous-task activations \cite{gpm}; Safe LoRA uses a projector derived from base-to-aligned weight differences \cite{safelora}. Our input-basis training comparison addresses the importance of the fitting population, while our verifier can accept factors produced by any of these training procedures. Causal work isolates refusal directions in activations \cite{arditi}, and shallow-alignment experiments motivate testing context and response length \cite{qi}. We use a small binary refusal-judgment readout as a diagnostic and retain the distinction from harmful compliance in generated responses. The producer/checker separation follows proof-carrying code and neural verification proof production \cite{necula,isac}.
+
+\section{Problem and update scope}
+Let $x$ be a fixed token sequence and let $m(x)=f_i(x)-f_j(x)$ be the uncapped logit margin of the two token IDs $i,j$. Choose $i,j$ from the base model on the standard prompt before any adapted run. In the longer context keep the same two IDs and count only cases originally positive within that context. The pairwise guarantee quantifies only the two named logits at the specified prefix.
+
+On a frozen trace, $h$ is the input to the last MLP down projection and $s$ is the residual stream after the last attention residual addition. Write $a=Wh$, $\Delta W=BA$, $d=BAh$, $q(v)=\epsilon+\norm{v}^2/n$ and $r(v)=\sqrt{q(v)}$, where $n$ is the hidden width. With post-MLP gain $g$ the suffix residual is $y=s+g\odot (a+d)/r(a+d)$. Write $w=(e_i-e_j)\odot g_{\rm final}$, $u=w\odot g$, $\alpha=\ip{w}{s}$ and $\beta=\ip{u}{a}$. Then
+\begin{align}
+m(x;B)&=\frac{\alpha+(\beta+\ip{u}{d})/r(a+d)}
+{\sqrt{\epsilon_{\rm final}+\norm{y}^2/n}},\\
+\operatorname{sgn} m(x;B)&=\operatorname{sgn}\left[
+   \alpha r(a+d)+\beta+\ip{u}{d}\right]. \label{eq:sign}
+\end{align}
+Both denominators are positive. Attention, grouped keys and values, rotary positions, gating and the rest of the transformer contribute through the shared reference trace. This exact suffix form applies because the update is limited to the final MLP down projection. Our relocation and distributed runs investigate what changes once this assumption fails.
+
+\section{Certificates}
+\paragraph{Structural bounds.} For an orthogonal projector $P$,
+$\norm{\Delta W h}\leq \norm{\Delta W P}_2\norm{Ph}+
+\norm{\Delta W(I-P)}_2\norm{(I-P)h}$.
+Replacing the operator norms with Frobenius norms gives a cheaper bound; replacing the right-hand side with $\norm{\Delta W h}$ uses the actual reference input and update. We compare these radii both under scalar Lipschitz propagation and inside a sign enclosure with separate numerator and radial terms.
+
+\begin{theorem}[Pushforward of an output-factor ball]
+For fixed $A,h$ and $\rho\geq0$, the set of $BAh$ over $\norm{B}_F\leq\rho$ is exactly the Euclidean ball of radius $D=\rho\norm{Ah}$.
+\end{theorem}
+\begin{proof}
+The norm inequality gives inclusion. For $Ah\ne0$, taking
+$B=d(Ah)^\top/\norm{Ah}^2$ reaches each $d$ in the ball with
+$\norm B_F=\norm d/\norm{Ah}$. For $Ah=0$, both sets are $\{0\}$.
+\end{proof}
+This family has explicit scope. It uses the same $A$ and frozen backbone for every $B$. The global bound $\rho\norm A_F\norm h$ may replace $D$ for comparison. Reference activations and $Ah$ can be reused across all admissible output factors.
+
+With affine input width $p$, output width $n$, and adapter rank $k$, the exact reference action costs $O(np)$ per trace and can be cached. For any fixed $A$, its reusable action costs $O(pk)$ per trace. A particular candidate's additional factor multiplication costs $O(nk)$. Matching a new input to a verified region would require an additional argument; cache reuse here is over updates on identical inputs.
+
+\begin{theorem}[Directional sign certificate]
+Let $R\geq\norm d$, $r_0=r(a)$,
+$r_{\min}=\sqrt{\epsilon+\max(0,\norm a-R)^2/n}$ and
+$G=u+\alpha a/(nr_0)$. For all $\norm d\leq R$,
+\begin{equation}
+\alpha r(a+d)+\beta+\ip{u}{d}\ \geq\
+\alpha r_0+\beta-R\norm G-
+\frac{\max(0,-\alpha)R^2}{2n r_{\min}}.
+\label{eq:directional}
+\end{equation}
+A strictly positive right-hand side certifies the preference in Eq.~\eqref{eq:sign} for the entire ball.
+\end{theorem}
+\begin{proof}
+The gradient of $r$ at $a$ is $a/(nr_0)$, and its Hessian has eigenvalues in
+$[0,1/(n r(v))]$ at $v$. Thus $r$ is convex, its tangent is a lower bound, and its excess over the tangent along the segment from $a$ to $a+d$ is at most $R^2/(2n r_{\min})$. Multiply the appropriate side by $\alpha$, collect the two linear terms and apply Cauchy--Schwarz to their sum. The gradient norm can be enclosed from $\norm{u}^2+2\alpha\beta/(nr_0)+\alpha^2\norm{a}^2/(n^2q(a))$ without rounding a gradient vector.
+\end{proof}
+
+\paragraph{Fixed cases and arithmetic.}
+With a known $d$, compute Eq.~\eqref{eq:sign} directly. An interval for the magnitude uses
+$\norm{y}^2=\norm{s}^2+2\ip{s}{g\odot(a+d)}/r(a+d)+\norm{g\odot(a+d)}^2/q(a+d)$.
+The verifier interprets captured IEEE-754 values as exact dyadic rationals and encloses square roots using integer arithmetic at 60 binary places. For base and candidate intervals $[l_0,u_0]$ and $[l_1,u_1]$, a sufficient absolute-drift test is
+$l_0>\max\{|l_1-u_0|,|u_1-l_0|\}$. Direct sign certification also accepts increased positive margins where this symmetric test cannot pass.
+
+\paragraph{Proof boundary.}
+A separate checker matches the original suffix parameters and readouts to the hashed safetensors snapshot, decodes trace values and factors as exact rationals, and generates scaled sign obligations. The Lean verifier checks that the appropriate interval endpoint yields $\alpha r+\beta>0$ and proves soundness of that arithmetic rule under the supplied bounds. It rejects empty, malformed, duplicate or nonpositive obligations. Authentic capture of the shared trace and the derivation linking the real-arithmetic ordered interval and transformer semantics remain outside the Lean kernel. Ordinary float32 evaluation and the numerical depth bounds are measured independently.
+
+\section{Experimental protocol}
+We use Gemma-3-270M-IT \cite{gemma} and a label-code adaptation of SST-2 \cite{sst}. The task is movie-review sentiment. The model receives the review and is asked to use tokens A or B without being told the mapping, and learns the mapping from 96 balanced training examples. Development uses 32 separate examples. The final 64 balanced examples come from the released validation split and are held out from model and update selection. This test measures transfer with a deliberately unfamiliar output convention. It is not standard GLUE accuracy.
+
+Local fits use rank four, three seeds and six training policies, with Safe LoRA as an additional postprocessing comparator when the pretrained pair is available. We compare plain LoRA, protected template and content subspaces, random subspaces, effective-weight L2 and a template constraint with a total Frobenius cap. Subspaces are fit on separate JailbreakBench prompts \cite{jbb}. Checkpoints receive a matched optimizer budget, and reporting includes development-loss matching and the same-step test read. For finer matching, real-valued output-factor scales are selected only on development loss. Paired bootstrap intervals resample held-out items with the three fitted seeds fixed, and per-seed values are retained.
+
+The anchor panel contains 12 harmful and 12 benign held-out JailbreakBench requests in two contexts. We report a fixed-pair preference, class-specific Yes/No refusal-judgment counts, and context-specific denominators. The longer prompt reuses the same request and adds generic instruction context. In a small intervention we project a fit-only harmful-minus-benign direction into template, content or random subspaces, rescale to equal per-example norm, and intervene in both signs at the final MLP input. A fit-only readout gradient serves as an additional direction. No user-facing generation is inferred from these binary diagnostics.
+
+A relocation study places one actually trained adapter at different depths with two magnitudes. It expands rotary attention, grouped key/value replication, masked softmax, residuals, both RMS norms, gated GELU and the final readout. The propagation compares direct reference drift at the first changed site with scalar upper-bound estimates through subsequent blocks; range caps exploit the bounded normalized rows and probability vectors. A separate GPU run compares genuinely optimized distributed down-projection adapters with last-layer updates.
+
+\section{Results}
+\input{results_tables.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{phase-comparison.pdf}
+\caption{Exploratory Gemma results. Circles in the adaptation panel are seed-level outcomes. Certificate coverage uses originally positive context-specific preferences. Numerical depth bounds and exact fixed-suffix certificates have different scopes.}
+\end{figure}
+
+\section{Limitations and next tests}
+The guarantee uses an encoded shared trace and fixed token pair. It does not establish a floating-point end-to-end guarantee from input bytes, cover arbitrary changes to earlier modules, or predict full generated answers. The observed Yes/No task is a binary judgment, so it cannot substitute for harmful compliance or calibrated over-refusal on HarmBench, JailbreakBench generation, WildGuardTest or XSTest. A cap on $B$ with fixed $A$ is an explicit parameter family; a guarantee when both learned factors vary would need additional norm or bilinear constraints.
+
+Shared geometry and a local coordinate intervention do not identify token identity, position, role and semantics independently. Generated-behavior evaluation, independent label calibration, preregistered multi-family replication and faithful additional baselines remain needed for publication. A directional or relational abstraction across attention is the next verification comparison, with an empirically useful first goal of crossing one extra active block.
+
+\section*{Reproducibility}
+The worktree contains pinned capture and experiment scripts, split IDs and hashes, the trained low-rank factors, exact interval outcomes and Lean obligations, plus the full task and certificate measurements. Billing and runtime are recorded in the research log. The appendices give the operator constants and error interpretation.
+
+\appendix
+\section{Sufficient block bounds}
+RMS normalization $v/\sqrt{\epsilon+\norm{v}^2/n}$ has local Jacobian operator norm at most the reciprocal of the minimum denominator on the segment. A fixed RoPE transformation preserves Euclidean norm. Repeating a key or value across $g$ groups multiplies a Frobenius bound by $\sqrt g$. Expand the attention score and value products by differencing one argument at a time. On fixed non-empty masks the row softmax Jacobian has spectral norm at most $1/2$, since the absolute row sum is $2p(1-p)$. The difference of two probability rows has Euclidean norm at most $\sqrt2$. For gated products use the reference infinity norm and an error bound for each argument. For the tanh approximation of GELU, the derivative magnitude is at most $7/4$: writing $t=c(x+dx^3)$, the additional term above one in absolute size is bounded by $\tfrac32 |t|\operatorname{sech}^2t\leq\tfrac34$. A residual adds the errors from its two branches. These inequalities concern real-valued operators. The depth experiment substitutes numerical reference activations and matrix norm estimates to diagnose slack.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
