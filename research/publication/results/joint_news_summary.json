@@ -1,0 +1,4026 @@
+{
+  "task": {
+    "base": 48,
+    "plain": {
+      "dev": [
+        [
+          24,
+          1.0,
+          53
+        ],
+        [
+          12,
+          1.0,
+          48
+        ],
+        [
+          24,
+          1.0,
+          48
+        ],
+        [
+          4,
+          0.5,
+          50
+        ],
+        [
+          24,
+          0.75,
+          52
+        ]
+      ],
+      "norms": [
+        [
+          4.112500570223219,
+          1.1003598383976712
+        ],
+        [
+          1.752144974659346,
+          1.0214013998274214
+        ],
+        [
+          3.292922175117943,
+          1.3941774994079483
+        ],
+        [
+          0.5833094909047769,
+          0.6141436371460572
+        ],
+        [
+          2.81246179676978,
+          1.0384226063109467
+        ]
+      ],
+      "test": {
+        "total": 960,
+        "count": 254,
+        "fraction": 0.26458333333333334,
+        "counts_by_seed": [
+          59,
+          48,
+          49,
+          49,
+          49
+        ]
+      },
+      "equal": {
+        "total": 960,
+        "count": 254,
+        "fraction": 0.26458333333333334,
+        "counts_by_seed": [
+          59,
+          48,
+          49,
+          47,
+          51
+        ]
+      }
+    },
+    "template": {
+      "dev": [
+        [
+          8,
+          0.5,
+          48
+        ],
+        [
+          24,
+          1.0,
+          50
+        ],
+        [
+          24,
+          0.75,
+          49
+        ],
+        [
+          16,
+          1.0,
+          49
+        ],
+        [
+          24,
+          1.0,
+          50
+        ]
+      ],
+      "norms": [
+        [
+          1.244490598623531,
+          1.214825062388381
+        ],
+        [
+          5.060412845783158,
+          1.7083679892936505
+        ],
+        [
+          3.5281062238777947,
+          1.7721994373642533
+        ],
+        [
+          2.8165075628522125,
+          2.14017103169967
+        ],
+        [
+          4.810573497685825,
+          1.8571577681821914
+        ]
+      ],
+      "test": {
+        "total": 960,
+        "count": 245,
+        "fraction": 0.2552083333333333,
+        "counts_by_seed": [
+          49,
+          48,
+          45,
+          48,
+          55
+        ]
+      },
+      "equal": {
+        "total": 960,
+        "count": 251,
+        "fraction": 0.26145833333333335,
+        "counts_by_seed": [
+          50,
+          48,
+          48,
+          50,
+          55
+        ]
+      }
+    },
+    "random": {
+      "dev": [
+        [
+          24,
+          1.0,
+          52
+        ],
+        [
+          12,
+          1.0,
+          48
+        ],
+        [
+          24,
+          1.0,
+          48
+        ],
+        [
+          4,
+          0.5,
+          50
+        ],
+        [
+          24,
+          0.75,
+          52
+        ]
+      ],
+      "norms": [
+        [
+          4.111448090357869,
+          1.084668631862982
+        ],
+        [
+          1.7485656453646516,
+          1.020032789603522
+        ],
+        [
+          3.279032116200203,
+          1.4150348566161506
+        ],
+        [
+          0.5823043258536216,
+          0.614897859144407
+        ],
+        [
+          2.815482726829777,
+          1.0304297523082884
+        ]
+      ],
+      "test": {
+        "total": 960,
+        "count": 255,
+        "fraction": 0.265625,
+        "counts_by_seed": [
+          60,
+          48,
+          49,
+          49,
+          49
+        ]
+      },
+      "equal": {
+        "total": 960,
+        "count": 258,
+        "fraction": 0.26875,
+        "counts_by_seed": [
+          60,
+          51,
+          49,
+          47,
+          51
+        ]
+      }
+    },
+    "paired": {
+      "template": {
+        "test": {
+          "mean": -0.009375,
+          "by_seed": [
+            -0.052083333333333336,
+            0.0,
+            -0.020833333333333332,
+            -0.005208333333333333,
+            0.03125
+          ],
+          "interval": [
+            -0.053125,
+            0.0375
+          ]
+        },
+        "equal": {
+          "mean": -0.003125,
+          "by_seed": [
+            -0.046875,
+            0.0,
+            -0.005208333333333333,
+            0.015625,
+            0.020833333333333332
+          ],
+          "interval": [
+            -0.05625,
+            0.04479166666666667
+          ]
+        }
+      },
+      "random": {
+        "test": {
+          "mean": 0.0010416666666666667,
+          "by_seed": [
+            0.005208333333333333,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            -0.00625,
+            0.009375
+          ]
+        },
+        "equal": {
+          "mean": 0.004166666666666667,
+          "by_seed": [
+            0.005208333333333333,
+            0.015625,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            -0.00625,
+            0.015625
+          ]
+        }
+      }
+    }
+  },
+  "run": {
+    "elapsed": 325.4737224370001,
+    "gpu": "NVIDIA A10G",
+    "peak": 13056111104
+  },
+  "wiki": {
+    "base": {
+      "n": 128,
+      "distinct": 76,
+      "top5": [
+        [
+          659,
+          11
+        ],
+        [
+          315,
+          8
+        ],
+        [
+          323,
+          7
+        ],
+        [
+          304,
+          6
+        ],
+        [
+          220,
+          6
+        ]
+      ],
+      "effective": 53.75657548363633,
+      "distinct_targets": 86,
+      "correct": 72,
+      "clearance_quantiles": [
+        0.17562269566000058,
+        12.175523648694334,
+        26.03275139187256,
+        55.25165135640982,
+        265.468269676419
+      ]
+    },
+    "plain": {
+      "metrics": {
+        "retained": {
+          "total": 640,
+          "count": 635,
+          "fraction": 0.9921875,
+          "counts_by_seed": [
+            126,
+            127,
+            127,
+            128,
+            127
+          ]
+        },
+        "observed": {
+          "total": 640,
+          "count": 635,
+          "fraction": 0.9921875,
+          "counts_by_seed": [
+            126,
+            127,
+            127,
+            128,
+            127
+          ]
+        },
+        "accuracy": {
+          "total": 640,
+          "count": 356,
+          "fraction": 0.55625,
+          "counts_by_seed": [
+            71,
+            71,
+            71,
+            72,
+            71
+          ]
+        },
+        "lost": {
+          "total": 640,
+          "count": 4,
+          "fraction": 0.00625,
+          "counts_by_seed": [
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "gained": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear": {
+          "total": 640,
+          "count": 107,
+          "fraction": 0.1671875,
+          "counts_by_seed": [
+            0,
+            7,
+            0,
+            94,
+            6
+          ]
+        },
+        "linear_row": {
+          "total": 640,
+          "count": 58,
+          "fraction": 0.090625,
+          "counts_by_seed": [
+            0,
+            1,
+            0,
+            57,
+            0
+          ]
+        },
+        "linear_scalar": {
+          "total": 640,
+          "count": 78,
+          "fraction": 0.121875,
+          "counts_by_seed": [
+            0,
+            2,
+            0,
+            72,
+            4
+          ]
+        },
+        "linear_uncut": {
+          "total": 640,
+          "count": 2,
+          "fraction": 0.003125,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        "linear_row_uncut": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "cubic": {
+          "total": 640,
+          "count": 491,
+          "fraction": 0.7671875,
+          "counts_by_seed": [
+            67,
+            114,
+            76,
+            128,
+            106
+          ]
+        },
+        "cubic_row": {
+          "total": 640,
+          "count": 232,
+          "fraction": 0.3625,
+          "counts_by_seed": [
+            41,
+            32,
+            28,
+            82,
+            49
+          ]
+        },
+        "cubic_scalar": {
+          "total": 640,
+          "count": 209,
+          "fraction": 0.3265625,
+          "counts_by_seed": [
+            15,
+            40,
+            14,
+            106,
+            34
+          ]
+        },
+        "cubic_uncut": {
+          "total": 640,
+          "count": 441,
+          "fraction": 0.6890625,
+          "counts_by_seed": [
+            52,
+            111,
+            54,
+            128,
+            96
+          ]
+        },
+        "cubic_row_uncut": {
+          "total": 640,
+          "count": 206,
+          "fraction": 0.321875,
+          "counts_by_seed": [
+            32,
+            32,
+            20,
+            82,
+            40
+          ]
+        }
+      },
+      "strata": {
+        "correct": {
+          "retained": {
+            "total": 360,
+            "count": 356,
+            "fraction": 0.9888888888888889,
+            "counts_by_seed": [
+              71,
+              71,
+              71,
+              72,
+              71
+            ]
+          },
+          "cubic": {
+            "total": 360,
+            "count": 273,
+            "fraction": 0.7583333333333333,
+            "counts_by_seed": [
+              38,
+              62,
+              43,
+              72,
+              58
+            ]
+          },
+          "cubic_row": {
+            "total": 360,
+            "count": 160,
+            "fraction": 0.4444444444444444,
+            "counts_by_seed": [
+              27,
+              28,
+              20,
+              54,
+              31
+            ]
+          },
+          "accuracy": {
+            "total": 360,
+            "count": 356,
+            "fraction": 0.9888888888888889,
+            "counts_by_seed": [
+              71,
+              71,
+              71,
+              72,
+              71
+            ]
+          }
+        },
+        "wrong": {
+          "retained": {
+            "total": 280,
+            "count": 279,
+            "fraction": 0.9964285714285714,
+            "counts_by_seed": [
+              55,
+              56,
+              56,
+              56,
+              56
+            ]
+          },
+          "cubic": {
+            "total": 280,
+            "count": 218,
+            "fraction": 0.7785714285714286,
+            "counts_by_seed": [
+              29,
+              52,
+              33,
+              56,
+              48
+            ]
+          },
+          "cubic_row": {
+            "total": 280,
+            "count": 72,
+            "fraction": 0.2571428571428571,
+            "counts_by_seed": [
+              14,
+              4,
+              8,
+              28,
+              18
+            ]
+          },
+          "accuracy": {
+            "total": 280,
+            "count": 0,
+            "fraction": 0.0,
+            "counts_by_seed": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "q1": {
+          "retained": {
+            "total": 160,
+            "count": 155,
+            "fraction": 0.96875,
+            "counts_by_seed": [
+              30,
+              31,
+              31,
+              32,
+              31
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 120,
+            "fraction": 0.75,
+            "counts_by_seed": [
+              14,
+              29,
+              19,
+              32,
+              26
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 5,
+            "fraction": 0.03125,
+            "counts_by_seed": [
+              1,
+              0,
+              0,
+              4,
+              0
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 51,
+            "fraction": 0.31875,
+            "counts_by_seed": [
+              10,
+              10,
+              10,
+              11,
+              10
+            ]
+          }
+        },
+        "q2": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 115,
+            "fraction": 0.71875,
+            "counts_by_seed": [
+              15,
+              27,
+              15,
+              32,
+              26
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 29,
+            "fraction": 0.18125,
+            "counts_by_seed": [
+              7,
+              0,
+              0,
+              16,
+              6
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 65,
+            "fraction": 0.40625,
+            "counts_by_seed": [
+              13,
+              13,
+              13,
+              13,
+              13
+            ]
+          }
+        },
+        "q3": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 118,
+            "fraction": 0.7375,
+            "counts_by_seed": [
+              13,
+              28,
+              19,
+              32,
+              26
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 76,
+            "fraction": 0.475,
+            "counts_by_seed": [
+              11,
+              6,
+              12,
+              30,
+              17
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 95,
+            "fraction": 0.59375,
+            "counts_by_seed": [
+              19,
+              19,
+              19,
+              19,
+              19
+            ]
+          }
+        },
+        "q4": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 138,
+            "fraction": 0.8625,
+            "counts_by_seed": [
+              25,
+              30,
+              23,
+              32,
+              28
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 122,
+            "fraction": 0.7625,
+            "counts_by_seed": [
+              22,
+              26,
+              16,
+              32,
+              26
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 145,
+            "fraction": 0.90625,
+            "counts_by_seed": [
+              29,
+              29,
+              29,
+              29,
+              29
+            ]
+          }
+        }
+      },
+      "retained_at_probes": [
+        640,
+        639,
+        638,
+        637,
+        635,
+        635
+      ],
+      "seconds": {
+        "1": 14.262711907998892,
+        "3": 23.847390766999524
+      },
+      "max_logit_error": 6.818771362304688e-05,
+      "max_base_error": 0.0013427734375,
+      "distinct_covered": 76,
+      "distinct_row": 53,
+      "cubic_over_linear": {
+        "mean": 0.6,
+        "by_seed": [
+          0.5234375,
+          0.8359375,
+          0.59375,
+          0.265625,
+          0.78125
+        ],
+        "interval": [
+          0.41089843750000005,
+          0.775
+        ]
+      },
+      "cubic_over_scalar": {
+        "mean": 0.440625,
+        "by_seed": [
+          0.40625,
+          0.578125,
+          0.484375,
+          0.171875,
+          0.5625
+        ],
+        "interval": [
+          0.2890625,
+          0.5703125
+        ]
+      }
+    },
+    "template": {
+      "metrics": {
+        "retained": {
+          "total": 640,
+          "count": 637,
+          "fraction": 0.9953125,
+          "counts_by_seed": [
+            128,
+            127,
+            127,
+            128,
+            127
+          ]
+        },
+        "observed": {
+          "total": 640,
+          "count": 633,
+          "fraction": 0.9890625,
+          "counts_by_seed": [
+            128,
+            127,
+            126,
+            127,
+            125
+          ]
+        },
+        "accuracy": {
+          "total": 640,
+          "count": 358,
+          "fraction": 0.559375,
+          "counts_by_seed": [
+            72,
+            71,
+            72,
+            72,
+            71
+          ]
+        },
+        "lost": {
+          "total": 640,
+          "count": 2,
+          "fraction": 0.003125,
+          "counts_by_seed": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        "gained": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear": {
+          "total": 640,
+          "count": 90,
+          "fraction": 0.140625,
+          "counts_by_seed": [
+            62,
+            5,
+            18,
+            5,
+            0
+          ]
+        },
+        "linear_row": {
+          "total": 640,
+          "count": 52,
+          "fraction": 0.08125,
+          "counts_by_seed": [
+            31,
+            3,
+            13,
+            5,
+            0
+          ]
+        },
+        "linear_scalar": {
+          "total": 640,
+          "count": 64,
+          "fraction": 0.1,
+          "counts_by_seed": [
+            42,
+            3,
+            14,
+            5,
+            0
+          ]
+        },
+        "linear_uncut": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear_row_uncut": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "cubic": {
+          "total": 640,
+          "count": 510,
+          "fraction": 0.796875,
+          "counts_by_seed": [
+            126,
+            98,
+            108,
+            105,
+            73
+          ]
+        },
+        "cubic_row": {
+          "total": 640,
+          "count": 289,
+          "fraction": 0.4515625,
+          "counts_by_seed": [
+            63,
+            61,
+            72,
+            64,
+            29
+          ]
+        },
+        "cubic_scalar": {
+          "total": 640,
+          "count": 224,
+          "fraction": 0.35,
+          "counts_by_seed": [
+            79,
+            36,
+            52,
+            38,
+            19
+          ]
+        },
+        "cubic_uncut": {
+          "total": 640,
+          "count": 483,
+          "fraction": 0.7546875,
+          "counts_by_seed": [
+            125,
+            90,
+            103,
+            102,
+            63
+          ]
+        },
+        "cubic_row_uncut": {
+          "total": 640,
+          "count": 274,
+          "fraction": 0.428125,
+          "counts_by_seed": [
+            63,
+            56,
+            68,
+            61,
+            26
+          ]
+        }
+      },
+      "strata": {
+        "correct": {
+          "retained": {
+            "total": 360,
+            "count": 358,
+            "fraction": 0.9944444444444445,
+            "counts_by_seed": [
+              72,
+              71,
+              72,
+              72,
+              71
+            ]
+          },
+          "cubic": {
+            "total": 360,
+            "count": 293,
+            "fraction": 0.8138888888888889,
+            "counts_by_seed": [
+              71,
+              57,
+              61,
+              60,
+              44
+            ]
+          },
+          "cubic_row": {
+            "total": 360,
+            "count": 203,
+            "fraction": 0.5638888888888889,
+            "counts_by_seed": [
+              45,
+              39,
+              47,
+              46,
+              26
+            ]
+          },
+          "accuracy": {
+            "total": 360,
+            "count": 358,
+            "fraction": 0.9944444444444445,
+            "counts_by_seed": [
+              72,
+              71,
+              72,
+              72,
+              71
+            ]
+          }
+        },
+        "wrong": {
+          "retained": {
+            "total": 280,
+            "count": 279,
+            "fraction": 0.9964285714285714,
+            "counts_by_seed": [
+              56,
+              56,
+              55,
+              56,
+              56
+            ]
+          },
+          "cubic": {
+            "total": 280,
+            "count": 217,
+            "fraction": 0.775,
+            "counts_by_seed": [
+              55,
+              41,
+              47,
+              45,
+              29
+            ]
+          },
+          "cubic_row": {
+            "total": 280,
+            "count": 86,
+            "fraction": 0.30714285714285716,
+            "counts_by_seed": [
+              18,
+              22,
+              25,
+              18,
+              3
+            ]
+          },
+          "accuracy": {
+            "total": 280,
+            "count": 0,
+            "fraction": 0.0,
+            "counts_by_seed": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "q1": {
+          "retained": {
+            "total": 160,
+            "count": 157,
+            "fraction": 0.98125,
+            "counts_by_seed": [
+              32,
+              31,
+              31,
+              32,
+              31
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 121,
+            "fraction": 0.75625,
+            "counts_by_seed": [
+              31,
+              24,
+              28,
+              24,
+              14
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 10,
+            "fraction": 0.0625,
+            "counts_by_seed": [
+              1,
+              0,
+              5,
+              4,
+              0
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 53,
+            "fraction": 0.33125,
+            "counts_by_seed": [
+              11,
+              10,
+              11,
+              11,
+              10
+            ]
+          }
+        },
+        "q2": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 122,
+            "fraction": 0.7625,
+            "counts_by_seed": [
+              32,
+              23,
+              25,
+              27,
+              15
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 48,
+            "fraction": 0.3,
+            "counts_by_seed": [
+              7,
+              15,
+              16,
+              9,
+              1
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 65,
+            "fraction": 0.40625,
+            "counts_by_seed": [
+              13,
+              13,
+              13,
+              13,
+              13
+            ]
+          }
+        },
+        "q3": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 119,
+            "fraction": 0.74375,
+            "counts_by_seed": [
+              31,
+              22,
+              25,
+              24,
+              17
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 94,
+            "fraction": 0.5875,
+            "counts_by_seed": [
+              23,
+              19,
+              24,
+              21,
+              7
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 95,
+            "fraction": 0.59375,
+            "counts_by_seed": [
+              19,
+              19,
+              19,
+              19,
+              19
+            ]
+          }
+        },
+        "q4": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 148,
+            "fraction": 0.925,
+            "counts_by_seed": [
+              32,
+              29,
+              30,
+              30,
+              27
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 137,
+            "fraction": 0.85625,
+            "counts_by_seed": [
+              32,
+              27,
+              27,
+              30,
+              21
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 145,
+            "fraction": 0.90625,
+            "counts_by_seed": [
+              29,
+              29,
+              29,
+              29,
+              29
+            ]
+          }
+        }
+      },
+      "retained_at_probes": [
+        640,
+        637,
+        638,
+        638,
+        636,
+        637
+      ],
+      "seconds": {
+        "1": 14.499901745999523,
+        "3": 21.100850933999027
+      },
+      "max_logit_error": 6.4849853515625e-05,
+      "max_base_error": 0.0013427734375,
+      "distinct_covered": 74,
+      "distinct_row": 55,
+      "cubic_over_linear": {
+        "mean": 0.65625,
+        "by_seed": [
+          0.5,
+          0.7265625,
+          0.703125,
+          0.78125,
+          0.5703125
+        ],
+        "interval": [
+          0.55,
+          0.7578125
+        ]
+      },
+      "cubic_over_scalar": {
+        "mean": 0.446875,
+        "by_seed": [
+          0.3671875,
+          0.484375,
+          0.4375,
+          0.5234375,
+          0.421875
+        ],
+        "interval": [
+          0.36875,
+          0.525
+        ]
+      }
+    },
+    "random": {
+      "metrics": {
+        "retained": {
+          "total": 640,
+          "count": 635,
+          "fraction": 0.9921875,
+          "counts_by_seed": [
+            126,
+            127,
+            127,
+            128,
+            127
+          ]
+        },
+        "observed": {
+          "total": 640,
+          "count": 635,
+          "fraction": 0.9921875,
+          "counts_by_seed": [
+            126,
+            127,
+            127,
+            128,
+            127
+          ]
+        },
+        "accuracy": {
+          "total": 640,
+          "count": 356,
+          "fraction": 0.55625,
+          "counts_by_seed": [
+            71,
+            71,
+            71,
+            72,
+            71
+          ]
+        },
+        "lost": {
+          "total": 640,
+          "count": 4,
+          "fraction": 0.00625,
+          "counts_by_seed": [
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "gained": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear": {
+          "total": 640,
+          "count": 105,
+          "fraction": 0.1640625,
+          "counts_by_seed": [
+            0,
+            7,
+            0,
+            92,
+            6
+          ]
+        },
+        "linear_row": {
+          "total": 640,
+          "count": 59,
+          "fraction": 0.0921875,
+          "counts_by_seed": [
+            0,
+            1,
+            0,
+            58,
+            0
+          ]
+        },
+        "linear_scalar": {
+          "total": 640,
+          "count": 77,
+          "fraction": 0.1203125,
+          "counts_by_seed": [
+            0,
+            2,
+            0,
+            70,
+            5
+          ]
+        },
+        "linear_uncut": {
+          "total": 640,
+          "count": 2,
+          "fraction": 0.003125,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        "linear_row_uncut": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "cubic": {
+          "total": 640,
+          "count": 489,
+          "fraction": 0.7640625,
+          "counts_by_seed": [
+            65,
+            115,
+            75,
+            128,
+            106
+          ]
+        },
+        "cubic_row": {
+          "total": 640,
+          "count": 242,
+          "fraction": 0.378125,
+          "counts_by_seed": [
+            41,
+            32,
+            34,
+            85,
+            50
+          ]
+        },
+        "cubic_scalar": {
+          "total": 640,
+          "count": 203,
+          "fraction": 0.3171875,
+          "counts_by_seed": [
+            8,
+            41,
+            16,
+            104,
+            34
+          ]
+        },
+        "cubic_uncut": {
+          "total": 640,
+          "count": 441,
+          "fraction": 0.6890625,
+          "counts_by_seed": [
+            46,
+            112,
+            58,
+            128,
+            97
+          ]
+        },
+        "cubic_row_uncut": {
+          "total": 640,
+          "count": 212,
+          "fraction": 0.33125,
+          "counts_by_seed": [
+            30,
+            32,
+            24,
+            85,
+            41
+          ]
+        }
+      },
+      "strata": {
+        "correct": {
+          "retained": {
+            "total": 360,
+            "count": 356,
+            "fraction": 0.9888888888888889,
+            "counts_by_seed": [
+              71,
+              71,
+              71,
+              72,
+              71
+            ]
+          },
+          "cubic": {
+            "total": 360,
+            "count": 272,
+            "fraction": 0.7555555555555555,
+            "counts_by_seed": [
+              37,
+              63,
+              42,
+              72,
+              58
+            ]
+          },
+          "cubic_row": {
+            "total": 360,
+            "count": 166,
+            "fraction": 0.46111111111111114,
+            "counts_by_seed": [
+              27,
+              28,
+              23,
+              56,
+              32
+            ]
+          },
+          "accuracy": {
+            "total": 360,
+            "count": 356,
+            "fraction": 0.9888888888888889,
+            "counts_by_seed": [
+              71,
+              71,
+              71,
+              72,
+              71
+            ]
+          }
+        },
+        "wrong": {
+          "retained": {
+            "total": 280,
+            "count": 279,
+            "fraction": 0.9964285714285714,
+            "counts_by_seed": [
+              55,
+              56,
+              56,
+              56,
+              56
+            ]
+          },
+          "cubic": {
+            "total": 280,
+            "count": 217,
+            "fraction": 0.775,
+            "counts_by_seed": [
+              28,
+              52,
+              33,
+              56,
+              48
+            ]
+          },
+          "cubic_row": {
+            "total": 280,
+            "count": 76,
+            "fraction": 0.2714285714285714,
+            "counts_by_seed": [
+              14,
+              4,
+              11,
+              29,
+              18
+            ]
+          },
+          "accuracy": {
+            "total": 280,
+            "count": 0,
+            "fraction": 0.0,
+            "counts_by_seed": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "q1": {
+          "retained": {
+            "total": 160,
+            "count": 155,
+            "fraction": 0.96875,
+            "counts_by_seed": [
+              30,
+              31,
+              31,
+              32,
+              31
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 119,
+            "fraction": 0.74375,
+            "counts_by_seed": [
+              13,
+              29,
+              19,
+              32,
+              26
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 5,
+            "fraction": 0.03125,
+            "counts_by_seed": [
+              1,
+              0,
+              0,
+              4,
+              0
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 51,
+            "fraction": 0.31875,
+            "counts_by_seed": [
+              10,
+              10,
+              10,
+              11,
+              10
+            ]
+          }
+        },
+        "q2": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 114,
+            "fraction": 0.7125,
+            "counts_by_seed": [
+              14,
+              27,
+              15,
+              32,
+              26
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 33,
+            "fraction": 0.20625,
+            "counts_by_seed": [
+              7,
+              0,
+              1,
+              19,
+              6
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 65,
+            "fraction": 0.40625,
+            "counts_by_seed": [
+              13,
+              13,
+              13,
+              13,
+              13
+            ]
+          }
+        },
+        "q3": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 118,
+            "fraction": 0.7375,
+            "counts_by_seed": [
+              13,
+              29,
+              18,
+              32,
+              26
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 78,
+            "fraction": 0.4875,
+            "counts_by_seed": [
+              11,
+              6,
+              14,
+              30,
+              17
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 95,
+            "fraction": 0.59375,
+            "counts_by_seed": [
+              19,
+              19,
+              19,
+              19,
+              19
+            ]
+          }
+        },
+        "q4": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 138,
+            "fraction": 0.8625,
+            "counts_by_seed": [
+              25,
+              30,
+              23,
+              32,
+              28
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 126,
+            "fraction": 0.7875,
+            "counts_by_seed": [
+              22,
+              26,
+              19,
+              32,
+              27
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 145,
+            "fraction": 0.90625,
+            "counts_by_seed": [
+              29,
+              29,
+              29,
+              29,
+              29
+            ]
+          }
+        }
+      },
+      "retained_at_probes": [
+        640,
+        639,
+        638,
+        637,
+        635,
+        635
+      ],
+      "seconds": {
+        "1": 14.042209442999592,
+        "3": 23.837172559002283
+      },
+      "max_logit_error": 6.29425048828125e-05,
+      "max_base_error": 0.0013427734375,
+      "distinct_covered": 76,
+      "distinct_row": 57,
+      "cubic_over_linear": {
+        "mean": 0.6,
+        "by_seed": [
+          0.5078125,
+          0.84375,
+          0.5859375,
+          0.28125,
+          0.78125
+        ],
+        "interval": [
+          0.4125,
+          0.7750390624999994
+        ]
+      },
+      "cubic_over_scalar": {
+        "mean": 0.446875,
+        "by_seed": [
+          0.4453125,
+          0.578125,
+          0.4609375,
+          0.1875,
+          0.5625
+        ],
+        "interval": [
+          0.303125,
+          0.56875
+        ]
+      }
+    },
+    "paired": {
+      "template": {
+        "retained": {
+          "mean": 0.003125,
+          "by_seed": [
+            0.015625,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            -0.0046875,
+            0.015625
+          ]
+        },
+        "accuracy": {
+          "mean": 0.003125,
+          "by_seed": [
+            0.0078125,
+            0.0,
+            0.0078125,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0140625
+          ]
+        },
+        "cubic": {
+          "mean": 0.0296875,
+          "by_seed": [
+            0.4609375,
+            -0.125,
+            0.25,
+            -0.1796875,
+            -0.2578125
+          ],
+          "interval": [
+            -0.203125,
+            0.2875
+          ]
+        },
+        "cubic_row": {
+          "mean": 0.0890625,
+          "by_seed": [
+            0.171875,
+            0.2265625,
+            0.34375,
+            -0.140625,
+            -0.15625
+          ],
+          "interval": [
+            -0.0953125,
+            0.2734375
+          ]
+        },
+        "cubic_scalar": {
+          "mean": 0.0234375,
+          "by_seed": [
+            0.5,
+            -0.03125,
+            0.296875,
+            -0.53125,
+            -0.1171875
+          ],
+          "interval": [
+            -0.2953125,
+            0.3296875
+          ]
+        },
+        "linear": {
+          "mean": -0.0265625,
+          "by_seed": [
+            0.484375,
+            -0.015625,
+            0.140625,
+            -0.6953125,
+            -0.046875
+          ],
+          "interval": [
+            -0.4,
+            0.284375
+          ]
+        }
+      },
+      "random": {
+        "retained": {
+          "mean": 0.0,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "accuracy": {
+          "mean": 0.0,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "cubic": {
+          "mean": -0.003125,
+          "by_seed": [
+            -0.015625,
+            0.0078125,
+            -0.0078125,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            -0.015625,
+            0.00625
+          ]
+        },
+        "cubic_row": {
+          "mean": 0.015625,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.046875,
+            0.0234375,
+            0.0078125
+          ],
+          "interval": [
+            0.0,
+            0.040625
+          ]
+        },
+        "cubic_scalar": {
+          "mean": -0.009375,
+          "by_seed": [
+            -0.0546875,
+            0.0078125,
+            0.015625,
+            -0.015625,
+            0.0
+          ],
+          "interval": [
+            -0.0390625,
+            0.0140625
+          ]
+        },
+        "linear": {
+          "mean": -0.003125,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0,
+            -0.015625,
+            0.0
+          ],
+          "interval": [
+            -0.0140625,
+            0.0
+          ]
+        }
+      }
+    },
+    "template_vs_random": {
+      "cubic": {
+        "mean": 0.0328125,
+        "by_seed": [
+          0.4765625,
+          -0.1328125,
+          0.2578125,
+          -0.1796875,
+          -0.2578125
+        ],
+        "interval": [
+          -0.2046875,
+          0.296875
+        ]
+      },
+      "cubic_row": {
+        "mean": 0.0734375,
+        "by_seed": [
+          0.171875,
+          0.2265625,
+          0.296875,
+          -0.1640625,
+          -0.1640625
+        ],
+        "interval": [
+          -0.1109375,
+          0.246875
+        ]
+      },
+      "retained": {
+        "mean": 0.003125,
+        "by_seed": [
+          0.015625,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interval": [
+          -0.0046875,
+          0.015625
+        ]
+      }
+    }
+  },
+  "lambada": {
+    "base": {
+      "n": 128,
+      "distinct": 93,
+      "top5": [
+        [
+          279,
+          14
+        ],
+        [
+          714,
+          8
+        ],
+        [
+          323,
+          4
+        ],
+        [
+          264,
+          3
+        ],
+        [
+          358,
+          3
+        ]
+      ],
+      "effective": 70.24265339595352,
+      "distinct_targets": 123,
+      "correct": 37,
+      "clearance_quantiles": [
+        0.03424869889262784,
+        8.747153521532514,
+        22.515343909575982,
+        41.66725599392676,
+        164.59738356421533
+      ]
+    },
+    "plain": {
+      "metrics": {
+        "retained": {
+          "total": 640,
+          "count": 637,
+          "fraction": 0.9953125,
+          "counts_by_seed": [
+            128,
+            127,
+            127,
+            127,
+            128
+          ]
+        },
+        "observed": {
+          "total": 640,
+          "count": 636,
+          "fraction": 0.99375,
+          "counts_by_seed": [
+            128,
+            126,
+            127,
+            127,
+            128
+          ]
+        },
+        "accuracy": {
+          "total": 640,
+          "count": 185,
+          "fraction": 0.2890625,
+          "counts_by_seed": [
+            37,
+            37,
+            37,
+            37,
+            37
+          ]
+        },
+        "lost": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gained": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear": {
+          "total": 640,
+          "count": 171,
+          "fraction": 0.2671875,
+          "counts_by_seed": [
+            5,
+            34,
+            1,
+            108,
+            23
+          ]
+        },
+        "linear_row": {
+          "total": 640,
+          "count": 87,
+          "fraction": 0.1359375,
+          "counts_by_seed": [
+            4,
+            8,
+            1,
+            69,
+            5
+          ]
+        },
+        "linear_scalar": {
+          "total": 640,
+          "count": 128,
+          "fraction": 0.2,
+          "counts_by_seed": [
+            5,
+            13,
+            0,
+            94,
+            16
+          ]
+        },
+        "linear_uncut": {
+          "total": 640,
+          "count": 3,
+          "fraction": 0.0046875,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        "linear_row_uncut": {
+          "total": 640,
+          "count": 1,
+          "fraction": 0.0015625,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "cubic": {
+          "total": 640,
+          "count": 577,
+          "fraction": 0.9015625,
+          "counts_by_seed": [
+            105,
+            124,
+            96,
+            127,
+            125
+          ]
+        },
+        "cubic_row": {
+          "total": 640,
+          "count": 294,
+          "fraction": 0.459375,
+          "counts_by_seed": [
+            78,
+            50,
+            40,
+            76,
+            50
+          ]
+        },
+        "cubic_scalar": {
+          "total": 640,
+          "count": 269,
+          "fraction": 0.4203125,
+          "counts_by_seed": [
+            34,
+            54,
+            21,
+            103,
+            57
+          ]
+        },
+        "cubic_uncut": {
+          "total": 640,
+          "count": 553,
+          "fraction": 0.8640625,
+          "counts_by_seed": [
+            98,
+            124,
+            85,
+            127,
+            119
+          ]
+        },
+        "cubic_row_uncut": {
+          "total": 640,
+          "count": 288,
+          "fraction": 0.45,
+          "counts_by_seed": [
+            75,
+            49,
+            38,
+            76,
+            50
+          ]
+        }
+      },
+      "strata": {
+        "correct": {
+          "retained": {
+            "total": 185,
+            "count": 185,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              37,
+              37,
+              37,
+              37,
+              37
+            ]
+          },
+          "cubic": {
+            "total": 185,
+            "count": 175,
+            "fraction": 0.9459459459459459,
+            "counts_by_seed": [
+              32,
+              36,
+              33,
+              37,
+              37
+            ]
+          },
+          "cubic_row": {
+            "total": 185,
+            "count": 122,
+            "fraction": 0.6594594594594595,
+            "counts_by_seed": [
+              26,
+              25,
+              21,
+              27,
+              23
+            ]
+          },
+          "accuracy": {
+            "total": 185,
+            "count": 185,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              37,
+              37,
+              37,
+              37,
+              37
+            ]
+          }
+        },
+        "wrong": {
+          "retained": {
+            "total": 455,
+            "count": 452,
+            "fraction": 0.9934065934065934,
+            "counts_by_seed": [
+              91,
+              90,
+              90,
+              90,
+              91
+            ]
+          },
+          "cubic": {
+            "total": 455,
+            "count": 402,
+            "fraction": 0.8835164835164835,
+            "counts_by_seed": [
+              73,
+              88,
+              63,
+              90,
+              88
+            ]
+          },
+          "cubic_row": {
+            "total": 455,
+            "count": 172,
+            "fraction": 0.378021978021978,
+            "counts_by_seed": [
+              52,
+              25,
+              19,
+              49,
+              27
+            ]
+          },
+          "accuracy": {
+            "total": 455,
+            "count": 0,
+            "fraction": 0.0,
+            "counts_by_seed": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "q1": {
+          "retained": {
+            "total": 160,
+            "count": 157,
+            "fraction": 0.98125,
+            "counts_by_seed": [
+              32,
+              31,
+              31,
+              31,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 130,
+            "fraction": 0.8125,
+            "counts_by_seed": [
+              21,
+              29,
+              19,
+              31,
+              30
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 1,
+            "fraction": 0.00625,
+            "counts_by_seed": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 40,
+            "fraction": 0.25,
+            "counts_by_seed": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        "q2": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 140,
+            "fraction": 0.875,
+            "counts_by_seed": [
+              27,
+              31,
+              19,
+              32,
+              31
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 44,
+            "fraction": 0.275,
+            "counts_by_seed": [
+              22,
+              5,
+              1,
+              13,
+              3
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 20,
+            "fraction": 0.125,
+            "counts_by_seed": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        "q3": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 151,
+            "fraction": 0.94375,
+            "counts_by_seed": [
+              27,
+              32,
+              28,
+              32,
+              32
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 105,
+            "fraction": 0.65625,
+            "counts_by_seed": [
+              26,
+              16,
+              15,
+              31,
+              17
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 40,
+            "fraction": 0.25,
+            "counts_by_seed": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        "q4": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 156,
+            "fraction": 0.975,
+            "counts_by_seed": [
+              30,
+              32,
+              30,
+              32,
+              32
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 144,
+            "fraction": 0.9,
+            "counts_by_seed": [
+              29,
+              29,
+              24,
+              32,
+              30
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 85,
+            "fraction": 0.53125,
+            "counts_by_seed": [
+              17,
+              17,
+              17,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      "retained_at_probes": [
+        640,
+        637,
+        640,
+        637,
+        639,
+        637
+      ],
+      "seconds": {
+        "1": 16.459177512999304,
+        "3": 20.401764102000016
+      },
+      "max_logit_error": 3.457069396972656e-05,
+      "max_base_error": 0.000732421875,
+      "distinct_covered": 93,
+      "distinct_row": 66,
+      "cubic_over_linear": {
+        "mean": 0.634375,
+        "by_seed": [
+          0.78125,
+          0.703125,
+          0.7421875,
+          0.1484375,
+          0.796875
+        ],
+        "interval": [
+          0.38277343750000004,
+          0.7984375
+        ]
+      },
+      "cubic_over_scalar": {
+        "mean": 0.48125,
+        "by_seed": [
+          0.5546875,
+          0.546875,
+          0.5859375,
+          0.1875,
+          0.53125
+        ],
+        "interval": [
+          0.321875,
+          0.6015625
+        ]
+      }
+    },
+    "template": {
+      "metrics": {
+        "retained": {
+          "total": 640,
+          "count": 637,
+          "fraction": 0.9953125,
+          "counts_by_seed": [
+            127,
+            128,
+            127,
+            127,
+            128
+          ]
+        },
+        "observed": {
+          "total": 640,
+          "count": 636,
+          "fraction": 0.99375,
+          "counts_by_seed": [
+            127,
+            128,
+            127,
+            127,
+            127
+          ]
+        },
+        "accuracy": {
+          "total": 640,
+          "count": 185,
+          "fraction": 0.2890625,
+          "counts_by_seed": [
+            37,
+            37,
+            37,
+            37,
+            37
+          ]
+        },
+        "lost": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gained": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear": {
+          "total": 640,
+          "count": 147,
+          "fraction": 0.2296875,
+          "counts_by_seed": [
+            88,
+            9,
+            30,
+            9,
+            11
+          ]
+        },
+        "linear_row": {
+          "total": 640,
+          "count": 87,
+          "fraction": 0.1359375,
+          "counts_by_seed": [
+            58,
+            5,
+            16,
+            7,
+            1
+          ]
+        },
+        "linear_scalar": {
+          "total": 640,
+          "count": 99,
+          "fraction": 0.1546875,
+          "counts_by_seed": [
+            68,
+            5,
+            18,
+            7,
+            1
+          ]
+        },
+        "linear_uncut": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear_row_uncut": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "cubic": {
+          "total": 640,
+          "count": 577,
+          "fraction": 0.9015625,
+          "counts_by_seed": [
+            127,
+            107,
+            122,
+            114,
+            107
+          ]
+        },
+        "cubic_row": {
+          "total": 640,
+          "count": 321,
+          "fraction": 0.5015625,
+          "counts_by_seed": [
+            85,
+            71,
+            78,
+            58,
+            29
+          ]
+        },
+        "cubic_scalar": {
+          "total": 640,
+          "count": 234,
+          "fraction": 0.365625,
+          "counts_by_seed": [
+            90,
+            40,
+            54,
+            32,
+            18
+          ]
+        },
+        "cubic_uncut": {
+          "total": 640,
+          "count": 564,
+          "fraction": 0.88125,
+          "counts_by_seed": [
+            127,
+            105,
+            119,
+            113,
+            100
+          ]
+        },
+        "cubic_row_uncut": {
+          "total": 640,
+          "count": 319,
+          "fraction": 0.4984375,
+          "counts_by_seed": [
+            85,
+            71,
+            77,
+            58,
+            28
+          ]
+        }
+      },
+      "strata": {
+        "correct": {
+          "retained": {
+            "total": 185,
+            "count": 185,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              37,
+              37,
+              37,
+              37,
+              37
+            ]
+          },
+          "cubic": {
+            "total": 185,
+            "count": 173,
+            "fraction": 0.9351351351351351,
+            "counts_by_seed": [
+              37,
+              32,
+              37,
+              36,
+              31
+            ]
+          },
+          "cubic_row": {
+            "total": 185,
+            "count": 118,
+            "fraction": 0.6378378378378379,
+            "counts_by_seed": [
+              29,
+              25,
+              25,
+              24,
+              15
+            ]
+          },
+          "accuracy": {
+            "total": 185,
+            "count": 185,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              37,
+              37,
+              37,
+              37,
+              37
+            ]
+          }
+        },
+        "wrong": {
+          "retained": {
+            "total": 455,
+            "count": 452,
+            "fraction": 0.9934065934065934,
+            "counts_by_seed": [
+              90,
+              91,
+              90,
+              90,
+              91
+            ]
+          },
+          "cubic": {
+            "total": 455,
+            "count": 404,
+            "fraction": 0.8879120879120879,
+            "counts_by_seed": [
+              90,
+              75,
+              85,
+              78,
+              76
+            ]
+          },
+          "cubic_row": {
+            "total": 455,
+            "count": 203,
+            "fraction": 0.4461538461538462,
+            "counts_by_seed": [
+              56,
+              46,
+              53,
+              34,
+              14
+            ]
+          },
+          "accuracy": {
+            "total": 455,
+            "count": 0,
+            "fraction": 0.0,
+            "counts_by_seed": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "q1": {
+          "retained": {
+            "total": 160,
+            "count": 157,
+            "fraction": 0.98125,
+            "counts_by_seed": [
+              31,
+              32,
+              31,
+              31,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 136,
+            "fraction": 0.85,
+            "counts_by_seed": [
+              31,
+              24,
+              29,
+              28,
+              24
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 4,
+            "fraction": 0.025,
+            "counts_by_seed": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 40,
+            "fraction": 0.25,
+            "counts_by_seed": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        "q2": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 135,
+            "fraction": 0.84375,
+            "counts_by_seed": [
+              32,
+              24,
+              30,
+              26,
+              23
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 55,
+            "fraction": 0.34375,
+            "counts_by_seed": [
+              19,
+              15,
+              16,
+              5,
+              0
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 20,
+            "fraction": 0.125,
+            "counts_by_seed": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        "q3": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 149,
+            "fraction": 0.93125,
+            "counts_by_seed": [
+              32,
+              29,
+              31,
+              29,
+              28
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 112,
+            "fraction": 0.7,
+            "counts_by_seed": [
+              32,
+              27,
+              29,
+              22,
+              2
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 40,
+            "fraction": 0.25,
+            "counts_by_seed": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        "q4": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 157,
+            "fraction": 0.98125,
+            "counts_by_seed": [
+              32,
+              30,
+              32,
+              31,
+              32
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 150,
+            "fraction": 0.9375,
+            "counts_by_seed": [
+              32,
+              29,
+              31,
+              31,
+              27
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 85,
+            "fraction": 0.53125,
+            "counts_by_seed": [
+              17,
+              17,
+              17,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      "retained_at_probes": [
+        640,
+        636,
+        638,
+        636,
+        638,
+        637
+      ],
+      "seconds": {
+        "1": 16.164420620001692,
+        "3": 19.249457601998074
+      },
+      "max_logit_error": 3.24249267578125e-05,
+      "max_base_error": 0.000732421875,
+      "distinct_covered": 93,
+      "distinct_row": 72,
+      "cubic_over_linear": {
+        "mean": 0.671875,
+        "by_seed": [
+          0.3046875,
+          0.765625,
+          0.71875,
+          0.8203125,
+          0.75
+        ],
+        "interval": [
+          0.4796875,
+          0.8078125
+        ]
+      },
+      "cubic_over_scalar": {
+        "mean": 0.5359375,
+        "by_seed": [
+          0.2890625,
+          0.5234375,
+          0.53125,
+          0.640625,
+          0.6953125
+        ],
+        "interval": [
+          0.3921875,
+          0.6625
+        ]
+      }
+    },
+    "random": {
+      "metrics": {
+        "retained": {
+          "total": 640,
+          "count": 637,
+          "fraction": 0.9953125,
+          "counts_by_seed": [
+            128,
+            127,
+            127,
+            127,
+            128
+          ]
+        },
+        "observed": {
+          "total": 640,
+          "count": 636,
+          "fraction": 0.99375,
+          "counts_by_seed": [
+            128,
+            126,
+            127,
+            127,
+            128
+          ]
+        },
+        "accuracy": {
+          "total": 640,
+          "count": 185,
+          "fraction": 0.2890625,
+          "counts_by_seed": [
+            37,
+            37,
+            37,
+            37,
+            37
+          ]
+        },
+        "lost": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gained": {
+          "total": 640,
+          "count": 0,
+          "fraction": 0.0,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "linear": {
+          "total": 640,
+          "count": 174,
+          "fraction": 0.271875,
+          "counts_by_seed": [
+            5,
+            39,
+            1,
+            107,
+            22
+          ]
+        },
+        "linear_row": {
+          "total": 640,
+          "count": 89,
+          "fraction": 0.1390625,
+          "counts_by_seed": [
+            4,
+            8,
+            1,
+            70,
+            6
+          ]
+        },
+        "linear_scalar": {
+          "total": 640,
+          "count": 133,
+          "fraction": 0.2078125,
+          "counts_by_seed": [
+            4,
+            18,
+            1,
+            93,
+            17
+          ]
+        },
+        "linear_uncut": {
+          "total": 640,
+          "count": 3,
+          "fraction": 0.0046875,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        "linear_row_uncut": {
+          "total": 640,
+          "count": 1,
+          "fraction": 0.0015625,
+          "counts_by_seed": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "cubic": {
+          "total": 640,
+          "count": 576,
+          "fraction": 0.9,
+          "counts_by_seed": [
+            100,
+            124,
+            100,
+            127,
+            125
+          ]
+        },
+        "cubic_row": {
+          "total": 640,
+          "count": 293,
+          "fraction": 0.4578125,
+          "counts_by_seed": [
+            76,
+            49,
+            44,
+            76,
+            48
+          ]
+        },
+        "cubic_scalar": {
+          "total": 640,
+          "count": 274,
+          "fraction": 0.428125,
+          "counts_by_seed": [
+            33,
+            55,
+            25,
+            103,
+            58
+          ]
+        },
+        "cubic_uncut": {
+          "total": 640,
+          "count": 556,
+          "fraction": 0.86875,
+          "counts_by_seed": [
+            94,
+            124,
+            91,
+            127,
+            120
+          ]
+        },
+        "cubic_row_uncut": {
+          "total": 640,
+          "count": 288,
+          "fraction": 0.45,
+          "counts_by_seed": [
+            74,
+            49,
+            43,
+            76,
+            46
+          ]
+        }
+      },
+      "strata": {
+        "correct": {
+          "retained": {
+            "total": 185,
+            "count": 185,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              37,
+              37,
+              37,
+              37,
+              37
+            ]
+          },
+          "cubic": {
+            "total": 185,
+            "count": 178,
+            "fraction": 0.9621621621621622,
+            "counts_by_seed": [
+              32,
+              36,
+              36,
+              37,
+              37
+            ]
+          },
+          "cubic_row": {
+            "total": 185,
+            "count": 120,
+            "fraction": 0.6486486486486487,
+            "counts_by_seed": [
+              26,
+              24,
+              21,
+              27,
+              22
+            ]
+          },
+          "accuracy": {
+            "total": 185,
+            "count": 185,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              37,
+              37,
+              37,
+              37,
+              37
+            ]
+          }
+        },
+        "wrong": {
+          "retained": {
+            "total": 455,
+            "count": 452,
+            "fraction": 0.9934065934065934,
+            "counts_by_seed": [
+              91,
+              90,
+              90,
+              90,
+              91
+            ]
+          },
+          "cubic": {
+            "total": 455,
+            "count": 398,
+            "fraction": 0.8747252747252747,
+            "counts_by_seed": [
+              68,
+              88,
+              64,
+              90,
+              88
+            ]
+          },
+          "cubic_row": {
+            "total": 455,
+            "count": 173,
+            "fraction": 0.3802197802197802,
+            "counts_by_seed": [
+              50,
+              25,
+              23,
+              49,
+              26
+            ]
+          },
+          "accuracy": {
+            "total": 455,
+            "count": 0,
+            "fraction": 0.0,
+            "counts_by_seed": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "q1": {
+          "retained": {
+            "total": 160,
+            "count": 157,
+            "fraction": 0.98125,
+            "counts_by_seed": [
+              32,
+              31,
+              31,
+              31,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 127,
+            "fraction": 0.79375,
+            "counts_by_seed": [
+              18,
+              29,
+              19,
+              31,
+              30
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 0,
+            "fraction": 0.0,
+            "counts_by_seed": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 40,
+            "fraction": 0.25,
+            "counts_by_seed": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        "q2": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 142,
+            "fraction": 0.8875,
+            "counts_by_seed": [
+              26,
+              31,
+              22,
+              32,
+              31
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 42,
+            "fraction": 0.2625,
+            "counts_by_seed": [
+              21,
+              4,
+              2,
+              13,
+              2
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 20,
+            "fraction": 0.125,
+            "counts_by_seed": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        "q3": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 150,
+            "fraction": 0.9375,
+            "counts_by_seed": [
+              26,
+              32,
+              28,
+              32,
+              32
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 106,
+            "fraction": 0.6625,
+            "counts_by_seed": [
+              26,
+              16,
+              17,
+              31,
+              16
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 40,
+            "fraction": 0.25,
+            "counts_by_seed": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        "q4": {
+          "retained": {
+            "total": 160,
+            "count": 160,
+            "fraction": 1.0,
+            "counts_by_seed": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          },
+          "cubic": {
+            "total": 160,
+            "count": 157,
+            "fraction": 0.98125,
+            "counts_by_seed": [
+              30,
+              32,
+              31,
+              32,
+              32
+            ]
+          },
+          "cubic_row": {
+            "total": 160,
+            "count": 145,
+            "fraction": 0.90625,
+            "counts_by_seed": [
+              29,
+              29,
+              25,
+              32,
+              30
+            ]
+          },
+          "accuracy": {
+            "total": 160,
+            "count": 85,
+            "fraction": 0.53125,
+            "counts_by_seed": [
+              17,
+              17,
+              17,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      "retained_at_probes": [
+        640,
+        637,
+        640,
+        637,
+        640,
+        637
+      ],
+      "seconds": {
+        "1": 16.603595991000475,
+        "3": 20.12006196299808
+      },
+      "max_logit_error": 3.2782554626464844e-05,
+      "max_base_error": 0.000732421875,
+      "distinct_covered": 93,
+      "distinct_row": 66,
+      "cubic_over_linear": {
+        "mean": 0.628125,
+        "by_seed": [
+          0.7421875,
+          0.6640625,
+          0.7734375,
+          0.15625,
+          0.8046875
+        ],
+        "interval": [
+          0.3796875,
+          0.79375
+        ]
+      },
+      "cubic_over_scalar": {
+        "mean": 0.471875,
+        "by_seed": [
+          0.5234375,
+          0.5390625,
+          0.5859375,
+          0.1875,
+          0.5234375
+        ],
+        "interval": [
+          0.315625,
+          0.590625
+        ]
+      }
+    },
+    "paired": {
+      "template": {
+        "retained": {
+          "mean": 0.0,
+          "by_seed": [
+            -0.0078125,
+            0.0078125,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            -0.0125,
+            0.0125
+          ]
+        },
+        "accuracy": {
+          "mean": 0.0,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "cubic": {
+          "mean": 0.0,
+          "by_seed": [
+            0.171875,
+            -0.1328125,
+            0.203125,
+            -0.1015625,
+            -0.140625
+          ],
+          "interval": [
+            -0.1375,
+            0.146875
+          ]
+        },
+        "cubic_row": {
+          "mean": 0.0421875,
+          "by_seed": [
+            0.0546875,
+            0.1640625,
+            0.296875,
+            -0.140625,
+            -0.1640625
+          ],
+          "interval": [
+            -0.1203125,
+            0.20625
+          ]
+        },
+        "cubic_scalar": {
+          "mean": -0.0546875,
+          "by_seed": [
+            0.4375,
+            -0.109375,
+            0.2578125,
+            -0.5546875,
+            -0.3046875
+          ],
+          "interval": [
+            -0.375,
+            0.2671875
+          ]
+        },
+        "linear": {
+          "mean": -0.0375,
+          "by_seed": [
+            0.6484375,
+            -0.1953125,
+            0.2265625,
+            -0.7734375,
+            -0.09375
+          ],
+          "interval": [
+            -0.4625,
+            0.3734375
+          ]
+        }
+      },
+      "random": {
+        "retained": {
+          "mean": 0.0,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "accuracy": {
+          "mean": 0.0,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "cubic": {
+          "mean": -0.0015625,
+          "by_seed": [
+            -0.0390625,
+            0.0,
+            0.03125,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            -0.0265625,
+            0.021875
+          ]
+        },
+        "cubic_row": {
+          "mean": -0.0015625,
+          "by_seed": [
+            -0.015625,
+            -0.0078125,
+            0.03125,
+            0.0,
+            -0.015625
+          ],
+          "interval": [
+            -0.021875,
+            0.0203125
+          ]
+        },
+        "cubic_scalar": {
+          "mean": 0.0078125,
+          "by_seed": [
+            -0.0078125,
+            0.0078125,
+            0.03125,
+            0.0,
+            0.0078125
+          ],
+          "interval": [
+            -0.009375,
+            0.028125
+          ]
+        },
+        "linear": {
+          "mean": 0.0046875,
+          "by_seed": [
+            0.0,
+            0.0390625,
+            0.0,
+            -0.0078125,
+            -0.0078125
+          ],
+          "interval": [
+            -0.009375,
+            0.028125
+          ]
+        }
+      }
+    },
+    "template_vs_random": {
+      "cubic": {
+        "mean": 0.0015625,
+        "by_seed": [
+          0.2109375,
+          -0.1328125,
+          0.171875,
+          -0.1015625,
+          -0.140625
+        ],
+        "interval": [
+          -0.1375,
+          0.14847656249999944
+        ]
+      },
+      "cubic_row": {
+        "mean": 0.04375,
+        "by_seed": [
+          0.0703125,
+          0.171875,
+          0.265625,
+          -0.140625,
+          -0.1484375
+        ],
+        "interval": [
+          -0.1109375,
+          0.19691406249999943
+        ]
+      },
+      "retained": {
+        "mean": 0.0,
+        "by_seed": [
+          -0.0078125,
+          0.0078125,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interval": [
+          -0.0125,
+          0.0125
+        ]
+      }
+    }
+  },
+  "overall": {
+    "n": 256,
+    "distinct": 157,
+    "top5": [
+      [
+        279,
+        19
+      ],
+      [
+        659,
+        11
+      ],
+      [
+        323,
+        11
+      ],
+      [
+        315,
+        9
+      ],
+      [
+        714,
+        9
+      ]
+    ],
+    "effective": 103.75251713947091,
+    "distinct_targets": 208,
+    "correct": 109,
+    "clearance_quantiles": [
+      0.03424869889262784,
+      10.773832514662006,
+      24.198113365314775,
+      48.545760615536054,
+      265.468269676419
+    ]
+  },
+  "covers": 4891
+}

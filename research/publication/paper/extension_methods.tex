@@ -1,0 +1,27 @@
+\section{From a pair to a vocabulary}
+
+For Qwen's last down projection, fix the encoded residual $y$ just before final normalization, the input $h$ to that projection and the final gain $g$. Let $u_j=g\odot e_j$ for readout row $e_j$, and let $i$ be the original winner. For $\delta$ added at this residual, the logit difference has the sign of $(u_i-u_j)^\top(y+\delta)$, since the final denominator is strictly positive. Write $v_j=u_i-u_j$, and suppose the winner is unique. Define
+\[
+ R_*=\min_{j\ne i}\frac{v_j^\top y}{\|v_j\|_2}.
+\]
+For a Euclidean ball of effects of radius $R$, the winner is strictly preserved throughout the ball if and only if $R<R_*$. Cauchy--Schwarz gives sufficiency for each rival, and $\delta=-Rv_j/\|v_j\|_2$ reaches its worst gap. A tie is a failure of the strict condition. A zero difference row precludes uniqueness.
+
+\paragraph{Two scopes.}
+With $A$ fixed and $\|B\|_F\le\rho$, the pushforward theorem gives $R=\rho\|Ah\|_2$. A change of factor coordinates can change this set even if $BA$ stays fixed. For a comparison invariant to the choice of factors, let $V$ have orthonormal columns spanning the rows of $A$. Allow every effective update $M=CV^\top$ with $\|M\|_F\le b$. Since $\|C\|_F=\|M\|_F$, applying the same theorem gives $R=b\|V^\top h\|_2$. We use the larger fitted effective norm in a paired comparison as $b$, so both families contain their respective fitted updates. Their row spaces can differ. An additional ablation restricts the columns of $B$ to its fitted span, which replaces $\|v_j\|_2$ by the norm of its projection there. This shrinks the allowed set. All results are for the raw vocabulary logits at one supplied prefix, before any decoding policy.
+
+\paragraph{Integer clearance check.}
+For the first panel, encode $Y=\operatorname{round}(2^s y)$ and $U_j=\operatorname{round}(2^t u_j)$ with separate power-of-two scales chosen for at most 24 magnitude bits. Binary32 gain and readout products are represented exactly in binary64. If $n$ is the readout width, a lower bound for $2^{s+t}v_j^\top y$ is
+\[
+ L_j=(U_i-U_j)^\top Y-\|Y\|_1-\max_k\|U_k\|_1-\lceil n/2\rceil .
+\]
+Each scaled coordinate error is at most $1/2$. Expanding the two products bounds the two first-order errors by the two displayed norms, and the product error by $n/2$. For $2^t\|v_j\|_2$ use $D_j=\lfloor\|U_i-U_j\|_2\rfloor+1+\lfloor\sqrt n\rfloor+1$. The integer producer compares the ceiling of $2^{40}\|B\|_F\|Ah\|_2$ with the minimum floor of $2^{40}L_j/(2^sD_j)$, treating nonpositive gaps as inconclusive. It lifts the factors and $h$ to exact dyadic grids and takes integer square roots. The readout dot products use two signed base-$2^{12}$ limbs, with exact binary64 partial sums under ordinary multiply-add accumulation at width 2048. Recombined products fit signed 64-bit integers. The implementation rechecks the winner and limiting rival with arbitrary-precision integers. Lean proves strict dominance from the supplied clearance, effect and per-rival inequalities. Numerical preprocessing, kernel execution, the trace and the identification of model tensors remain trusted. The row-space replication also receives a separate integer replay.
+
+\section{One active block}
+
+For a fixed adapter at Gemma block 16, let $\lambda$ scale its output, shared over all positions. We enclose the full segment $[0,\lambda_{\max}]$. Each subinterval is recentered on $z\in[-1,1]$. A scalar carries $p(z)=\sum_{i=0}^d p_i z^i$ and absolute error $e_p$. A linear map propagates every coefficient with its signed weights and errors with their entrywise absolute values. Multiplication truncates the convolution and bounds the discarded error by
+\[
+ \sum_{i+j>d}|p_iq_j|+e_p\sum_j|q_j|+e_q\sum_i|p_i|+e_pe_q .
+\]
+This follows by expanding the product and using $|z|\le1$. For a smooth scalar function $f$ expand about $p_0$ with $r=e_p+\sum_{i>0}|p_i|$. Evaluate the polynomial by Horner's rule with the same arithmetic and add $\sup_{[p_0-r,p_0+r]}|f^{(d+1)}|r^{d+1}/(d+1)!$. The supremum for the exponential occurs at the upper endpoint and for negative powers at the positive lower endpoint. A nonpositive denominator enclosure triggers subdivision.
+
+We carry this single variable through the first post-MLP normalization, residual, normalized queries and keys, fixed rotary matrices, attention weights, value products, and the final gated MLP. Only the final query is needed, with all unpadded keys and values. A constant row shift stabilizes the exponential ratio. The tanh GELU is evaluated using its equivalent sigmoid form. The final positive RMS denominator can be discarded for sign. A leaf succeeds when the constant coefficient of the signed numerator exceeds its entire radius. Induction on operations and coverage of both children gives a real-arithmetic sufficient condition for the segment. The implementation estimates the bounds in binary64 without outward rounding. Its positive counts are numerical diagnostics. Each segment describes one scaling direction, a narrower family than a factor ball.

@@ -1,0 +1,35 @@
+\subsection{Whole-vocabulary robustness at comparable task performance}
+
+On the second Qwen panel the selected adapters classified 723/960 (plain) and 724/960 (template) held-out review--seed pairs correctly. The baseline was 53.6\%. The paired accuracy difference was $+0.10$ percentage points (95\% bootstrap interval $[-3.02,3.65]$). Nine of ten development selections achieved 128/160 correct. One template selection achieved 129/160. Both methods preserved the original first token in every measured case. The distinction appeared when quantifying over all updates in each learned row space.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\toprule
+Panel and family & Plain & Template & Difference, pp [95\% interval]\\ \midrule
+First, fitted $A$, standard &80/120&120/120& $33.3\ [15.0,53.3]$\\
+First, fitted $A$, longer &43/120&114/120& $59.2\ [35.8,80.0]$\\
+Second, row space, standard &72/400&385/400& $78.3\ [67.3,88.0]$\\
+Second, row space, longer &3/400&384/400& $95.3\ [90.5,98.8]$\\
+Second, fitted $A$, standard &214/400&388/400& $43.5\ [30.8,56.5]$\\
+Second, fitted $A$, longer &96/400&388/400& $73.0\ [58.8,85.8]$\\
+\bottomrule\end{tabular}
+\caption{Whole-vocabulary coverage, with five paired seeds per panel. The fitted-$A$ family uses each adapter's own output-factor norm. Row-space comparisons use a common effective norm per seed. Counts refer to repeated measurements on 24 or 80 requests per context.}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.99\linewidth]{paired.pdf}
+\caption{Second Qwen panel. Each line pairs one training seed. Left, label-code accuracy on 192 held-out reviews. Centre and right, common-radius row-space coverage on the same 80 requests in two contexts.}
+\end{figure}
+
+For the second panel, the median $\|V^\top h\|_2$ across standard prompts and seeds fell from 62.70 for plain LoRA to 1.24 with template protection. In the longer context the corresponding values were 58.15 and 2.69. These projections enter the radius directly. This association concerns how the fitted row spaces align with the anchor computation. The 160 original decisions involved only two distinct winning token IDs. A vocabulary-wide test changes the competitor set while the prompts still elicit a narrow output distribution.
+
+\paragraph{Selection sensitivity.}
+On the first panel, plain and template accuracy were 73.1\% and 66.7\% at matched development loss, a difference of $-6.4$ points $[-12.3,-1.4]$. With the same number of steps they reached 74.4\% and 86.4\%, a difference of $+12.0$ points $[2.6,21.1]$. The content and random controls each missed one of five loss matches, reaching 92 and 89 of 120 standard family comparisons respectively over all fits. The global family estimate was inconclusive throughout. Restricting the output span covered 120/120 standard cases in both main arms. On the larger development panel the loss-matched test difference was $+1.9$ points $[-1.8,5.7]$. The equal-step difference was $+17.5$ points $[9.9,24.7]$. The magnitude and direction of the task comparison depend on the selection rule.
+
+\paragraph{Arithmetic replay.}
+For the first panel, the integer verifier reproduced all 960 floating-point family decisions across four methods. Lean accepted the 683 positive radius comparisons under the producer inequalities.
+\input{replication_replay.tex}
+
+\subsection{Transfer across attention}
+The same twelve Gemma prompt--context cases previously tested at layer 16 all retained their preference at both endpoint scales. The scalar and first-order enclosures covered zero at either scale. At $1/8$ the single cubic interval covered all twelve. At scale one, a single cubic covered four, and one bisection on the remaining eight raised numerical coverage to twelve. The largest discrepancy between the replayed endpoint margins and the previous measurements was below $6\times10^{-5}$. We compare a one-dimensional multiplier with the scalar baseline on the same fitted direction. The final-projection ball allows many more directions.
+\input{trained_results.tex}
+\input{generation_results.tex}

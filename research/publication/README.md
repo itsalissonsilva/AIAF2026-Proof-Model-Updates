@@ -1,5 +1,15 @@
 # Publication research phase
 
+## Two-site Qwen study · 15 December 2026
+
+Two independently scaled updates now span Qwen's final attention block. The primary study covers 4,962/5,120 cases numerically across 512 unformatted prefixes with 289 different winners. A separate refinement raises the square count to 5,050/5,120. The earlier large template effect on binary prompts remains uncertain on natural continuations at comparable sentiment accuracy.
+
+[Results and remaining gaps](MULTILAYER.md) · [Protocols](MULTILAYER_PROTOCOL.md) · [Reproduction](REPRODUCE_JOINT.md) · [Manuscript](paper/manuscript.pdf)
+
+## Follow-up · 15 December 2026
+
+The latest experiments extend the final-layer Qwen check to every vocabulary row and put both methods on the same effective update budget. They also test a continuous update through one active Gemma attention block. [Findings and interpretation](FINDINGS.md) · [Reproduction](REPRODUCE_FOLLOWUP.md) · [Updated manuscript](paper/manuscript.pdf)
+
 The experiment connects a structural update constraint, the changed internal computation, and a strict output decision. The pinned reference is Gemma-3-270M-IT. The primary certificate names a next-token pair and an immutable shared suffix trace. The GPU experiments and relocation tests exercise broader update scopes separately.
 
 - [Methods and proof boundary](METHODS.md)

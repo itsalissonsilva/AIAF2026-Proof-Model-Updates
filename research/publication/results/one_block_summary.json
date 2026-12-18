@@ -1,0 +1,18 @@
+{
+  "0.125": {
+    "scalar": 0,
+    "max_error": 5.5670738220214844e-05,
+    "median_shift": 0.0002937912940979004,
+    "linear": 0,
+    "cubic": 12,
+    "adaptive": 12
+  },
+  "1.0": {
+    "scalar": 0,
+    "max_error": 5.7756900787353516e-05,
+    "median_shift": 0.0026682615280151367,
+    "linear": 0,
+    "cubic": 4,
+    "adaptive": 12
+  }
+}

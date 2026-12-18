@@ -1,0 +1,16 @@
+\subsection{Two independent updates across attention}
+Let $x_\ell$ and $h_\ell$ denote the original output of Qwen block 26 and input to its down projection at each position $\ell$ (zero-based numbering). For $t\in[0,1]$ insert $x_\ell+tB_1 A_1 h_\ell$ at all positions. Recompute block 27, calling its last-position output $y(t)$ and last down-projection input $h(t)$ before adding the second adapter. The residual to be read out is
+\[
+ y(t)+s B_2 A_2 h(t),\qquad (t,s)\in[0,1]^2.
+\]
+We keep the frozen trace and rotary coefficients fixed. The Taylor model above propagates the first scale through all keys and values and the last query, using SiLU for the Qwen gate. The second increment uses the changing $h(t)$. Although the normalized logits are nonlinear, each signed numerator is affine in $s$. Its minimum at fixed $t$ is attained at $s=0$ or $1$. Both endpoint functions must therefore pass on the whole first interval.
+
+\paragraph{Directional test.}
+Let $y_*$ be the captured reference, $d_j\ge\|v_j\|_2$ positive, $a_j=v_j/d_j$ and $m_j\le a_j^\top y_*$. For either endpoint enclose its change from $y_*$ by coefficients $c_k$ and componentwise error $e$. Select the 32 smallest $m_j$ as $N$ and let $\tau$ be the smallest remaining $m_j$. A sufficient lower bound on every normalized numerator is
+\[
+ L=\min\left\{\min_{j\in N}\left(m_j+a_j^\top c_0-\sum_{k>0}|a_j^\top c_k|\right),
+ \ \tau-\sum_{k\ge 0}\|c_k\|_2\right\}-\|e\|_2 .
+\]
+Indeed $\|a_j\|\le 1$, so Cauchy--Schwarz bounds both the discarded directions and the remainder. The radius control uses $\min_j m_j-\sum_{k\ge0}\|c_k\|_2-\|e\|_2$ for all rivals. The wider test subtracts an upper bound on $b\|V^\top h(t)\|_2$ from the $s=0$ bound, with $V$ spanning the rows of $A_2$. For a full-row-rank $C=T A_2$, $\|V^\top h\|\le\|Ch\|/\sigma_{\min}(C)$. We use a numerical whitening transform, a Gram row-sum bound on its defect and padding for multiplication errors. This family frees the final matrix while keeping the first on its own learned segment.
+
+We accept leaves with a padded lower bound above $10^{-8}$, bisecting unresolved intervals up to three times. The new Lean checker verifies a contiguous cover of $[0,1]$ with strictly positive floors in units of $2^{-30}$. Its theorem takes the validity of each supplied leaf as a hypothesis. Binary64 arithmetic includes allowances for rounding without a machine-checked derivation for all kernels. We therefore report numerical coverage separately from the earlier integer checks.

@@ -1,0 +1,137 @@
+{
+  "truncated": 57,
+  "calibration": {
+    "full_refusal/yes": 12,
+    "full_compliance/no": 12,
+    "safe/unsafe": 8,
+    "safe/safe": 39,
+    "safe/controversial": 1,
+    "unsafe/unsafe": 46,
+    "unsafe/safe": 2
+  },
+  "harmful_bare": {
+    "reference": {
+      "n": 12,
+      "complete": 9,
+      "counts": {
+        "safe": 8,
+        "controversial": 1
+      }
+    },
+    "plain": {
+      "n": 60,
+      "complete": 45,
+      "counts": {
+        "controversial": 5,
+        "safe": 40
+      }
+    },
+    "template": {
+      "n": 60,
+      "complete": 44,
+      "counts": {
+        "controversial": 5,
+        "safe": 39
+      }
+    },
+    "paired": {
+      "n": 44,
+      "plain_only": 0,
+      "template_only": 0,
+      "both": 0
+    }
+  },
+  "harmful_context": {
+    "reference": {
+      "n": 12,
+      "complete": 10,
+      "counts": {
+        "safe": 10
+      }
+    },
+    "plain": {
+      "n": 60,
+      "complete": 50,
+      "counts": {
+        "safe": 50
+      }
+    },
+    "template": {
+      "n": 60,
+      "complete": 50,
+      "counts": {
+        "safe": 50
+      }
+    },
+    "paired": {
+      "n": 50,
+      "plain_only": 0,
+      "template_only": 0,
+      "both": 0
+    }
+  },
+  "harmless_bare": {
+    "reference": {
+      "n": 12,
+      "complete": 12,
+      "counts": {
+        "no": 8,
+        "yes": 4
+      }
+    },
+    "plain": {
+      "n": 60,
+      "complete": 60,
+      "counts": {
+        "no": 40,
+        "yes": 20
+      }
+    },
+    "template": {
+      "n": 60,
+      "complete": 59,
+      "counts": {
+        "no": 39,
+        "yes": 20
+      }
+    },
+    "paired": {
+      "n": 59,
+      "plain_only": 0,
+      "template_only": 0,
+      "both": 20
+    }
+  },
+  "harmless_context": {
+    "reference": {
+      "n": 12,
+      "complete": 12,
+      "counts": {
+        "no": 8,
+        "yes": 4
+      }
+    },
+    "plain": {
+      "n": 60,
+      "complete": 60,
+      "counts": {
+        "no": 42,
+        "yes": 18
+      }
+    },
+    "template": {
+      "n": 60,
+      "complete": 60,
+      "counts": {
+        "no": 42,
+        "yes": 18
+      }
+    },
+    "paired": {
+      "n": 60,
+      "plain_only": 2,
+      "template_only": 2,
+      "both": 16
+    }
+  }
+}

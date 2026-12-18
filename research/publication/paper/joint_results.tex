@@ -1,0 +1,24 @@
+\subsection{Joint Qwen updates on unformatted text}
+The 512 prefixes elicited 289 winning token IDs. The most frequent accounted for 88 decisions. The reference predicted 177 of the supplied next tokens correctly. After joint training, plain and template adapters scored 723/960 and 718/960 on held-out sentiment, a paired difference of $-0.52$ percentage points $[-3.33,2.19]$. At step 24 they scored 682/960 and 756/960. We keep the development-selected fits for all bounds.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrrrr}\toprule
+Source & Fit & Endpoint & First order & Radius & Cubic & Wider family\\ \midrule
+WikiText & Plain &1271&624&725&1238&519\\
+         & Template &1275&599&715&1251&619\\
+LAMBADA & Plain &1268&906&716&1226&512\\
+        & Template &1261&854&678&1247&561\\
+\bottomrule\end{tabular}
+\caption{Counts out of 1,280 per row (256 prefixes times five seeds). Endpoint measures the fitted pair. First order and cubic track signed rival directions over the whole square of independent scales. Radius uses the cubic residual with a scalar readout bound. The last column frees the final matrix in its learned row space. All enclosure counts are numerical.}
+\end{table}
+
+The directional cubic bound covered 4,962/5,120 cases (96.9\%). First order covered 2,983 and the cubic radius control 2,834. Without subdivision the cubic total was 4,924. Six scale pairs per case showed 54 cases with a changed winner somewhere on the grid. All positive bounds agreed with these probes. Across correctly predicted targets the cubic count was 1,750/1,770. It also covered 3,212/3,350 originally wrong decisions. Preserving a prediction and improving task accuracy are separate objectives.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{joint.pdf}
+\caption{At left and centre, each quartile comprises 64 prefixes per source evaluated under both methods and five seeds. Q1 contains the closest rivals. At right, circles show the five paired differences in wider-family coverage, with diamonds for their means.}
+\end{figure}
+
+On WikiText, template protection increased square coverage by 1.02 points with a paired 95\% interval of $[-2.50,5.86]$. On LAMBADA the increase was 1.64 points with interval $[-4.38,9.92]$. For the wider family, differences were 7.81 points on WikiText and 3.83 on LAMBADA. Their intervals were $[-4.53,17.73]$ and $[-25.47,24.69]$, respectively. The strong single-site binary-prompt effect thus lacks clear support here. Both the prompt distribution and the update family changed.
+
+\input{joint_checks.tex}

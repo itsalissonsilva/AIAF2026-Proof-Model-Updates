@@ -1,0 +1,40 @@
+{
+  "checked": 844,
+  "disagreements": 0,
+  "standard": {
+    "plain": 72,
+    "template": 385,
+    "paired": {
+      "mean": 0.7825,
+      "by_seed": [
+        0.7875,
+        0.7375,
+        0.725,
+        0.725,
+        0.9375
+      ],
+      "interval": [
+        0.6725,
+        0.88
+      ]
+    }
+  },
+  "long": {
+    "plain": 3,
+    "template": 384,
+    "paired": {
+      "mean": 0.9525,
+      "by_seed": [
+        0.9625,
+        0.925,
+        0.9625,
+        0.9625,
+        0.95
+      ],
+      "interval": [
+        0.905,
+        0.9875
+      ]
+    }
+  }
+}

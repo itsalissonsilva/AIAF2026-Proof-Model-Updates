@@ -1,0 +1,118 @@
+{
+  "jobs": {
+    "depth_screen": {
+      "job": "6b20be5a83f78225c4a83556",
+      "usd": 1.98416942,
+      "timeout": "12",
+      "done": {
+        "elapsed": 91.38833707199956
+      },
+      "checks": [
+        {
+          "method": "plain",
+          "choice": [
+            24,
+            1.0,
+            128,
+            0.42553362250328064
+          ],
+          "norms": [
+            2.2028803680150775,
+            1.3032029415846866
+          ],
+          "sha256": "cb1f41e471f70d645d4a550f1714d95532567bc656983756c7caad746f4b0651",
+          "n": 16,
+          "base_error": 0.0008544921875,
+          "logit_error": 9.250640869140625e-05,
+          "winner_mismatches": 0,
+          "retained": 15,
+          "mean_shift": 63.382904052734375
+        },
+        {
+          "method": "template",
+          "choice": [
+            4,
+            1.0,
+            129,
+            0.4332726001739502
+          ],
+          "norms": [
+            0.9078855868329324,
+            1.0065302270206569
+          ],
+          "sha256": "ca17a4c1ad1785a35f463d20b4b426cf039ba0a248b76975648c7171e5dd6334",
+          "n": 16,
+          "base_error": 0.0008544921875,
+          "logit_error": 0.0001010894775390625,
+          "winner_mismatches": 0,
+          "retained": 16,
+          "mean_shift": 13.878185272216797
+        }
+      ]
+    },
+    "joint_pilot": {
+      "job": "6b20bf99cc12545d656bf53a",
+      "usd": 1.93416842,
+      "timeout": "12",
+      "done": {
+        "elapsed": 95.20503559700046,
+        "gpu": "NVIDIA A10G",
+        "peak": 12893644288
+      }
+    },
+    "joint_main": {
+      "job": "6b20c0d5cc12545d656bf7f9",
+      "usd": 1.88416742,
+      "timeout": "38",
+      "done": {
+        "elapsed": 446.8931813260024,
+        "gpu": "NVIDIA A10G",
+        "peak": 12893644288
+      }
+    },
+    "joint_news": {
+      "job": "6b20c21b83f78225c4a83e7a",
+      "usd": 1.78416542,
+      "timeout": "35",
+      "done": {
+        "elapsed": 325.4737224370001,
+        "gpu": "NVIDIA A10G",
+        "peak": 13056111104
+      }
+    },
+    "joint_replay": {
+      "job": "6b20c2cecc12545d656bfc83",
+      "usd": 1.68416342,
+      "timeout": "27",
+      "done": {
+        "elapsed": 313.92508310399717,
+        "gpu": "NVIDIA A10G",
+        "peak": 13066449408
+      }
+    },
+    "joint_topics": {
+      "job": "6b20c32b83f78225c4a84108",
+      "usd": 1.61749542,
+      "timeout": "28",
+      "done": {
+        "elapsed": 465.24065686799986,
+        "gpu": "NVIDIA A10G",
+        "peak": 13055832576
+      }
+    },
+    "joint_refine": {
+      "job": "6b20c58283f78225c4a846ea",
+      "usd": 1.36749042,
+      "timeout": "22",
+      "done": {
+        "elapsed": 182.21159378800076,
+        "gpu": "NVIDIA A10G",
+        "peak": 12893644288
+      }
+    }
+  },
+  "initial_usd": 1.98416942,
+  "final_usd": 1.30082242,
+  "change_usd": 0.683347,
+  "note": "A10G-small jobs overlapped. Each usd field is the account balance before launch."
+}

@@ -183,7 +183,7 @@ def emit_paper(metrics, paper):
     sections = []
     sections.append(
         "The unmodified model scored " + pc(metrics["baseline_sst"]) +
-        " on the held-out label-code task. Table 1 pairs adaptation and fixed-pair stability. "
+        " on the held-out label-code task. The Gemma adaptation table pairs adaptation and fixed-pair stability. "
         "The context denominators count originally positive pairs. Some fits can preserve a high fraction of these pairs while still giving poor class-specific refusal judgments."
     )
     rows = [[DISPLAY[k], pc(v["sst_mean"]), pc(v["equal_budget_sst"]), f'{v["matched"]}/3', f'{v["max_development_loss_gap"]:.3f}',

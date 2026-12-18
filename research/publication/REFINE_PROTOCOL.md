@@ -1,0 +1,5 @@
+# Adaptive follow-up on the primary panel
+
+This is a post hoc test of bound tightness. Freeze the primary table. After inspecting the replay, select only unresolved prompt, seed and arm combinations. There are 104 without a change in the six-point rectangle probes and four without a wide-family violation from the three rank-one probes or the rectangle probes. The two lists may overlap. Reproduce all ten fitted tensor digests and link to the original winner and prefix.
+
+For each scale subinterval and each endpoint of the second update, move the readout reference to the constant term of the local Taylor expansion and rescan all 151,935 rival directions. Retain signed directions for the closest 32 there. Bound only the remaining coefficients and remainder against that clearance. Keep the original winner fixed, including when it loses. Permit seven subdivision levels. For each unresolved case probe all 129 dyadic grid points with the fitted second update absent and present, and test the QR rank-one violation for wide cases. Keep all disagreements. This sequential refinement is a separate result, with no change to the original paired inference.

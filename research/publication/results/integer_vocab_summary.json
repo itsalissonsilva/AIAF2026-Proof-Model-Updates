@@ -1,0 +1,14 @@
+{
+  "totals": {
+    "plain_standard": 80,
+    "template_standard": 120,
+    "template_long": 114,
+    "content_standard": 92,
+    "content_long": 78,
+    "random_standard": 89,
+    "random_long": 67,
+    "plain_long": 43
+  },
+  "disagreements": 0,
+  "checked": 683
+}

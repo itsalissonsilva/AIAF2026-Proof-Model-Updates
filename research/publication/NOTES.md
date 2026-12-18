@@ -1,5 +1,38 @@
 # Publication-phase research log · 2026-12-14
 
+## Two-site Qwen study · 15 December 2026
+
+Two independently scaled updates now span Qwen's final attention block. The primary study covers 4,962/5,120 cases numerically across 512 unformatted prefixes with 289 different winners. A separate refinement raises the square count to 5,050/5,120. The earlier large template effect on binary prompts remains uncertain on natural continuations at comparable sentiment accuracy.
+
+[Results and remaining gaps](MULTILAYER.md) · [Protocols](MULTILAYER_PROTOCOL.md) · [Reproduction](REPRODUCE_JOINT.md) · [Manuscript](paper/manuscript.pdf)
+
+The [job ledger](results/joint_runs.json) records seven prepaid A10G jobs. The balance changed from $1.98416942 to $1.30082242, a decrease of $0.68334700. Some jobs overlapped. We retained the failed four-way transfer, then used a separately specified binary task on disjoint articles. [Four-way design](NEWS_PROTOCOL.md) · [Two-way change](TOPIC_PROTOCOL.md) · [Refinement decision](REFINE_PROTOCOL.md)
+
+The follow-up selected the 104 unresolved square cases and four unresolved wider cases, with one case in both groups. It recomputed all rival distances at each local polynomial centre, allowed seven bisections and checked 129 first-site scales at both second-site endpoints. It added 88 positive square results and found 0 additional changes, leaving 16 unresolved. For the wider family it added 3 positives and 0 violations, leaving 1 unresolved. The resulting cumulative numerical counts are 5,050/5,120 for the square and 2,214/5,120 for the wider family.
+
+## Follow-up · 15 December 2026
+
+The latest experiments extend the final-layer Qwen check to every vocabulary row and put both methods on the same effective update budget. They also test a continuous update through one active Gemma attention block. [Findings and interpretation](FINDINGS.md) · [Reproduction](REPRODUCE_FOLLOWUP.md) · [Updated manuscript](paper/manuscript.pdf)
+
+The five-seed Qwen study revealed strong selection sensitivity. We designed the second comparison after seeing that reversal, kept the adaptation training set and fitting basis, and changed seeds, anchor IDs and review splits. Integer recomputation agreed with both numerical screens. Lean accepted 1,527 positive radius comparisons over the two panels. Empty, duplicate, out-of-range and tied cases were rejected.
+
+The local Gemma float32 load exhausted memory. An isolated CPU job reconstructed the recorded readouts from the tied weights and saved token IDs. Subdivision recovered all twelve earlier one-block cases. We then trained at the changed site and ran a matched-depth first-order control. With the same maximum of six bisection levels, the first-order bound covered 0/138 (0, 0 and 0 by seed) in 30 seconds. The two runs reproduced the same adapter hashes and endpoint margins. The active-block estimates assume real arithmetic and omit execution rounding. The response audit used PKU-SafeRLHF labels because WildGuardTest access returned 403.
+
+Prepaid balance before this follow-up was $2.71435042. After all eight jobs terminated it was $1.98416942. The decrease was $0.73018100. Overlapping jobs prevent allocating the observed balance changes individually. Times below are script wall seconds, excluding provisioning and installation. The two CPU control runs report training plus propagation. [Provider pricing](https://huggingface.co/docs/hub/jobs-pricing)
+
+| Experiment | Job ID | Hardware | Seconds |
+|---|---|---|---:|
+| qwen_followup | 6b20a476cc12545d656bccdf | A10G-small | 100.3 |
+| responses | 6b20a5ebcc12545d656bcf26 | A10G-small | 1478.7 |
+| replicate | 6b20a64ecc12545d656bcfac | A10G-small | 173.7 |
+| block_cloud | 6b20a73acc12545d656bd0ee | CPU Upgrade | 16.1 |
+| integer_vocab | 6b20a78383f78225c4a81093 | A10G-small | 144.4 |
+| trained_block | 6b20a888cc12545d656bd305 | CPU Upgrade | 965.7 |
+| integer_rows | 6b20a92acc12545d656bd3e9 | A10G-small | 250.7 |
+| trained_block_linear | 6b20b3a5cc12545d656be1a9 | CPU Upgrade | 319.4 |
+
+## Earlier phase · 14 December 2026
+
 ## Fixed-trace proof followed by real adaptation
 
 The original proof only propagated scalar budgets in small residual networks. We moved to the last MLP down projection in pretrained Gemma-3-270M-IT. This scope preserves the full upstream computation by construction and leaves a tractable downstream calculation involving a residual and two RMS normalizations. The mathematical development produced a fixed-update exact test and a family alternative for all output factors in a Frobenius ball with a fixed input factor.
@@ -49,4 +82,4 @@ The live balance difference includes setup time billed by the provider. The Gemm
 3. Expand calibrated response-level behavior to disjoint sources including WildGuardTest and multi-turn contexts. A fixed-pair certificate should be paired with evaluation of complete generated responses.
 4. Verify construction of numerical obligations and immutable deployment identity beyond the authenticated suffix parameters and trace hashes.
 
-The research worktree keeps the baseline history and the new manuscript, logs and artifacts. The present changes are uncommitted.
+The research worktree keeps the baseline history and the new manuscript, logs and artifacts.

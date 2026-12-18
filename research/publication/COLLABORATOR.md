@@ -1,4 +1,24 @@
-# Publication-phase collaborator brief · December 2026
+# Collaborator brief · 15 December 2026
+
+## Two-site Qwen study · 15 December 2026
+
+Two independently scaled updates now span Qwen's final attention block. The primary study covers 4,962/5,120 cases numerically across 512 unformatted prefixes with 289 different winners. A separate refinement raises the square count to 5,050/5,120. The earlier large template effect on binary prompts remains uncertain on natural continuations at comparable sentiment accuracy.
+
+[Results and remaining gaps](MULTILAYER.md) · [Protocols](MULTILAYER_PROTOCOL.md) · [Reproduction](REPRODUCE_JOINT.md) · [Manuscript](paper/manuscript.pdf)
+
+The six-point probes and an independent rank-one search distinguish failures of the bounds from actual decision changes. All 12,800 endpoint winners in the three main panels agreed with full-model replay. The Lean checker verifies positive interval covers under supplied numerical bounds. The priorities for collaboration are a verified producer and an independent replication with first-site magnitudes and adaptation matched. The binary news experiment gave a much larger coverage difference, with important differences in task performance and update size. The four-way experiment failed to learn.
+
+## Earlier single-site and behavior evidence
+
+On Qwen3-1.7B, we trained two adapters per seed with or without projection away from dominant chat-template activations. We then allowed any matrix in each adapter's input row space up to a common Frobenius budget. An integer check established preservation of the original winner over 151,936 vocabulary rows at 385/400 standard and 384/400 longer prompt–seed cases under template protection. Plain LoRA covered 72/400 and 3/400. The 80 requests recur across five paired seeds. Held-out label-code accuracy was 75.4% and 75.3%, respectively. Both fitted adapters preserved every anchor winner. The contrast concerns families of updates.
+
+A separate Gemma study followed a continuous update through the final attention block. At the penultimate projection, three freshly trained adapters preserved 133 of 138 originally positive pairs at full scale. Adaptive cubic enclosures covered 120 over the scaling segment. These deeper bounds use floating-point estimates. The Qwen Lean checker verifies the radius comparison assuming the numerical producer supplied the correct rival inequalities.
+
+The original next-token benchmark elicited only two distinct winners. The longer response study found no persuasive difference in behavior, with 56/264 harmful-request responses truncated. The new continuation panels address decision diversity. Independent interval verification and blinded grading of complete responses remain open.
+
+[Findings and evidence](FINDINGS.md) · [Manuscript](paper/manuscript.pdf) · [Study design](FOLLOWUP.md) · [Reproduction](REPRODUCE_FOLLOWUP.md)
+
+## Earlier suffix study
 
 **Result.** On trained Gemma-3-270M-IT adapters, the exact suffix checker certified 964 of 966 originally positive next-token pairs. At the fitted output-factor radius it certified 361 cases for entire update families with the input factor fixed. The factor-action bound alone covered 360. A global family bound covered zero. The fixed case is an exact direct reference calculation. The main empirical improvement is coverage of update families through the low-rank factor action.
 

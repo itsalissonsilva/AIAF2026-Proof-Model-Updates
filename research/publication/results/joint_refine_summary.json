@@ -1,0 +1,42 @@
+{
+  "run": {
+    "elapsed": 182.21159378800076,
+    "gpu": "NVIDIA A10G",
+    "peak": 12893644288
+  },
+  "rectangle": {
+    "new": 88,
+    "new_violations": 0,
+    "open": 16,
+    "cumulative": 5050,
+    "changed": [],
+    "remaining": [
+      "wiki/1613/template/25",
+      "wiki/1613/template/41",
+      "wiki/1613/template/211",
+      "wiki/1721/template/25",
+      "wiki/1721/template/173",
+      "wiki/1721/template/211",
+      "wiki/1877/plain/215",
+      "wiki/1877/template/25",
+      "wiki/1877/template/211",
+      "wiki/1999/plain/25",
+      "wiki/1999/plain/211",
+      "wiki/2081/plain/25",
+      "wiki/2081/plain/211",
+      "lambada/1721/template/81",
+      "lambada/1999/plain/86",
+      "lambada/2081/plain/87"
+    ]
+  },
+  "wide": {
+    "new": 3,
+    "new_violations": 0,
+    "open": 1,
+    "cumulative": 2214,
+    "changed": [],
+    "remaining": [
+      "wiki/1999/plain/233"
+    ]
+  }
+}

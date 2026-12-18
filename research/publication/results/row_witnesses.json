@@ -1,0 +1,5910 @@
+[
+  {
+    "id": "rows/plain/1103/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124635175484969,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/plain/1103/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124760194129841,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/plain/1103/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 129979959332470,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/plain/1103/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 127369835110807,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/plain/1103/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 128237982576014,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/plain/1103/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 129877663016936,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/plain/1103/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 131100200527130,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/plain/1103/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 130323177900659,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/plain/1103/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 128102440706365,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/plain/1103/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 130417366914958,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/plain/1103/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 129026969220010,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/plain/1103/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 130069642456417,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/plain/1103/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 120779523077004,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/plain/1103/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 125678942718737,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/plain/1103/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 130655882005854,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/plain/1103/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124998963080869,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/plain/1103/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 112125145347184,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1103/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1526508902624,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/template/1103/1",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2668312702215,
+    "clearance": 96740169163541
+  },
+  {
+    "id": "rows/template/1103/2",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2297532872281,
+    "clearance": 64643321036005
+  },
+  {
+    "id": "rows/template/1103/3",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1701150366718,
+    "clearance": 102930357755112
+  },
+  {
+    "id": "rows/template/1103/4",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 706135998026,
+    "clearance": 37597558924763
+  },
+  {
+    "id": "rows/template/1103/5",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1154854275466,
+    "clearance": 121320493622478
+  },
+  {
+    "id": "rows/template/1103/6",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2420448247540,
+    "clearance": 12262836983801
+  },
+  {
+    "id": "rows/template/1103/7",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2123908206871,
+    "clearance": 86281152937753
+  },
+  {
+    "id": "rows/template/1103/8",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2891818301794,
+    "clearance": 78808886752825
+  },
+  {
+    "id": "rows/template/1103/9",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1866123633527,
+    "clearance": 65035469124143
+  },
+  {
+    "id": "rows/template/1103/10",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1433385657422,
+    "clearance": 86006063825545
+  },
+  {
+    "id": "rows/template/1103/11",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2550222747478,
+    "clearance": 115178758006656
+  },
+  {
+    "id": "rows/template/1103/12",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2039629959624,
+    "clearance": 54703785177761
+  },
+  {
+    "id": "rows/template/1103/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2146582682510,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/template/1103/14",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2599834925138,
+    "clearance": 74087288575091
+  },
+  {
+    "id": "rows/template/1103/15",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1451524938969,
+    "clearance": 91018496866397
+  },
+  {
+    "id": "rows/template/1103/16",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3950985843108,
+    "clearance": 58318955082697
+  },
+  {
+    "id": "rows/template/1103/17",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1540846882509,
+    "clearance": 100195181718925
+  },
+  {
+    "id": "rows/template/1103/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1053115407130,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/template/1103/19",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1438159214417,
+    "clearance": 2658588258148
+  },
+  {
+    "id": "rows/template/1103/20",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3627190103619,
+    "clearance": 55104361389916
+  },
+  {
+    "id": "rows/template/1103/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1913870343013,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/template/1103/22",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1107383453145,
+    "clearance": 98734524428481
+  },
+  {
+    "id": "rows/template/1103/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1213948811604,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/template/1103/24",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2057542503836,
+    "clearance": 78095201122837
+  },
+  {
+    "id": "rows/template/1103/25",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 953819588067,
+    "clearance": 47880396286326
+  },
+  {
+    "id": "rows/template/1103/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1757546964456,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/template/1103/27",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2629392759447,
+    "clearance": 124358160858811
+  },
+  {
+    "id": "rows/template/1103/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2235749886203,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/template/1103/29",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1112123321729,
+    "clearance": 22440338338460
+  },
+  {
+    "id": "rows/template/1103/30",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2143690981567,
+    "clearance": 109447883375637
+  },
+  {
+    "id": "rows/template/1103/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3854265754422,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/template/1103/32",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2374584215887,
+    "clearance": 15978804245298
+  },
+  {
+    "id": "rows/template/1103/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1482690851768,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/template/1103/34",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1483096069151,
+    "clearance": 110880663518840
+  },
+  {
+    "id": "rows/template/1103/35",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 625272977302,
+    "clearance": 2784462150294
+  },
+  {
+    "id": "rows/template/1103/36",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1757857960671,
+    "clearance": 5171554315517
+  },
+  {
+    "id": "rows/template/1103/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1220555387129,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/template/1103/38",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 673506798683,
+    "clearance": 42090577481131
+  },
+  {
+    "id": "rows/template/1103/39",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1679628583867,
+    "clearance": 4824841964504
+  },
+  {
+    "id": "rows/template/1103/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1062151883102,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/template/1103/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 852631697452,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/template/1103/42",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1947646537362,
+    "clearance": 2616753902156
+  },
+  {
+    "id": "rows/template/1103/43",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2152380203368,
+    "clearance": 73618846403184
+  },
+  {
+    "id": "rows/template/1103/44",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2105112699324,
+    "clearance": 30997163907549
+  },
+  {
+    "id": "rows/template/1103/45",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2568391846777,
+    "clearance": 84345559509596
+  },
+  {
+    "id": "rows/template/1103/46",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1180461991763,
+    "clearance": 107128942624052
+  },
+  {
+    "id": "rows/template/1103/47",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1032646641797,
+    "clearance": 67959074167188
+  },
+  {
+    "id": "rows/template/1103/48",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1837501222460,
+    "clearance": 3635932867725
+  },
+  {
+    "id": "rows/template/1103/49",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3114929862274,
+    "clearance": 49983022214893
+  },
+  {
+    "id": "rows/template/1103/50",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2740723273482,
+    "clearance": 36564477821346
+  },
+  {
+    "id": "rows/template/1103/51",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2096319611289,
+    "clearance": 17170647912274
+  },
+  {
+    "id": "rows/template/1103/52",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1720537807632,
+    "clearance": 14315926693382
+  },
+  {
+    "id": "rows/template/1103/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2119706969628,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/template/1103/54",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1360590598144,
+    "clearance": 15444066322381
+  },
+  {
+    "id": "rows/template/1103/56",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3055966470308,
+    "clearance": 111247316786890
+  },
+  {
+    "id": "rows/template/1103/57",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1506090736469,
+    "clearance": 65384070412645
+  },
+  {
+    "id": "rows/template/1103/58",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1018025770708,
+    "clearance": 12254174579578
+  },
+  {
+    "id": "rows/template/1103/59",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 867158337008,
+    "clearance": 100727564969102
+  },
+  {
+    "id": "rows/template/1103/60",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1573293934665,
+    "clearance": 28994178792618
+  },
+  {
+    "id": "rows/template/1103/61",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2635090321855,
+    "clearance": 100621990781358
+  },
+  {
+    "id": "rows/template/1103/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2760861416056,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/template/1103/63",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2008759504733,
+    "clearance": 49308546222841
+  },
+  {
+    "id": "rows/template/1103/64",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2526104087036,
+    "clearance": 28045399767225
+  },
+  {
+    "id": "rows/template/1103/65",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1893901843125,
+    "clearance": 48738100089821
+  },
+  {
+    "id": "rows/template/1103/66",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2212787501699,
+    "clearance": 31550922560734
+  },
+  {
+    "id": "rows/template/1103/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1871410022747,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/template/1103/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 772916163567,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/template/1103/69",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1509869430551,
+    "clearance": 65283761072157
+  },
+  {
+    "id": "rows/template/1103/70",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 870546788817,
+    "clearance": 56320860479111
+  },
+  {
+    "id": "rows/template/1103/71",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3106579841675,
+    "clearance": 18569829774660
+  },
+  {
+    "id": "rows/template/1103/72",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2348842676051,
+    "clearance": 60556417967032
+  },
+  {
+    "id": "rows/template/1103/73",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2877622008233,
+    "clearance": 94060378549677
+  },
+  {
+    "id": "rows/template/1103/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 594849529631,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/template/1103/75",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1998711097405,
+    "clearance": 47017456474963
+  },
+  {
+    "id": "rows/template/1103/76",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1946020466305,
+    "clearance": 56450496516720
+  },
+  {
+    "id": "rows/template/1103/77",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1647075683966,
+    "clearance": 59343332757040
+  },
+  {
+    "id": "rows/template/1103/78",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1997695231969,
+    "clearance": 106540247279256
+  },
+  {
+    "id": "rows/template/1103/79",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2481460341203,
+    "clearance": 75809349556243
+  },
+  {
+    "id": "rows/template/1103/80",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3197798952428,
+    "clearance": 34312033083291
+  },
+  {
+    "id": "rows/template/1103/81",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4979241071661,
+    "clearance": 18859676111742
+  },
+  {
+    "id": "rows/template/1103/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4143466434372,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1103/83",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2704570346468,
+    "clearance": 28061027697942
+  },
+  {
+    "id": "rows/template/1103/84",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2946962351570,
+    "clearance": 50760926319621
+  },
+  {
+    "id": "rows/template/1103/85",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3020492395335,
+    "clearance": 15730239378110
+  },
+  {
+    "id": "rows/template/1103/86",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3691325343928,
+    "clearance": 16373660539152
+  },
+  {
+    "id": "rows/template/1103/87",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3898489375573,
+    "clearance": 7067745996022
+  },
+  {
+    "id": "rows/template/1103/88",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3136334467969,
+    "clearance": 31191118743854
+  },
+  {
+    "id": "rows/template/1103/89",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2986710357257,
+    "clearance": 33688757618823
+  },
+  {
+    "id": "rows/template/1103/90",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2805354255082,
+    "clearance": 6192395950718
+  },
+  {
+    "id": "rows/template/1103/91",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3205433186794,
+    "clearance": 42107605690859
+  },
+  {
+    "id": "rows/template/1103/92",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2178564767977,
+    "clearance": 37234885022899
+  },
+  {
+    "id": "rows/template/1103/93",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3717523230187,
+    "clearance": 29701246737251
+  },
+  {
+    "id": "rows/template/1103/94",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2309643162120,
+    "clearance": 46122967687685
+  },
+  {
+    "id": "rows/template/1103/95",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3507914785113,
+    "clearance": 9024579255343
+  },
+  {
+    "id": "rows/template/1103/96",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4724510723612,
+    "clearance": 57209821611776
+  },
+  {
+    "id": "rows/template/1103/97",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2890319496798,
+    "clearance": 42023170738719
+  },
+  {
+    "id": "rows/template/1103/98",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3508975521677,
+    "clearance": 23017589512955
+  },
+  {
+    "id": "rows/template/1103/99",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1807765281688,
+    "clearance": 58617358413404
+  },
+  {
+    "id": "rows/template/1103/100",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4588897826096,
+    "clearance": 6596687270710
+  },
+  {
+    "id": "rows/template/1103/101",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2080095841672,
+    "clearance": 15963544685871
+  },
+  {
+    "id": "rows/template/1103/102",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3107277251377,
+    "clearance": 40867729633459
+  },
+  {
+    "id": "rows/template/1103/103",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3314385113548,
+    "clearance": 60854704537750
+  },
+  {
+    "id": "rows/template/1103/104",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3736579464337,
+    "clearance": 12397696935011
+  },
+  {
+    "id": "rows/template/1103/105",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2594219348217,
+    "clearance": 66311783291739
+  },
+  {
+    "id": "rows/template/1103/106",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2037569948481,
+    "clearance": 79388854480548
+  },
+  {
+    "id": "rows/template/1103/108",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4018515748491,
+    "clearance": 32750502446940
+  },
+  {
+    "id": "rows/template/1103/109",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3022868272226,
+    "clearance": 55964291004378
+  },
+  {
+    "id": "rows/template/1103/110",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2486219922288,
+    "clearance": 26488283198123
+  },
+  {
+    "id": "rows/template/1103/111",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2724195445848,
+    "clearance": 7963164761184
+  },
+  {
+    "id": "rows/template/1103/112",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1807536767217,
+    "clearance": 87137888095344
+  },
+  {
+    "id": "rows/template/1103/113",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2296795739471,
+    "clearance": 71549196698874
+  },
+  {
+    "id": "rows/template/1103/114",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2932234345059,
+    "clearance": 50017389756832
+  },
+  {
+    "id": "rows/template/1103/115",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3597548587934,
+    "clearance": 102914761257813
+  },
+  {
+    "id": "rows/template/1103/116",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3118470262257,
+    "clearance": 92680413546733
+  },
+  {
+    "id": "rows/template/1103/117",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2422348798921,
+    "clearance": 65466394025566
+  },
+  {
+    "id": "rows/template/1103/118",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2299548928919,
+    "clearance": 104856819053596
+  },
+  {
+    "id": "rows/template/1103/119",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1864462979189,
+    "clearance": 65658268837537
+  },
+  {
+    "id": "rows/template/1103/120",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2280669863901,
+    "clearance": 83732051809669
+  },
+  {
+    "id": "rows/template/1103/121",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2529834553318,
+    "clearance": 28702480597973
+  },
+  {
+    "id": "rows/template/1103/122",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3302263523667,
+    "clearance": 14520120117813
+  },
+  {
+    "id": "rows/template/1103/123",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2642906858971,
+    "clearance": 46759326322392
+  },
+  {
+    "id": "rows/template/1103/124",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2704641705948,
+    "clearance": 72424137215011
+  },
+  {
+    "id": "rows/template/1103/125",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2571633869697,
+    "clearance": 18316310728621
+  },
+  {
+    "id": "rows/template/1103/126",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2048401125413,
+    "clearance": 47548288851706
+  },
+  {
+    "id": "rows/template/1103/127",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3177954057712,
+    "clearance": 64728343756306
+  },
+  {
+    "id": "rows/template/1103/128",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2406186231056,
+    "clearance": 88254056637351
+  },
+  {
+    "id": "rows/template/1103/129",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1534210502049,
+    "clearance": 66579879036571
+  },
+  {
+    "id": "rows/template/1103/130",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2939153821506,
+    "clearance": 31746727968139
+  },
+  {
+    "id": "rows/template/1103/131",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2912425576767,
+    "clearance": 39319102859220
+  },
+  {
+    "id": "rows/template/1103/132",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2724182126057,
+    "clearance": 21910224909480
+  },
+  {
+    "id": "rows/template/1103/133",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1899147829544,
+    "clearance": 72396209186880
+  },
+  {
+    "id": "rows/template/1103/134",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3413821225704,
+    "clearance": 37591229291024
+  },
+  {
+    "id": "rows/template/1103/135",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2987405702406,
+    "clearance": 48331231245098
+  },
+  {
+    "id": "rows/template/1103/136",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3202114915654,
+    "clearance": 42374761535453
+  },
+  {
+    "id": "rows/template/1103/137",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2951931724473,
+    "clearance": 58616485238403
+  },
+  {
+    "id": "rows/template/1103/138",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2269673787396,
+    "clearance": 73473708265775
+  },
+  {
+    "id": "rows/template/1103/139",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2544257478319,
+    "clearance": 52531852423917
+  },
+  {
+    "id": "rows/template/1103/140",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2662316829351,
+    "clearance": 60972207427787
+  },
+  {
+    "id": "rows/template/1103/142",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2074126408413,
+    "clearance": 32714639443536
+  },
+  {
+    "id": "rows/template/1103/143",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4377625963934,
+    "clearance": 70414344446619
+  },
+  {
+    "id": "rows/template/1103/144",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1975428212269,
+    "clearance": 68939486329309
+  },
+  {
+    "id": "rows/template/1103/145",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3113544419461,
+    "clearance": 18625812939824
+  },
+  {
+    "id": "rows/template/1103/146",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4240072520516,
+    "clearance": 72928490465700
+  },
+  {
+    "id": "rows/template/1103/147",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3105508235912,
+    "clearance": 36550125031937
+  },
+  {
+    "id": "rows/template/1103/148",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3012387223549,
+    "clearance": 23923080603211
+  },
+  {
+    "id": "rows/template/1103/149",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3476131241099,
+    "clearance": 43012210687457
+  },
+  {
+    "id": "rows/template/1103/150",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2717516069134,
+    "clearance": 98743517960339
+  },
+  {
+    "id": "rows/template/1103/151",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3727067618057,
+    "clearance": 24605234813690
+  },
+  {
+    "id": "rows/template/1103/152",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2638111893581,
+    "clearance": 24523110137197
+  },
+  {
+    "id": "rows/template/1103/153",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4012521127191,
+    "clearance": 17958966081865
+  },
+  {
+    "id": "rows/template/1103/154",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1839300798300,
+    "clearance": 80259302004743
+  },
+  {
+    "id": "rows/template/1103/155",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3341215106876,
+    "clearance": 17554822638214
+  },
+  {
+    "id": "rows/template/1103/156",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3806483864861,
+    "clearance": 29483753716430
+  },
+  {
+    "id": "rows/template/1103/157",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2386775105269,
+    "clearance": 34759730031205
+  },
+  {
+    "id": "rows/template/1103/158",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4001497286538,
+    "clearance": 11728272014354
+  },
+  {
+    "id": "rows/template/1103/159",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3103322945238,
+    "clearance": 11758139067377
+  },
+  {
+    "id": "rows/plain/1193/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 123888140934972,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/plain/1193/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 117529405224946,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/plain/1193/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 120725781514717,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/plain/1193/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 123830127096137,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/plain/1193/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 120804415579656,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/plain/1193/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124270879451319,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/plain/1193/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 125817747711399,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/plain/1193/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 126121715799535,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/plain/1193/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 122011524046247,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/plain/1193/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 123942954569072,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/plain/1193/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 130994448727892,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/plain/1193/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124923026234949,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/plain/1193/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 130493016677805,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/plain/1193/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119273642999796,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/plain/1193/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 122707571023889,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/plain/1193/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 126537164170099,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/plain/1193/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 123721034475589,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/template/1193/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3935167599440,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/template/1193/1",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5690578346489,
+    "clearance": 96740169163541
+  },
+  {
+    "id": "rows/template/1193/2",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2288234524763,
+    "clearance": 64643321036005
+  },
+  {
+    "id": "rows/template/1193/3",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2136775689385,
+    "clearance": 102930357755112
+  },
+  {
+    "id": "rows/template/1193/4",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4613415396801,
+    "clearance": 37597558924763
+  },
+  {
+    "id": "rows/template/1193/5",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4003808425231,
+    "clearance": 121320493622478
+  },
+  {
+    "id": "rows/template/1193/6",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5797207303586,
+    "clearance": 12262836983801
+  },
+  {
+    "id": "rows/template/1193/7",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 974935730093,
+    "clearance": 86281152937753
+  },
+  {
+    "id": "rows/template/1193/8",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5941142081472,
+    "clearance": 78808886752825
+  },
+  {
+    "id": "rows/template/1193/9",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2824318670504,
+    "clearance": 65035469124143
+  },
+  {
+    "id": "rows/template/1193/10",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3188748711968,
+    "clearance": 86006063825545
+  },
+  {
+    "id": "rows/template/1193/11",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2149288016943,
+    "clearance": 115178758006656
+  },
+  {
+    "id": "rows/template/1193/12",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3181161667300,
+    "clearance": 54703785177761
+  },
+  {
+    "id": "rows/template/1193/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5882949312028,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/template/1193/14",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2880972064485,
+    "clearance": 74087288575091
+  },
+  {
+    "id": "rows/template/1193/15",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3961460901718,
+    "clearance": 91018496866397
+  },
+  {
+    "id": "rows/template/1193/16",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7301913678393,
+    "clearance": 58318955082697
+  },
+  {
+    "id": "rows/template/1193/17",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5650140336723,
+    "clearance": 100195181718925
+  },
+  {
+    "id": "rows/template/1193/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2891605550451,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/template/1193/19",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1811405418357,
+    "clearance": 2658588258148
+  },
+  {
+    "id": "rows/template/1193/20",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5239397937171,
+    "clearance": 55104361389916
+  },
+  {
+    "id": "rows/template/1193/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5998773037559,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/template/1193/22",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3151446417604,
+    "clearance": 98734524428481
+  },
+  {
+    "id": "rows/template/1193/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3418926276284,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/template/1193/24",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4637287819470,
+    "clearance": 78095201122837
+  },
+  {
+    "id": "rows/template/1193/25",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 943488476431,
+    "clearance": 47880396286326
+  },
+  {
+    "id": "rows/template/1193/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1717574989140,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/template/1193/27",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5948057421499,
+    "clearance": 124358160858811
+  },
+  {
+    "id": "rows/template/1193/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4147613240102,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/template/1193/29",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5330310160258,
+    "clearance": 22440338338460
+  },
+  {
+    "id": "rows/template/1193/30",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2149997082720,
+    "clearance": 109447883375637
+  },
+  {
+    "id": "rows/template/1193/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5377487924255,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/template/1193/32",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6125290351196,
+    "clearance": 15978804245298
+  },
+  {
+    "id": "rows/template/1193/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3021037162136,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/template/1193/34",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1975315824407,
+    "clearance": 110880663518840
+  },
+  {
+    "id": "rows/template/1193/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3219828179500,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/template/1193/38",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1615881896297,
+    "clearance": 42090577481131
+  },
+  {
+    "id": "rows/template/1193/39",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1914457277807,
+    "clearance": 4824841964504
+  },
+  {
+    "id": "rows/template/1193/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7304074285171,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/template/1193/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2511866625558,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/template/1193/43",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7093182918757,
+    "clearance": 73618846403184
+  },
+  {
+    "id": "rows/template/1193/44",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4723374385069,
+    "clearance": 30997163907549
+  },
+  {
+    "id": "rows/template/1193/45",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7095923141396,
+    "clearance": 84345559509596
+  },
+  {
+    "id": "rows/template/1193/46",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4630482172159,
+    "clearance": 107128942624052
+  },
+  {
+    "id": "rows/template/1193/47",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4372511097296,
+    "clearance": 67959074167188
+  },
+  {
+    "id": "rows/template/1193/48",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2917924104947,
+    "clearance": 3635932867725
+  },
+  {
+    "id": "rows/template/1193/49",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3970820533791,
+    "clearance": 49983022214893
+  },
+  {
+    "id": "rows/template/1193/50",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6259787728126,
+    "clearance": 36564477821346
+  },
+  {
+    "id": "rows/template/1193/51",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4865177994277,
+    "clearance": 17170647912274
+  },
+  {
+    "id": "rows/template/1193/52",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3509760515009,
+    "clearance": 14315926693382
+  },
+  {
+    "id": "rows/template/1193/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4994863166210,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/template/1193/54",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5956901329935,
+    "clearance": 15444066322381
+  },
+  {
+    "id": "rows/template/1193/56",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1732646661473,
+    "clearance": 111247316786890
+  },
+  {
+    "id": "rows/template/1193/57",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3036874376339,
+    "clearance": 65384070412645
+  },
+  {
+    "id": "rows/template/1193/58",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7068048653065,
+    "clearance": 12254174579578
+  },
+  {
+    "id": "rows/template/1193/59",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1666815529544,
+    "clearance": 100727564969102
+  },
+  {
+    "id": "rows/template/1193/60",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3122274916499,
+    "clearance": 28994178792618
+  },
+  {
+    "id": "rows/template/1193/61",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7404406806349,
+    "clearance": 100621990781358
+  },
+  {
+    "id": "rows/template/1193/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2356129304026,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/template/1193/63",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6490430540013,
+    "clearance": 49308546222841
+  },
+  {
+    "id": "rows/template/1193/64",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4893312466987,
+    "clearance": 28045399767225
+  },
+  {
+    "id": "rows/template/1193/65",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6548323779150,
+    "clearance": 48738100089821
+  },
+  {
+    "id": "rows/template/1193/66",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5831906086032,
+    "clearance": 31550922560734
+  },
+  {
+    "id": "rows/template/1193/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2031824836483,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/template/1193/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1723260607728,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/template/1193/69",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2516761546954,
+    "clearance": 65283761072157
+  },
+  {
+    "id": "rows/template/1193/70",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3829884035568,
+    "clearance": 56320860479111
+  },
+  {
+    "id": "rows/template/1193/71",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 8067883630726,
+    "clearance": 18569829774660
+  },
+  {
+    "id": "rows/template/1193/72",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5401096978105,
+    "clearance": 60556417967032
+  },
+  {
+    "id": "rows/template/1193/73",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 8699037528149,
+    "clearance": 94060378549677
+  },
+  {
+    "id": "rows/template/1193/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2746660296398,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/template/1193/75",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4530472427940,
+    "clearance": 47017456474963
+  },
+  {
+    "id": "rows/template/1193/76",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2983570908740,
+    "clearance": 56450496516720
+  },
+  {
+    "id": "rows/template/1193/77",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4579124040793,
+    "clearance": 59343332757040
+  },
+  {
+    "id": "rows/template/1193/78",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2587701592766,
+    "clearance": 106540247279256
+  },
+  {
+    "id": "rows/template/1193/79",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4146948422125,
+    "clearance": 75809349556243
+  },
+  {
+    "id": "rows/template/1193/80",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 10691666137343,
+    "clearance": 34312033083291
+  },
+  {
+    "id": "rows/template/1193/81",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12635037574972,
+    "clearance": 18859676111742
+  },
+  {
+    "id": "rows/template/1193/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13196338046814,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1193/83",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 8469004386515,
+    "clearance": 28061027697942
+  },
+  {
+    "id": "rows/template/1193/84",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11161341876592,
+    "clearance": 50760926319621
+  },
+  {
+    "id": "rows/template/1193/85",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9062647186821,
+    "clearance": 15730239378110
+  },
+  {
+    "id": "rows/template/1193/86",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11830086029254,
+    "clearance": 16373660539152
+  },
+  {
+    "id": "rows/template/1193/88",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9861250373368,
+    "clearance": 31191118743854
+  },
+  {
+    "id": "rows/template/1193/89",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10484442971880,
+    "clearance": 33688757618823
+  },
+  {
+    "id": "rows/template/1193/91",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13561814357821,
+    "clearance": 42107605690859
+  },
+  {
+    "id": "rows/template/1193/92",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10738469680383,
+    "clearance": 37234885022899
+  },
+  {
+    "id": "rows/template/1193/93",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 11005850555725,
+    "clearance": 29701246737251
+  },
+  {
+    "id": "rows/template/1193/94",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13406835421208,
+    "clearance": 46122967687685
+  },
+  {
+    "id": "rows/template/1193/96",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 18026868650356,
+    "clearance": 57209821611776
+  },
+  {
+    "id": "rows/template/1193/97",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 11089546349493,
+    "clearance": 42023170738719
+  },
+  {
+    "id": "rows/template/1193/98",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 10062804073348,
+    "clearance": 23017589512955
+  },
+  {
+    "id": "rows/template/1193/99",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10279052499777,
+    "clearance": 58617358413404
+  },
+  {
+    "id": "rows/template/1193/101",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6457375657317,
+    "clearance": 15963544685871
+  },
+  {
+    "id": "rows/template/1193/102",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7934289313015,
+    "clearance": 40867729633459
+  },
+  {
+    "id": "rows/template/1193/103",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9795047799932,
+    "clearance": 60854704537750
+  },
+  {
+    "id": "rows/template/1193/104",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12082520562893,
+    "clearance": 12397696935011
+  },
+  {
+    "id": "rows/template/1193/105",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8180691728867,
+    "clearance": 66311783291739
+  },
+  {
+    "id": "rows/template/1193/106",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 8208800141678,
+    "clearance": 79388854480548
+  },
+  {
+    "id": "rows/template/1193/108",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 10704647609205,
+    "clearance": 32750502446940
+  },
+  {
+    "id": "rows/template/1193/109",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13032950532832,
+    "clearance": 55964291004378
+  },
+  {
+    "id": "rows/template/1193/110",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7964990187124,
+    "clearance": 26488283198123
+  },
+  {
+    "id": "rows/template/1193/111",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5804564664271,
+    "clearance": 7963164761184
+  },
+  {
+    "id": "rows/template/1193/112",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11406271739930,
+    "clearance": 87137888095344
+  },
+  {
+    "id": "rows/template/1193/113",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7051163018337,
+    "clearance": 71549196698874
+  },
+  {
+    "id": "rows/template/1193/114",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5196197516490,
+    "clearance": 50017389756832
+  },
+  {
+    "id": "rows/template/1193/115",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13536158310607,
+    "clearance": 102914761257813
+  },
+  {
+    "id": "rows/template/1193/116",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12990805019878,
+    "clearance": 92680413546733
+  },
+  {
+    "id": "rows/template/1193/117",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9058680885900,
+    "clearance": 65466394025566
+  },
+  {
+    "id": "rows/template/1193/118",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8113827645040,
+    "clearance": 104856819053596
+  },
+  {
+    "id": "rows/template/1193/119",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9805207757111,
+    "clearance": 65658268837537
+  },
+  {
+    "id": "rows/template/1193/120",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7012905985310,
+    "clearance": 83732051809669
+  },
+  {
+    "id": "rows/template/1193/121",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 11035988717599,
+    "clearance": 28702480597973
+  },
+  {
+    "id": "rows/template/1193/122",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13783210078088,
+    "clearance": 14520120117813
+  },
+  {
+    "id": "rows/template/1193/123",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11819401321022,
+    "clearance": 46759326322392
+  },
+  {
+    "id": "rows/template/1193/124",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10512538180904,
+    "clearance": 72424137215011
+  },
+  {
+    "id": "rows/template/1193/125",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 8029102990960,
+    "clearance": 18316310728621
+  },
+  {
+    "id": "rows/template/1193/126",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 10725514723255,
+    "clearance": 47548288851706
+  },
+  {
+    "id": "rows/template/1193/127",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12248136404835,
+    "clearance": 64728343756306
+  },
+  {
+    "id": "rows/template/1193/128",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10095117322759,
+    "clearance": 88254056637351
+  },
+  {
+    "id": "rows/template/1193/129",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5892594075933,
+    "clearance": 66579879036571
+  },
+  {
+    "id": "rows/template/1193/130",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5688911995945,
+    "clearance": 31746727968139
+  },
+  {
+    "id": "rows/template/1193/131",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10430874273097,
+    "clearance": 39319102859220
+  },
+  {
+    "id": "rows/template/1193/132",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11220210575147,
+    "clearance": 21910224909480
+  },
+  {
+    "id": "rows/template/1193/133",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4823397897510,
+    "clearance": 72396209186880
+  },
+  {
+    "id": "rows/template/1193/134",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13051888833566,
+    "clearance": 37591229291024
+  },
+  {
+    "id": "rows/template/1193/135",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11051274086982,
+    "clearance": 48331231245098
+  },
+  {
+    "id": "rows/template/1193/136",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5411403441083,
+    "clearance": 42374761535453
+  },
+  {
+    "id": "rows/template/1193/137",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11843078561978,
+    "clearance": 58616485238403
+  },
+  {
+    "id": "rows/template/1193/138",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5713104778248,
+    "clearance": 73473708265775
+  },
+  {
+    "id": "rows/template/1193/139",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7003384832657,
+    "clearance": 52531852423917
+  },
+  {
+    "id": "rows/template/1193/140",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9846650870749,
+    "clearance": 60972207427787
+  },
+  {
+    "id": "rows/template/1193/142",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11698058802551,
+    "clearance": 32714639443536
+  },
+  {
+    "id": "rows/template/1193/143",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12936466369407,
+    "clearance": 70414344446619
+  },
+  {
+    "id": "rows/template/1193/144",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6743044837514,
+    "clearance": 68939486329309
+  },
+  {
+    "id": "rows/template/1193/145",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12648962683196,
+    "clearance": 18625812939824
+  },
+  {
+    "id": "rows/template/1193/146",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 16436170189308,
+    "clearance": 72928490465700
+  },
+  {
+    "id": "rows/template/1193/147",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9627624511478,
+    "clearance": 36550125031937
+  },
+  {
+    "id": "rows/template/1193/148",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 11363341840456,
+    "clearance": 23923080603211
+  },
+  {
+    "id": "rows/template/1193/149",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11739309460601,
+    "clearance": 43012210687457
+  },
+  {
+    "id": "rows/template/1193/150",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10880043992127,
+    "clearance": 98743517960339
+  },
+  {
+    "id": "rows/template/1193/151",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13195170143321,
+    "clearance": 24605234813690
+  },
+  {
+    "id": "rows/template/1193/152",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 8689461293522,
+    "clearance": 24523110137197
+  },
+  {
+    "id": "rows/template/1193/153",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 10907780975013,
+    "clearance": 17958966081865
+  },
+  {
+    "id": "rows/template/1193/154",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5536133128276,
+    "clearance": 80259302004743
+  },
+  {
+    "id": "rows/template/1193/155",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9167615679928,
+    "clearance": 17554822638214
+  },
+  {
+    "id": "rows/template/1193/156",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11171665646006,
+    "clearance": 29483753716430
+  },
+  {
+    "id": "rows/template/1193/157",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9473919610038,
+    "clearance": 34759730031205
+  },
+  {
+    "id": "rows/template/1193/158",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 10467611122631,
+    "clearance": 11728272014354
+  },
+  {
+    "id": "rows/template/1193/159",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9314559080372,
+    "clearance": 11758139067377
+  },
+  {
+    "id": "rows/plain/1279/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119162766990912,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/plain/1279/5",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 120132806705392,
+    "clearance": 121320493622478
+  },
+  {
+    "id": "rows/plain/1279/11",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 110138265017318,
+    "clearance": 115178758006656
+  },
+  {
+    "id": "rows/plain/1279/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 117269484269292,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/plain/1279/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 116778914740165,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/plain/1279/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 120160727611534,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/plain/1279/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119297248267585,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/plain/1279/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119646511867535,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/plain/1279/27",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 120941512896279,
+    "clearance": 124358160858811
+  },
+  {
+    "id": "rows/plain/1279/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 121557583450405,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/plain/1279/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124672277741502,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/plain/1279/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 120289352154122,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/plain/1279/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119092612143723,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/plain/1279/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 121819997203702,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/plain/1279/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 121216935955551,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/plain/1279/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 121801770093132,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/plain/1279/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 113932400259239,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/plain/1279/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 118916930802537,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/plain/1279/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 123918416055774,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/plain/1279/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 117780100940044,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/plain/1279/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 111905567492553,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1279/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2052838188328,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/template/1279/1",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1961786895514,
+    "clearance": 96740169163541
+  },
+  {
+    "id": "rows/template/1279/2",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1322571520170,
+    "clearance": 64643321036005
+  },
+  {
+    "id": "rows/template/1279/3",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1656089634569,
+    "clearance": 102930357755112
+  },
+  {
+    "id": "rows/template/1279/4",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1995305200885,
+    "clearance": 37597558924763
+  },
+  {
+    "id": "rows/template/1279/5",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2062468429455,
+    "clearance": 121320493622478
+  },
+  {
+    "id": "rows/template/1279/6",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2150669156952,
+    "clearance": 12262836983801
+  },
+  {
+    "id": "rows/template/1279/7",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1713887200777,
+    "clearance": 86281152937753
+  },
+  {
+    "id": "rows/template/1279/8",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2212064060165,
+    "clearance": 78808886752825
+  },
+  {
+    "id": "rows/template/1279/9",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1183923558485,
+    "clearance": 65035469124143
+  },
+  {
+    "id": "rows/template/1279/10",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1242610201328,
+    "clearance": 86006063825545
+  },
+  {
+    "id": "rows/template/1279/11",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2726907578153,
+    "clearance": 115178758006656
+  },
+  {
+    "id": "rows/template/1279/12",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2382326334490,
+    "clearance": 54703785177761
+  },
+  {
+    "id": "rows/template/1279/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2650660450393,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/template/1279/14",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1531801047599,
+    "clearance": 74087288575091
+  },
+  {
+    "id": "rows/template/1279/15",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2091127250672,
+    "clearance": 91018496866397
+  },
+  {
+    "id": "rows/template/1279/16",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3624406774825,
+    "clearance": 58318955082697
+  },
+  {
+    "id": "rows/template/1279/17",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2250857152799,
+    "clearance": 100195181718925
+  },
+  {
+    "id": "rows/template/1279/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 941585072009,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/template/1279/19",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2397514514030,
+    "clearance": 2658588258148
+  },
+  {
+    "id": "rows/template/1279/20",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2095054132320,
+    "clearance": 55104361389916
+  },
+  {
+    "id": "rows/template/1279/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1626265692036,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/template/1279/22",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1776686768072,
+    "clearance": 98734524428481
+  },
+  {
+    "id": "rows/template/1279/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 773819241220,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/template/1279/24",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2905194941697,
+    "clearance": 78095201122837
+  },
+  {
+    "id": "rows/template/1279/25",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1143960899007,
+    "clearance": 47880396286326
+  },
+  {
+    "id": "rows/template/1279/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1465554496769,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/template/1279/27",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3518674453067,
+    "clearance": 124358160858811
+  },
+  {
+    "id": "rows/template/1279/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3065259891560,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/template/1279/29",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1877370715805,
+    "clearance": 22440338338460
+  },
+  {
+    "id": "rows/template/1279/30",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1715055146016,
+    "clearance": 109447883375637
+  },
+  {
+    "id": "rows/template/1279/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3472625823972,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/template/1279/32",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2367561103714,
+    "clearance": 15978804245298
+  },
+  {
+    "id": "rows/template/1279/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2409490182043,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/template/1279/34",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1854291141860,
+    "clearance": 110880663518840
+  },
+  {
+    "id": "rows/template/1279/35",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2260207458786,
+    "clearance": 2784462150294
+  },
+  {
+    "id": "rows/template/1279/36",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1594346004100,
+    "clearance": 5171554315517
+  },
+  {
+    "id": "rows/template/1279/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1298488570059,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/template/1279/38",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2179617159236,
+    "clearance": 42090577481131
+  },
+  {
+    "id": "rows/template/1279/39",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2048164857031,
+    "clearance": 4824841964504
+  },
+  {
+    "id": "rows/template/1279/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3587336130095,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/template/1279/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1527844218611,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/template/1279/43",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1666951793447,
+    "clearance": 73618846403184
+  },
+  {
+    "id": "rows/template/1279/44",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 878471399691,
+    "clearance": 30997163907549
+  },
+  {
+    "id": "rows/template/1279/45",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2855288784639,
+    "clearance": 84345559509596
+  },
+  {
+    "id": "rows/template/1279/46",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2192304829544,
+    "clearance": 107128942624052
+  },
+  {
+    "id": "rows/template/1279/47",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1838133596458,
+    "clearance": 67959074167188
+  },
+  {
+    "id": "rows/template/1279/48",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1325059093730,
+    "clearance": 3635932867725
+  },
+  {
+    "id": "rows/template/1279/49",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1042202210991,
+    "clearance": 49983022214893
+  },
+  {
+    "id": "rows/template/1279/50",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2033196128416,
+    "clearance": 36564477821346
+  },
+  {
+    "id": "rows/template/1279/51",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1258048243946,
+    "clearance": 17170647912274
+  },
+  {
+    "id": "rows/template/1279/52",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1541066565740,
+    "clearance": 14315926693382
+  },
+  {
+    "id": "rows/template/1279/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1950935034625,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/template/1279/54",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5024890643769,
+    "clearance": 15444066322381
+  },
+  {
+    "id": "rows/template/1279/56",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2427339601358,
+    "clearance": 111247316786890
+  },
+  {
+    "id": "rows/template/1279/57",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1237455370795,
+    "clearance": 65384070412645
+  },
+  {
+    "id": "rows/template/1279/58",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2769961413256,
+    "clearance": 12254174579578
+  },
+  {
+    "id": "rows/template/1279/59",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1579016316556,
+    "clearance": 100727564969102
+  },
+  {
+    "id": "rows/template/1279/60",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2142053784027,
+    "clearance": 28994178792618
+  },
+  {
+    "id": "rows/template/1279/61",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3109957956144,
+    "clearance": 100621990781358
+  },
+  {
+    "id": "rows/template/1279/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1965459181844,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/template/1279/63",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2459457659215,
+    "clearance": 49308546222841
+  },
+  {
+    "id": "rows/template/1279/64",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 737004137814,
+    "clearance": 28045399767225
+  },
+  {
+    "id": "rows/template/1279/65",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1494084720497,
+    "clearance": 48738100089821
+  },
+  {
+    "id": "rows/template/1279/66",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4652707598942,
+    "clearance": 31550922560734
+  },
+  {
+    "id": "rows/template/1279/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 259338323613,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/template/1279/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1231019530016,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/template/1279/69",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 371063040148,
+    "clearance": 65283761072157
+  },
+  {
+    "id": "rows/template/1279/70",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1961603212918,
+    "clearance": 56320860479111
+  },
+  {
+    "id": "rows/template/1279/71",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5367925832969,
+    "clearance": 18569829774660
+  },
+  {
+    "id": "rows/template/1279/72",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1755047827312,
+    "clearance": 60556417967032
+  },
+  {
+    "id": "rows/template/1279/73",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1769920030671,
+    "clearance": 94060378549677
+  },
+  {
+    "id": "rows/template/1279/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1544751042164,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/template/1279/75",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1291145033730,
+    "clearance": 47017456474963
+  },
+  {
+    "id": "rows/template/1279/76",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1840214844893,
+    "clearance": 56450496516720
+  },
+  {
+    "id": "rows/template/1279/77",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1409794565720,
+    "clearance": 59343332757040
+  },
+  {
+    "id": "rows/template/1279/78",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1412980455412,
+    "clearance": 106540247279256
+  },
+  {
+    "id": "rows/template/1279/79",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1363359584476,
+    "clearance": 75809349556243
+  },
+  {
+    "id": "rows/template/1279/80",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4848914039542,
+    "clearance": 34312033083291
+  },
+  {
+    "id": "rows/template/1279/81",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5406639105414,
+    "clearance": 18859676111742
+  },
+  {
+    "id": "rows/template/1279/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5903834655555,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1279/83",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3935667582802,
+    "clearance": 28061027697942
+  },
+  {
+    "id": "rows/template/1279/84",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5476164563318,
+    "clearance": 50760926319621
+  },
+  {
+    "id": "rows/template/1279/85",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2746079869371,
+    "clearance": 15730239378110
+  },
+  {
+    "id": "rows/template/1279/86",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5089784577439,
+    "clearance": 16373660539152
+  },
+  {
+    "id": "rows/template/1279/87",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4788365411039,
+    "clearance": 7067745996022
+  },
+  {
+    "id": "rows/template/1279/88",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4085254309476,
+    "clearance": 31191118743854
+  },
+  {
+    "id": "rows/template/1279/89",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4773380556985,
+    "clearance": 33688757618823
+  },
+  {
+    "id": "rows/template/1279/90",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4928232440880,
+    "clearance": 6192395950718
+  },
+  {
+    "id": "rows/template/1279/91",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4360365742743,
+    "clearance": 42107605690859
+  },
+  {
+    "id": "rows/template/1279/92",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4872318456182,
+    "clearance": 37234885022899
+  },
+  {
+    "id": "rows/template/1279/93",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5124873798638,
+    "clearance": 29701246737251
+  },
+  {
+    "id": "rows/template/1279/94",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5386967956952,
+    "clearance": 46122967687685
+  },
+  {
+    "id": "rows/template/1279/95",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5203770760557,
+    "clearance": 9024579255343
+  },
+  {
+    "id": "rows/template/1279/96",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7270620272638,
+    "clearance": 57209821611776
+  },
+  {
+    "id": "rows/template/1279/97",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5179354402925,
+    "clearance": 42023170738719
+  },
+  {
+    "id": "rows/template/1279/98",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4234129072609,
+    "clearance": 23017589512955
+  },
+  {
+    "id": "rows/template/1279/99",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6679126461348,
+    "clearance": 58617358413404
+  },
+  {
+    "id": "rows/template/1279/100",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4940413026303,
+    "clearance": 6596687270710
+  },
+  {
+    "id": "rows/template/1279/101",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2819174451379,
+    "clearance": 15963544685871
+  },
+  {
+    "id": "rows/template/1279/102",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3728670479214,
+    "clearance": 40867729633459
+  },
+  {
+    "id": "rows/template/1279/103",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5293290184510,
+    "clearance": 60854704537750
+  },
+  {
+    "id": "rows/template/1279/104",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5211623704493,
+    "clearance": 12397696935011
+  },
+  {
+    "id": "rows/template/1279/105",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4157121740134,
+    "clearance": 66311783291739
+  },
+  {
+    "id": "rows/template/1279/106",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3740298951987,
+    "clearance": 79388854480548
+  },
+  {
+    "id": "rows/template/1279/108",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4426620892658,
+    "clearance": 32750502446940
+  },
+  {
+    "id": "rows/template/1279/109",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4529851732637,
+    "clearance": 55964291004378
+  },
+  {
+    "id": "rows/template/1279/110",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3450140669583,
+    "clearance": 26488283198123
+  },
+  {
+    "id": "rows/template/1279/111",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1964911097894,
+    "clearance": 7963164761184
+  },
+  {
+    "id": "rows/template/1279/112",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5452123050252,
+    "clearance": 87137888095344
+  },
+  {
+    "id": "rows/template/1279/113",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4546935463684,
+    "clearance": 71549196698874
+  },
+  {
+    "id": "rows/template/1279/114",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3228467160588,
+    "clearance": 50017389756832
+  },
+  {
+    "id": "rows/template/1279/115",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7197516999910,
+    "clearance": 102914761257813
+  },
+  {
+    "id": "rows/template/1279/116",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6869568214927,
+    "clearance": 92680413546733
+  },
+  {
+    "id": "rows/template/1279/117",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5149991547053,
+    "clearance": 65466394025566
+  },
+  {
+    "id": "rows/template/1279/118",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4534286731991,
+    "clearance": 104856819053596
+  },
+  {
+    "id": "rows/template/1279/119",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6823395110400,
+    "clearance": 65658268837537
+  },
+  {
+    "id": "rows/template/1279/120",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2700295000160,
+    "clearance": 83732051809669
+  },
+  {
+    "id": "rows/template/1279/121",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5463274405055,
+    "clearance": 28702480597973
+  },
+  {
+    "id": "rows/template/1279/122",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4493242544724,
+    "clearance": 14520120117813
+  },
+  {
+    "id": "rows/template/1279/123",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4204077554102,
+    "clearance": 46759326322392
+  },
+  {
+    "id": "rows/template/1279/124",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4374115599663,
+    "clearance": 72424137215011
+  },
+  {
+    "id": "rows/template/1279/125",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4178356445392,
+    "clearance": 18316310728621
+  },
+  {
+    "id": "rows/template/1279/126",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4762418545756,
+    "clearance": 47548288851706
+  },
+  {
+    "id": "rows/template/1279/127",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4790510517548,
+    "clearance": 64728343756306
+  },
+  {
+    "id": "rows/template/1279/128",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5775503736904,
+    "clearance": 88254056637351
+  },
+  {
+    "id": "rows/template/1279/129",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5033607495525,
+    "clearance": 66579879036571
+  },
+  {
+    "id": "rows/template/1279/130",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4689192272255,
+    "clearance": 31746727968139
+  },
+  {
+    "id": "rows/template/1279/131",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6151908372249,
+    "clearance": 39319102859220
+  },
+  {
+    "id": "rows/template/1279/132",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5267184342456,
+    "clearance": 21910224909480
+  },
+  {
+    "id": "rows/template/1279/133",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3342633438266,
+    "clearance": 72396209186880
+  },
+  {
+    "id": "rows/template/1279/134",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5733155095840,
+    "clearance": 37591229291024
+  },
+  {
+    "id": "rows/template/1279/135",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7108849260191,
+    "clearance": 48331231245098
+  },
+  {
+    "id": "rows/template/1279/136",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3200184365595,
+    "clearance": 42374761535453
+  },
+  {
+    "id": "rows/template/1279/137",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4601870246793,
+    "clearance": 58616485238403
+  },
+  {
+    "id": "rows/template/1279/138",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3941104225141,
+    "clearance": 73473708265775
+  },
+  {
+    "id": "rows/template/1279/139",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4695082204156,
+    "clearance": 52531852423917
+  },
+  {
+    "id": "rows/template/1279/140",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4860557332712,
+    "clearance": 60972207427787
+  },
+  {
+    "id": "rows/template/1279/142",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5029813401766,
+    "clearance": 32714639443536
+  },
+  {
+    "id": "rows/template/1279/143",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6030953153808,
+    "clearance": 70414344446619
+  },
+  {
+    "id": "rows/template/1279/144",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4614659789205,
+    "clearance": 68939486329309
+  },
+  {
+    "id": "rows/template/1279/145",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4547296759845,
+    "clearance": 18625812939824
+  },
+  {
+    "id": "rows/template/1279/146",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8361343999115,
+    "clearance": 72928490465700
+  },
+  {
+    "id": "rows/template/1279/147",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4275540936459,
+    "clearance": 36550125031937
+  },
+  {
+    "id": "rows/template/1279/148",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4525881325851,
+    "clearance": 23923080603211
+  },
+  {
+    "id": "rows/template/1279/149",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4602583978576,
+    "clearance": 43012210687457
+  },
+  {
+    "id": "rows/template/1279/150",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4281442880447,
+    "clearance": 98743517960339
+  },
+  {
+    "id": "rows/template/1279/151",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6078965395102,
+    "clearance": 24605234813690
+  },
+  {
+    "id": "rows/template/1279/152",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3570251301176,
+    "clearance": 24523110137197
+  },
+  {
+    "id": "rows/template/1279/153",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6765369696818,
+    "clearance": 17958966081865
+  },
+  {
+    "id": "rows/template/1279/154",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2906989100719,
+    "clearance": 80259302004743
+  },
+  {
+    "id": "rows/template/1279/155",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4853573462986,
+    "clearance": 17554822638214
+  },
+  {
+    "id": "rows/template/1279/156",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4490990588218,
+    "clearance": 29483753716430
+  },
+  {
+    "id": "rows/template/1279/157",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5111575039255,
+    "clearance": 34759730031205
+  },
+  {
+    "id": "rows/template/1279/158",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5006896211528,
+    "clearance": 11728272014354
+  },
+  {
+    "id": "rows/template/1279/159",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4970233230540,
+    "clearance": 11758139067377
+  },
+  {
+    "id": "rows/plain/1361/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119825951256460,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/plain/1361/11",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 114307761041976,
+    "clearance": 115178758006656
+  },
+  {
+    "id": "rows/plain/1361/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 117511881102991,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/plain/1361/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 116296211361881,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/plain/1361/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 122956918398131,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/plain/1361/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 118571254074458,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/plain/1361/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 118562583981490,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/plain/1361/27",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 122039086114621,
+    "clearance": 124358160858811
+  },
+  {
+    "id": "rows/plain/1361/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 121780777018563,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/plain/1361/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124876987961882,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/plain/1361/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 122287386397869,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/plain/1361/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 121252611561263,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/plain/1361/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 125272140762491,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/plain/1361/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 121088782013049,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/plain/1361/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 123906747351040,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/plain/1361/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 116319270577228,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/plain/1361/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119686882736689,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/plain/1361/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 124026891483693,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/plain/1361/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 119773419432272,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/plain/1361/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 112387238805609,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1361/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 660611791142,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/template/1361/1",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2734809105906,
+    "clearance": 96740169163541
+  },
+  {
+    "id": "rows/template/1361/2",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2459268327917,
+    "clearance": 64643321036005
+  },
+  {
+    "id": "rows/template/1361/3",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2971294829027,
+    "clearance": 102930357755112
+  },
+  {
+    "id": "rows/template/1361/4",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1183840291683,
+    "clearance": 37597558924763
+  },
+  {
+    "id": "rows/template/1361/5",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2210418799440,
+    "clearance": 121320493622478
+  },
+  {
+    "id": "rows/template/1361/6",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2899468657506,
+    "clearance": 12262836983801
+  },
+  {
+    "id": "rows/template/1361/7",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1343780607221,
+    "clearance": 86281152937753
+  },
+  {
+    "id": "rows/template/1361/8",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3633552667819,
+    "clearance": 78808886752825
+  },
+  {
+    "id": "rows/template/1361/9",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1125534538851,
+    "clearance": 65035469124143
+  },
+  {
+    "id": "rows/template/1361/10",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1444881108179,
+    "clearance": 86006063825545
+  },
+  {
+    "id": "rows/template/1361/11",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5490341747548,
+    "clearance": 115178758006656
+  },
+  {
+    "id": "rows/template/1361/12",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2615906760361,
+    "clearance": 54703785177761
+  },
+  {
+    "id": "rows/template/1361/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3181072987852,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/template/1361/14",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1944640782492,
+    "clearance": 74087288575091
+  },
+  {
+    "id": "rows/template/1361/15",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2798269182770,
+    "clearance": 91018496866397
+  },
+  {
+    "id": "rows/template/1361/16",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3104246058409,
+    "clearance": 58318955082697
+  },
+  {
+    "id": "rows/template/1361/17",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2018590974257,
+    "clearance": 100195181718925
+  },
+  {
+    "id": "rows/template/1361/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2186250375258,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/template/1361/20",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2692432017152,
+    "clearance": 55104361389916
+  },
+  {
+    "id": "rows/template/1361/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2638898706060,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/template/1361/22",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2271286453016,
+    "clearance": 98734524428481
+  },
+  {
+    "id": "rows/template/1361/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3472285147627,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/template/1361/24",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3564399288367,
+    "clearance": 78095201122837
+  },
+  {
+    "id": "rows/template/1361/25",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1909571514755,
+    "clearance": 47880396286326
+  },
+  {
+    "id": "rows/template/1361/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1655972353001,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/template/1361/27",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1644220333715,
+    "clearance": 124358160858811
+  },
+  {
+    "id": "rows/template/1361/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2355312455970,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/template/1361/29",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2759016073886,
+    "clearance": 22440338338460
+  },
+  {
+    "id": "rows/template/1361/30",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3414947782340,
+    "clearance": 109447883375637
+  },
+  {
+    "id": "rows/template/1361/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2387613882219,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/template/1361/32",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2807016418321,
+    "clearance": 15978804245298
+  },
+  {
+    "id": "rows/template/1361/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2664712577448,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/template/1361/34",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1049375702694,
+    "clearance": 110880663518840
+  },
+  {
+    "id": "rows/template/1361/35",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1214718932274,
+    "clearance": 2784462150294
+  },
+  {
+    "id": "rows/template/1361/36",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2838418315143,
+    "clearance": 5171554315517
+  },
+  {
+    "id": "rows/template/1361/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2921134434016,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/template/1361/38",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2439957267603,
+    "clearance": 42090577481131
+  },
+  {
+    "id": "rows/template/1361/39",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4174608167248,
+    "clearance": 4824841964504
+  },
+  {
+    "id": "rows/template/1361/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4297782134100,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/template/1361/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1158658192844,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/template/1361/43",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2416882185428,
+    "clearance": 73618846403184
+  },
+  {
+    "id": "rows/template/1361/44",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2551515470728,
+    "clearance": 30997163907549
+  },
+  {
+    "id": "rows/template/1361/45",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3680809459758,
+    "clearance": 84345559509596
+  },
+  {
+    "id": "rows/template/1361/46",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1697031676325,
+    "clearance": 107128942624052
+  },
+  {
+    "id": "rows/template/1361/47",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1893654113713,
+    "clearance": 67959074167188
+  },
+  {
+    "id": "rows/template/1361/48",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1701853555915,
+    "clearance": 3635932867725
+  },
+  {
+    "id": "rows/template/1361/49",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2557916245978,
+    "clearance": 49983022214893
+  },
+  {
+    "id": "rows/template/1361/50",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3304355191288,
+    "clearance": 36564477821346
+  },
+  {
+    "id": "rows/template/1361/51",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2660734501669,
+    "clearance": 17170647912274
+  },
+  {
+    "id": "rows/template/1361/52",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1614582837370,
+    "clearance": 14315926693382
+  },
+  {
+    "id": "rows/template/1361/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2942250234157,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/template/1361/54",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3412107530296,
+    "clearance": 15444066322381
+  },
+  {
+    "id": "rows/template/1361/56",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2663944581548,
+    "clearance": 111247316786890
+  },
+  {
+    "id": "rows/template/1361/57",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2410292918123,
+    "clearance": 65384070412645
+  },
+  {
+    "id": "rows/template/1361/58",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2943759568297,
+    "clearance": 12254174579578
+  },
+  {
+    "id": "rows/template/1361/59",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1405112053547,
+    "clearance": 100727564969102
+  },
+  {
+    "id": "rows/template/1361/60",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2401944976469,
+    "clearance": 28994178792618
+  },
+  {
+    "id": "rows/template/1361/61",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2357243013098,
+    "clearance": 100621990781358
+  },
+  {
+    "id": "rows/template/1361/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4784808261911,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/template/1361/63",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4535027353101,
+    "clearance": 49308546222841
+  },
+  {
+    "id": "rows/template/1361/64",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2096296591350,
+    "clearance": 28045399767225
+  },
+  {
+    "id": "rows/template/1361/65",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4194391328630,
+    "clearance": 48738100089821
+  },
+  {
+    "id": "rows/template/1361/66",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3684394362616,
+    "clearance": 31550922560734
+  },
+  {
+    "id": "rows/template/1361/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4109618962719,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/template/1361/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1197710452363,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/template/1361/69",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1606000995135,
+    "clearance": 65283761072157
+  },
+  {
+    "id": "rows/template/1361/70",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2307953551918,
+    "clearance": 56320860479111
+  },
+  {
+    "id": "rows/template/1361/71",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3934713345031,
+    "clearance": 18569829774660
+  },
+  {
+    "id": "rows/template/1361/72",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1441203222785,
+    "clearance": 60556417967032
+  },
+  {
+    "id": "rows/template/1361/73",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3737898800925,
+    "clearance": 94060378549677
+  },
+  {
+    "id": "rows/template/1361/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2060269967928,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/template/1361/75",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2980925885101,
+    "clearance": 47017456474963
+  },
+  {
+    "id": "rows/template/1361/76",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1614171828428,
+    "clearance": 56450496516720
+  },
+  {
+    "id": "rows/template/1361/77",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1124471847150,
+    "clearance": 59343332757040
+  },
+  {
+    "id": "rows/template/1361/78",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1750643845978,
+    "clearance": 106540247279256
+  },
+  {
+    "id": "rows/template/1361/79",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 747285447163,
+    "clearance": 75809349556243
+  },
+  {
+    "id": "rows/template/1361/80",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3766762715193,
+    "clearance": 34312033083291
+  },
+  {
+    "id": "rows/template/1361/81",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 2491552113203,
+    "clearance": 18859676111742
+  },
+  {
+    "id": "rows/template/1361/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8051172832835,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1361/83",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1311690537565,
+    "clearance": 28061027697942
+  },
+  {
+    "id": "rows/template/1361/84",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6314903165523,
+    "clearance": 50760926319621
+  },
+  {
+    "id": "rows/template/1361/85",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4682723204278,
+    "clearance": 15730239378110
+  },
+  {
+    "id": "rows/template/1361/86",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5195219091429,
+    "clearance": 16373660539152
+  },
+  {
+    "id": "rows/template/1361/87",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4227067989233,
+    "clearance": 7067745996022
+  },
+  {
+    "id": "rows/template/1361/88",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3927730473977,
+    "clearance": 31191118743854
+  },
+  {
+    "id": "rows/template/1361/89",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5456783568587,
+    "clearance": 33688757618823
+  },
+  {
+    "id": "rows/template/1361/90",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4993406237179,
+    "clearance": 6192395950718
+  },
+  {
+    "id": "rows/template/1361/91",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6436066256349,
+    "clearance": 42107605690859
+  },
+  {
+    "id": "rows/template/1361/92",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6645834901878,
+    "clearance": 37234885022899
+  },
+  {
+    "id": "rows/template/1361/93",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2772803020376,
+    "clearance": 29701246737251
+  },
+  {
+    "id": "rows/template/1361/94",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7170140410773,
+    "clearance": 46122967687685
+  },
+  {
+    "id": "rows/template/1361/95",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4029627806257,
+    "clearance": 9024579255343
+  },
+  {
+    "id": "rows/template/1361/96",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6293721915260,
+    "clearance": 57209821611776
+  },
+  {
+    "id": "rows/template/1361/97",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3727134271816,
+    "clearance": 42023170738719
+  },
+  {
+    "id": "rows/template/1361/98",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4241161615814,
+    "clearance": 23017589512955
+  },
+  {
+    "id": "rows/template/1361/99",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7257556486600,
+    "clearance": 58617358413404
+  },
+  {
+    "id": "rows/template/1361/100",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 1598190001768,
+    "clearance": 6596687270710
+  },
+  {
+    "id": "rows/template/1361/101",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5970846027276,
+    "clearance": 15963544685871
+  },
+  {
+    "id": "rows/template/1361/102",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4133247770900,
+    "clearance": 40867729633459
+  },
+  {
+    "id": "rows/template/1361/103",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3242954864390,
+    "clearance": 60854704537750
+  },
+  {
+    "id": "rows/template/1361/104",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3588708440959,
+    "clearance": 12397696935011
+  },
+  {
+    "id": "rows/template/1361/105",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7139454519584,
+    "clearance": 66311783291739
+  },
+  {
+    "id": "rows/template/1361/106",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3495419360997,
+    "clearance": 79388854480548
+  },
+  {
+    "id": "rows/template/1361/108",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3052461240658,
+    "clearance": 32750502446940
+  },
+  {
+    "id": "rows/template/1361/109",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6362637839411,
+    "clearance": 55964291004378
+  },
+  {
+    "id": "rows/template/1361/110",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7229330812074,
+    "clearance": 26488283198123
+  },
+  {
+    "id": "rows/template/1361/111",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7628887143277,
+    "clearance": 7963164761184
+  },
+  {
+    "id": "rows/template/1361/112",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7866724843613,
+    "clearance": 87137888095344
+  },
+  {
+    "id": "rows/template/1361/113",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2412144081162,
+    "clearance": 71549196698874
+  },
+  {
+    "id": "rows/template/1361/114",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6805123219866,
+    "clearance": 50017389756832
+  },
+  {
+    "id": "rows/template/1361/115",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6901659795223,
+    "clearance": 102914761257813
+  },
+  {
+    "id": "rows/template/1361/116",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8156569600322,
+    "clearance": 92680413546733
+  },
+  {
+    "id": "rows/template/1361/117",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4275318452768,
+    "clearance": 65466394025566
+  },
+  {
+    "id": "rows/template/1361/118",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9341392215321,
+    "clearance": 104856819053596
+  },
+  {
+    "id": "rows/template/1361/119",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8364337802852,
+    "clearance": 65658268837537
+  },
+  {
+    "id": "rows/template/1361/120",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4671186826543,
+    "clearance": 83732051809669
+  },
+  {
+    "id": "rows/template/1361/121",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3752202916778,
+    "clearance": 28702480597973
+  },
+  {
+    "id": "rows/template/1361/122",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6357127220737,
+    "clearance": 14520120117813
+  },
+  {
+    "id": "rows/template/1361/123",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7071852126214,
+    "clearance": 46759326322392
+  },
+  {
+    "id": "rows/template/1361/124",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6886604036798,
+    "clearance": 72424137215011
+  },
+  {
+    "id": "rows/template/1361/125",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1874378508006,
+    "clearance": 18316310728621
+  },
+  {
+    "id": "rows/template/1361/126",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4535626300548,
+    "clearance": 47548288851706
+  },
+  {
+    "id": "rows/template/1361/127",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5285823063804,
+    "clearance": 64728343756306
+  },
+  {
+    "id": "rows/template/1361/128",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7427958260376,
+    "clearance": 88254056637351
+  },
+  {
+    "id": "rows/template/1361/129",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6909696751901,
+    "clearance": 66579879036571
+  },
+  {
+    "id": "rows/template/1361/130",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7186667591384,
+    "clearance": 31746727968139
+  },
+  {
+    "id": "rows/template/1361/131",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6405252669740,
+    "clearance": 39319102859220
+  },
+  {
+    "id": "rows/template/1361/132",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6860153420493,
+    "clearance": 21910224909480
+  },
+  {
+    "id": "rows/template/1361/133",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4549204141481,
+    "clearance": 72396209186880
+  },
+  {
+    "id": "rows/template/1361/134",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4257536885205,
+    "clearance": 37591229291024
+  },
+  {
+    "id": "rows/template/1361/135",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6614573878399,
+    "clearance": 48331231245098
+  },
+  {
+    "id": "rows/template/1361/136",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7158554308678,
+    "clearance": 42374761535453
+  },
+  {
+    "id": "rows/template/1361/137",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6644759136276,
+    "clearance": 58616485238403
+  },
+  {
+    "id": "rows/template/1361/138",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6414497850056,
+    "clearance": 73473708265775
+  },
+  {
+    "id": "rows/template/1361/139",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3576974632142,
+    "clearance": 52531852423917
+  },
+  {
+    "id": "rows/template/1361/140",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7696691553228,
+    "clearance": 60972207427787
+  },
+  {
+    "id": "rows/template/1361/142",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7255078588453,
+    "clearance": 32714639443536
+  },
+  {
+    "id": "rows/template/1361/143",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5518303821379,
+    "clearance": 70414344446619
+  },
+  {
+    "id": "rows/template/1361/144",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5948430944738,
+    "clearance": 68939486329309
+  },
+  {
+    "id": "rows/template/1361/145",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5587842392885,
+    "clearance": 18625812939824
+  },
+  {
+    "id": "rows/template/1361/146",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7999424335131,
+    "clearance": 72928490465700
+  },
+  {
+    "id": "rows/template/1361/147",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4064045459728,
+    "clearance": 36550125031937
+  },
+  {
+    "id": "rows/template/1361/148",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2673357621881,
+    "clearance": 23923080603211
+  },
+  {
+    "id": "rows/template/1361/149",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5629011986379,
+    "clearance": 43012210687457
+  },
+  {
+    "id": "rows/template/1361/150",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7231221158032,
+    "clearance": 98743517960339
+  },
+  {
+    "id": "rows/template/1361/151",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6669576619699,
+    "clearance": 24605234813690
+  },
+  {
+    "id": "rows/template/1361/152",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4214401028380,
+    "clearance": 24523110137197
+  },
+  {
+    "id": "rows/template/1361/153",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4828994116625,
+    "clearance": 17958966081865
+  },
+  {
+    "id": "rows/template/1361/154",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3702115224323,
+    "clearance": 80259302004743
+  },
+  {
+    "id": "rows/template/1361/155",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4420411640612,
+    "clearance": 17554822638214
+  },
+  {
+    "id": "rows/template/1361/156",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3224308073440,
+    "clearance": 29483753716430
+  },
+  {
+    "id": "rows/template/1361/157",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8026908314599,
+    "clearance": 34759730031205
+  },
+  {
+    "id": "rows/template/1361/158",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1669527368223,
+    "clearance": 11728272014354
+  },
+  {
+    "id": "rows/template/1361/159",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6018396302885,
+    "clearance": 11758139067377
+  },
+  {
+    "id": "rows/template/1483/0",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4505084153402,
+    "clearance": 135316851741204
+  },
+  {
+    "id": "rows/template/1483/1",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7061317689634,
+    "clearance": 96740169163541
+  },
+  {
+    "id": "rows/template/1483/2",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7272511520026,
+    "clearance": 64643321036005
+  },
+  {
+    "id": "rows/template/1483/3",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1608970120973,
+    "clearance": 102930357755112
+  },
+  {
+    "id": "rows/template/1483/4",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5899657215763,
+    "clearance": 37597558924763
+  },
+  {
+    "id": "rows/template/1483/5",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4731503458541,
+    "clearance": 121320493622478
+  },
+  {
+    "id": "rows/template/1483/6",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7092208006917,
+    "clearance": 12262836983801
+  },
+  {
+    "id": "rows/template/1483/7",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3571590798359,
+    "clearance": 86281152937753
+  },
+  {
+    "id": "rows/template/1483/8",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1643495946527,
+    "clearance": 78808886752825
+  },
+  {
+    "id": "rows/template/1483/9",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3240800547036,
+    "clearance": 65035469124143
+  },
+  {
+    "id": "rows/template/1483/10",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5311934703070,
+    "clearance": 86006063825545
+  },
+  {
+    "id": "rows/template/1483/11",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6817435543320,
+    "clearance": 115178758006656
+  },
+  {
+    "id": "rows/template/1483/12",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4749292117865,
+    "clearance": 54703785177761
+  },
+  {
+    "id": "rows/template/1483/13",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2324040674567,
+    "clearance": 126054838785323
+  },
+  {
+    "id": "rows/template/1483/14",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5121302775303,
+    "clearance": 74087288575091
+  },
+  {
+    "id": "rows/template/1483/15",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3137099129535,
+    "clearance": 91018496866397
+  },
+  {
+    "id": "rows/template/1483/16",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6013055897610,
+    "clearance": 58318955082697
+  },
+  {
+    "id": "rows/template/1483/17",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2185144621169,
+    "clearance": 100195181718925
+  },
+  {
+    "id": "rows/template/1483/18",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2910987497220,
+    "clearance": 138233119128413
+  },
+  {
+    "id": "rows/template/1483/20",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7362211251630,
+    "clearance": 55104361389916
+  },
+  {
+    "id": "rows/template/1483/21",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6654886648379,
+    "clearance": 133330950221287
+  },
+  {
+    "id": "rows/template/1483/22",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2274512726879,
+    "clearance": 98734524428481
+  },
+  {
+    "id": "rows/template/1483/23",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2196609549905,
+    "clearance": 156772192214147
+  },
+  {
+    "id": "rows/template/1483/24",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4064616438054,
+    "clearance": 78095201122837
+  },
+  {
+    "id": "rows/template/1483/25",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4970417078530,
+    "clearance": 47880396286326
+  },
+  {
+    "id": "rows/template/1483/26",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5007766795261,
+    "clearance": 148243439443830
+  },
+  {
+    "id": "rows/template/1483/27",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 13802844626315,
+    "clearance": 124358160858811
+  },
+  {
+    "id": "rows/template/1483/28",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6039410966426,
+    "clearance": 138540966567031
+  },
+  {
+    "id": "rows/template/1483/29",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5464301417364,
+    "clearance": 22440338338460
+  },
+  {
+    "id": "rows/template/1483/30",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6211181129327,
+    "clearance": 109447883375637
+  },
+  {
+    "id": "rows/template/1483/31",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9128920262215,
+    "clearance": 142335725874570
+  },
+  {
+    "id": "rows/template/1483/32",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6422962909519,
+    "clearance": 15978804245298
+  },
+  {
+    "id": "rows/template/1483/33",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6583662643996,
+    "clearance": 156714517452598
+  },
+  {
+    "id": "rows/template/1483/34",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3628487742512,
+    "clearance": 110880663518840
+  },
+  {
+    "id": "rows/template/1483/36",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4191919237813,
+    "clearance": 5171554315517
+  },
+  {
+    "id": "rows/template/1483/37",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3567699925677,
+    "clearance": 138567849315845
+  },
+  {
+    "id": "rows/template/1483/38",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4574225343863,
+    "clearance": 42090577481131
+  },
+  {
+    "id": "rows/template/1483/40",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5291433606330,
+    "clearance": 141551153265267
+  },
+  {
+    "id": "rows/template/1483/41",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1196222601815,
+    "clearance": 144229159100069
+  },
+  {
+    "id": "rows/template/1483/43",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 8403521809859,
+    "clearance": 73618846403184
+  },
+  {
+    "id": "rows/template/1483/44",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3786528758035,
+    "clearance": 30997163907549
+  },
+  {
+    "id": "rows/template/1483/45",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7072262309620,
+    "clearance": 84345559509596
+  },
+  {
+    "id": "rows/template/1483/46",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5409177691093,
+    "clearance": 107128942624052
+  },
+  {
+    "id": "rows/template/1483/47",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6768318884107,
+    "clearance": 67959074167188
+  },
+  {
+    "id": "rows/template/1483/48",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 3384524823848,
+    "clearance": 3635932867725
+  },
+  {
+    "id": "rows/template/1483/49",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4044279101101,
+    "clearance": 49983022214893
+  },
+  {
+    "id": "rows/template/1483/50",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3658188461365,
+    "clearance": 36564477821346
+  },
+  {
+    "id": "rows/template/1483/51",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4059186256037,
+    "clearance": 17170647912274
+  },
+  {
+    "id": "rows/template/1483/52",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6222251312909,
+    "clearance": 14315926693382
+  },
+  {
+    "id": "rows/template/1483/53",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2672855058065,
+    "clearance": 142032677379118
+  },
+  {
+    "id": "rows/template/1483/54",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5214371774786,
+    "clearance": 15444066322381
+  },
+  {
+    "id": "rows/template/1483/56",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5021715326440,
+    "clearance": 111247316786890
+  },
+  {
+    "id": "rows/template/1483/57",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7043842496401,
+    "clearance": 65384070412645
+  },
+  {
+    "id": "rows/template/1483/58",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4213115202637,
+    "clearance": 12254174579578
+  },
+  {
+    "id": "rows/template/1483/59",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4680177316193,
+    "clearance": 100727564969102
+  },
+  {
+    "id": "rows/template/1483/60",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4846716134234,
+    "clearance": 28994178792618
+  },
+  {
+    "id": "rows/template/1483/61",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9745829393342,
+    "clearance": 100621990781358
+  },
+  {
+    "id": "rows/template/1483/62",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5852630124374,
+    "clearance": 127623272561151
+  },
+  {
+    "id": "rows/template/1483/63",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6403442719068,
+    "clearance": 49308546222841
+  },
+  {
+    "id": "rows/template/1483/64",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3399750424275,
+    "clearance": 28045399767225
+  },
+  {
+    "id": "rows/template/1483/65",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2897000709926,
+    "clearance": 48738100089821
+  },
+  {
+    "id": "rows/template/1483/66",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4336196956574,
+    "clearance": 31550922560734
+  },
+  {
+    "id": "rows/template/1483/67",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5190238567075,
+    "clearance": 141838968854544
+  },
+  {
+    "id": "rows/template/1483/68",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3203371969862,
+    "clearance": 145127973863097
+  },
+  {
+    "id": "rows/template/1483/69",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3536107944985,
+    "clearance": 65283761072157
+  },
+  {
+    "id": "rows/template/1483/70",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 4998719262009,
+    "clearance": 56320860479111
+  },
+  {
+    "id": "rows/template/1483/71",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3725306230315,
+    "clearance": 18569829774660
+  },
+  {
+    "id": "rows/template/1483/72",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2721778878200,
+    "clearance": 60556417967032
+  },
+  {
+    "id": "rows/template/1483/73",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6297691548629,
+    "clearance": 94060378549677
+  },
+  {
+    "id": "rows/template/1483/74",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3274504322603,
+    "clearance": 126172313608717
+  },
+  {
+    "id": "rows/template/1483/75",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6164221731158,
+    "clearance": 47017456474963
+  },
+  {
+    "id": "rows/template/1483/76",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4842066650339,
+    "clearance": 56450496516720
+  },
+  {
+    "id": "rows/template/1483/77",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5025552550196,
+    "clearance": 59343332757040
+  },
+  {
+    "id": "rows/template/1483/78",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 2218012308608,
+    "clearance": 106540247279256
+  },
+  {
+    "id": "rows/template/1483/79",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4496618050395,
+    "clearance": 75809349556243
+  },
+  {
+    "id": "rows/template/1483/80",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5964564863172,
+    "clearance": 34312033083291
+  },
+  {
+    "id": "rows/template/1483/81",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9588700200544,
+    "clearance": 18859676111742
+  },
+  {
+    "id": "rows/template/1483/82",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 16868843468283,
+    "clearance": 115166168387317
+  },
+  {
+    "id": "rows/template/1483/83",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5145745989435,
+    "clearance": 28061027697942
+  },
+  {
+    "id": "rows/template/1483/84",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 14214048224881,
+    "clearance": 50760926319621
+  },
+  {
+    "id": "rows/template/1483/85",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6428932526694,
+    "clearance": 15730239378110
+  },
+  {
+    "id": "rows/template/1483/86",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9452583585086,
+    "clearance": 16373660539152
+  },
+  {
+    "id": "rows/template/1483/87",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6278542142545,
+    "clearance": 7067745996022
+  },
+  {
+    "id": "rows/template/1483/88",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7514243312618,
+    "clearance": 31191118743854
+  },
+  {
+    "id": "rows/template/1483/89",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8741524235485,
+    "clearance": 33688757618823
+  },
+  {
+    "id": "rows/template/1483/91",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10655414229896,
+    "clearance": 42107605690859
+  },
+  {
+    "id": "rows/template/1483/92",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7247078984481,
+    "clearance": 37234885022899
+  },
+  {
+    "id": "rows/template/1483/93",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4933856228746,
+    "clearance": 29701246737251
+  },
+  {
+    "id": "rows/template/1483/94",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11630368240701,
+    "clearance": 46122967687685
+  },
+  {
+    "id": "rows/template/1483/95",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 6904414805798,
+    "clearance": 9024579255343
+  },
+  {
+    "id": "rows/template/1483/96",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 16898226046042,
+    "clearance": 57209821611776
+  },
+  {
+    "id": "rows/template/1483/97",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3263608013372,
+    "clearance": 42023170738719
+  },
+  {
+    "id": "rows/template/1483/98",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4515530086034,
+    "clearance": 23017589512955
+  },
+  {
+    "id": "rows/template/1483/99",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13736515899578,
+    "clearance": 58617358413404
+  },
+  {
+    "id": "rows/template/1483/101",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 1993302162128,
+    "clearance": 15963544685871
+  },
+  {
+    "id": "rows/template/1483/102",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5895667223556,
+    "clearance": 40867729633459
+  },
+  {
+    "id": "rows/template/1483/103",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5066705436961,
+    "clearance": 60854704537750
+  },
+  {
+    "id": "rows/template/1483/104",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 5960265547269,
+    "clearance": 12397696935011
+  },
+  {
+    "id": "rows/template/1483/105",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 14204249833352,
+    "clearance": 66311783291739
+  },
+  {
+    "id": "rows/template/1483/106",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4623352159973,
+    "clearance": 79388854480548
+  },
+  {
+    "id": "rows/template/1483/108",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6183120502229,
+    "clearance": 32750502446940
+  },
+  {
+    "id": "rows/template/1483/109",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11530889281639,
+    "clearance": 55964291004378
+  },
+  {
+    "id": "rows/template/1483/110",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9487186853794,
+    "clearance": 26488283198123
+  },
+  {
+    "id": "rows/template/1483/111",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4421514880147,
+    "clearance": 7963164761184
+  },
+  {
+    "id": "rows/template/1483/112",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 15393274016425,
+    "clearance": 87137888095344
+  },
+  {
+    "id": "rows/template/1483/113",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6617469432403,
+    "clearance": 71549196698874
+  },
+  {
+    "id": "rows/template/1483/114",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9420957714384,
+    "clearance": 50017389756832
+  },
+  {
+    "id": "rows/template/1483/115",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 18513858483205,
+    "clearance": 102914761257813
+  },
+  {
+    "id": "rows/template/1483/116",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 14505050136808,
+    "clearance": 92680413546733
+  },
+  {
+    "id": "rows/template/1483/117",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4455809281522,
+    "clearance": 65466394025566
+  },
+  {
+    "id": "rows/template/1483/118",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12977128422111,
+    "clearance": 104856819053596
+  },
+  {
+    "id": "rows/template/1483/119",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10111990554774,
+    "clearance": 65658268837537
+  },
+  {
+    "id": "rows/template/1483/120",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7391902623238,
+    "clearance": 83732051809669
+  },
+  {
+    "id": "rows/template/1483/121",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5474342185258,
+    "clearance": 28702480597973
+  },
+  {
+    "id": "rows/template/1483/122",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 13027660398777,
+    "clearance": 14520120117813
+  },
+  {
+    "id": "rows/template/1483/123",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12512291021650,
+    "clearance": 46759326322392
+  },
+  {
+    "id": "rows/template/1483/124",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9949803484041,
+    "clearance": 72424137215011
+  },
+  {
+    "id": "rows/template/1483/125",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 7848672235275,
+    "clearance": 18316310728621
+  },
+  {
+    "id": "rows/template/1483/126",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 3727201956434,
+    "clearance": 47548288851706
+  },
+  {
+    "id": "rows/template/1483/127",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10528904559272,
+    "clearance": 64728343756306
+  },
+  {
+    "id": "rows/template/1483/128",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 14059192477024,
+    "clearance": 88254056637351
+  },
+  {
+    "id": "rows/template/1483/129",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12707555206613,
+    "clearance": 66579879036571
+  },
+  {
+    "id": "rows/template/1483/130",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7112785426241,
+    "clearance": 31746727968139
+  },
+  {
+    "id": "rows/template/1483/131",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11436775500204,
+    "clearance": 39319102859220
+  },
+  {
+    "id": "rows/template/1483/132",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7981815650227,
+    "clearance": 21910224909480
+  },
+  {
+    "id": "rows/template/1483/133",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4822567832434,
+    "clearance": 72396209186880
+  },
+  {
+    "id": "rows/template/1483/134",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9163533560163,
+    "clearance": 37591229291024
+  },
+  {
+    "id": "rows/template/1483/135",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 10095254807078,
+    "clearance": 48331231245098
+  },
+  {
+    "id": "rows/template/1483/136",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7137143944517,
+    "clearance": 42374761535453
+  },
+  {
+    "id": "rows/template/1483/137",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11971655726383,
+    "clearance": 58616485238403
+  },
+  {
+    "id": "rows/template/1483/138",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11223304470791,
+    "clearance": 73473708265775
+  },
+  {
+    "id": "rows/template/1483/139",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6071002130242,
+    "clearance": 52531852423917
+  },
+  {
+    "id": "rows/template/1483/140",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12058059501429,
+    "clearance": 60972207427787
+  },
+  {
+    "id": "rows/template/1483/142",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 9242453981631,
+    "clearance": 32714639443536
+  },
+  {
+    "id": "rows/template/1483/143",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 15433824450408,
+    "clearance": 70414344446619
+  },
+  {
+    "id": "rows/template/1483/144",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12869804473852,
+    "clearance": 68939486329309
+  },
+  {
+    "id": "rows/template/1483/145",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11270742353452,
+    "clearance": 18625812939824
+  },
+  {
+    "id": "rows/template/1483/146",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 16737935519089,
+    "clearance": 72928490465700
+  },
+  {
+    "id": "rows/template/1483/147",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 5706079663142,
+    "clearance": 36550125031937
+  },
+  {
+    "id": "rows/template/1483/148",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6633376469624,
+    "clearance": 23923080603211
+  },
+  {
+    "id": "rows/template/1483/149",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11476472205674,
+    "clearance": 43012210687457
+  },
+  {
+    "id": "rows/template/1483/150",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 12703336332436,
+    "clearance": 98743517960339
+  },
+  {
+    "id": "rows/template/1483/151",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 11226325225967,
+    "clearance": 24605234813690
+  },
+  {
+    "id": "rows/template/1483/152",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 9218378759104,
+    "clearance": 24523110137197
+  },
+  {
+    "id": "rows/template/1483/153",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 4773000095253,
+    "clearance": 17958966081865
+  },
+  {
+    "id": "rows/template/1483/154",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6048805672986,
+    "clearance": 80259302004743
+  },
+  {
+    "id": "rows/template/1483/155",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7762872581740,
+    "clearance": 17554822638214
+  },
+  {
+    "id": "rows/template/1483/156",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7958157697925,
+    "clearance": 29483753716430
+  },
+  {
+    "id": "rows/template/1483/157",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 8965436324331,
+    "clearance": 34759730031205
+  },
+  {
+    "id": "rows/template/1483/158",
+    "winner": 9454,
+    "size": 151936,
+    "effect": 6865508192767,
+    "clearance": 11728272014354
+  },
+  {
+    "id": "rows/template/1483/159",
+    "winner": 2753,
+    "size": 151936,
+    "effect": 7652313495107,
+    "clearance": 11758139067377
+  }
+]

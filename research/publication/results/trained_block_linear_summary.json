@@ -1,0 +1,41 @@
+{
+  "baseline": 0.53125,
+  "fits": [
+    {
+      "seed": 521,
+      "accuracy": 0.640625,
+      "eligible": 46,
+      "observed": 43,
+      "linear": 0,
+      "cubic": 0,
+      "adaptive": 0,
+      "max_leaves": 0,
+      "median_shift": 0.5388433039188385,
+      "seconds": 9.994484930910403
+    },
+    {
+      "seed": 619,
+      "accuracy": 0.546875,
+      "eligible": 46,
+      "observed": 44,
+      "linear": 0,
+      "cubic": 0,
+      "adaptive": 0,
+      "max_leaves": 0,
+      "median_shift": 0.6671841144561768,
+      "seconds": 10.581730598933063
+    },
+    {
+      "seed": 733,
+      "accuracy": 0.546875,
+      "eligible": 46,
+      "observed": 46,
+      "linear": 0,
+      "cubic": 0,
+      "adaptive": 0,
+      "max_leaves": 0,
+      "median_shift": 0.14424622058868408,
+      "seconds": 9.527344716800144
+    }
+  ]
+}
