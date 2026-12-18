@@ -1,0 +1,7 @@
+# Follow-up at the query projection
+
+I added this exploratory study after the pilot, before seeing the held-out effects. The final MLP fits can change how a read influences the answer while the actual read stays fixed. To test the read directly I change the query rows of the layer 22 projection. Because the short convolution acts separately on each coordinate, this leaves the inputs to the key, value and gate calculations fixed. I use the same discovery rule, prompts, labels and five seeds as in the final projection comparison.
+
+I fit rank-four adapters on the same reviews, with the same development rule and step and scale grids. I measure the original read and the new one, the ablation effects E, and the full vocabulary winner. I report every seed even if the model fails to learn the sentiment coding task. I count changes in the sign of the normalized query coordinate at the final position and report how often the effect clears the same 0.05 logit threshold in both directions. I check selected examples by folding the update into the actual projection matrix and recomputing the recurrence.
+
+As a separate controlled intervention I remove the selected query row from the model and repeat the evaluation. I also test a sign change in that row and removal of the matched channel. I keep the original query normalization in the network, so changing the pre-normalization row can rescale other reads. These targeted edits establish what is possible under a specified update. Their frequencies do not estimate how often a trained adapter causes such changes.

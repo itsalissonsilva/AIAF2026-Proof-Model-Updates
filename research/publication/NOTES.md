@@ -1,4 +1,10 @@
-# Publication-phase research log · 2026-12-14
+# Publication-phase research log · 2026-12-17
+
+## Qwen3.5 memory reads · 17 December 2026
+
+I found four prompts where a trained query adapter kept the correct next token and reversed the effect of one memory read. All four came from one seed on the additional panel. I also constructed a rank-one edit that keeps every winner on the original 256 prompts while reversing the effect on two correct answers. That guarantee begins at the captured final-layer inputs.
+
+[Results and examples](MECHANISM.md) · [Bound derivation](MECHANISM_METHOD.md) · [Query certificate](QUERY_CERTIFICATE.md) · [Reproduction](REPRODUCE_MECHANISM.md)
 
 ## Two-site Qwen study · 15 December 2026
 
