@@ -1,0 +1,5 @@
+# Follow-up on the size of the query update
+
+The eight new fits yielded no primary events, and their matrix norms were all smaller than that of seed 3881. I use the same 576 prompts to examine this difference, so this follow-up is exploratory. I evaluate all nine fits at their selected norm, at norm 3 and at the original large norm rounded to 8.85. I scale the output factor after selection and score sentiment accuracy again. I retain every seed and check reversals by merging the update into the weights. I also evaluate the original four examples separately. The intervention on the size of an update leaves its direction fixed and can reduce task performance. I keep those results separate from the replication at the selected sizes.
+
+In the original four cases I replace the contribution from the other coordinates of head 12 while retaining the base read. I also do the converse. The read here includes its value vector. These substitutions use the last token only and leave the other heads and earlier positions at their base values. I count signs and threshold crossings separately.
