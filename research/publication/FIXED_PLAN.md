@@ -1,0 +1,5 @@
+# Selection at the deployed matrix norms
+
+The first matched two-site run missed the two-point accuracy tolerance after rescaling. I change only the selection procedure, seeds and evaluation prefixes. I keep the original adaptation data, evaluation labels, three methods and target of 128 correct development predictions. At every even step from 2 to 32 I normalize both matrices to 0.8 before scoring the development examples. I select by absolute distance to 128 and then cross-entropy. This defines a new fitting procedure and leaves the original matched study intact.
+
+I use five new seeds (7517, 7541, 7583, 7621, 7669) and the following 128 unused prefixes from each source, starting after the 640 previously used nonpilot examples. My descriptive tolerance remains an absolute difference of two percentage points in average sentiment accuracy between template and each comparator. I report the paired intervals regardless of the outcome. The sentiment test and the suggestion task are reused and the change followed an observed accuracy difference. Only the new natural prefixes and training seeds are fresh.
