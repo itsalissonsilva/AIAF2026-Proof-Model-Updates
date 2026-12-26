@@ -1,4 +1,14 @@
-# Collaborator brief · 17 December 2026
+# Collaborator brief · 26 December 2026
+
+## What I would like to check independently
+
+I obtained a proof or a reversing matrix for every one of 8,448 comparisons on the final projection of Qwen3.5-0.8B. The reduction uses the two inputs to the same edited matrix and an interval for the ratio of the two RMS denominators. An independent review of the reduction from the captured tensors to the Gram matrices would help, since both rational checks start from the same capture. The small Lean proof assumes those bounds.
+
+I would also like to check the upstream intervention on another architecture. In 22 cases at a common rescaled norm the same read had opposite effects after I replaced the other contributions of its head. These observations came from six prompts. No event passed the threshold in the 24 fits at their selected sizes. The rescaling reduced sentiment accuracy by 6.90 percentage points.
+
+For two edited Qwen3-1.7B layers I matched both matrix norms and obtained similar average task accuracy after changing checkpoint selection. Numerical coverage remained high. The estimated template advantage and the replicated advantage of paired protection both have intervals crossing zero. The evidence supports the decision procedure more strongly than either training prescription.
+
+[Validation results](VALIDATION.md) · [Proof](PAIR_PROOF.md) · [Reproduction](REPRODUCE_VALIDATION.md) · [Paper](paper/manuscript.pdf)
 
 ## Qwen3.5 memory reads · 17 December 2026
 

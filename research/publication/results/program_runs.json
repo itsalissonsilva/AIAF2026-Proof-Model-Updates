@@ -1,0 +1,87 @@
+{
+  "runs": [
+    {
+      "run": "read_replication",
+      "id": "6b2fb351b24e6835cb6c4557",
+      "device": "a10g-small",
+      "timeout_minutes": 23,
+      "status": "COMPLETED",
+      "seconds": 117.20158915899992,
+      "transformers": "5.3.0"
+    },
+    {
+      "run": "pair_statistics",
+      "id": "6b2fb3e2b24e6835cb6c470a",
+      "device": "a10g-small",
+      "timeout_minutes": 12,
+      "status": "COMPLETED",
+      "seconds": 57.473491034999824,
+      "transformers": "5.3.0"
+    },
+    {
+      "run": "completion_retry",
+      "id": "6b2fb5c0b24e6835cb6c4c16",
+      "device": "a10g-small",
+      "timeout_minutes": 28,
+      "status": "COMPLETED",
+      "seconds": 334.41388905200074,
+      "transformers": "4.57.6"
+    },
+    {
+      "run": "norm_replay",
+      "id": "6b2fb62bb24e6835cb6c4d0e",
+      "device": "a10g-small",
+      "timeout_minutes": 15,
+      "status": "COMPLETED",
+      "seconds": 206.35604507999983,
+      "transformers": "5.3.0"
+    },
+    {
+      "run": "joint_matched",
+      "id": "6b2fb7071ba84414f2969d84",
+      "device": "a10g-small",
+      "timeout_minutes": 21,
+      "status": "ERROR",
+      "reason": "The original single-token helper required a different text representation of the space before A. No test scores from this attempt enter the comparison."
+    },
+    {
+      "run": "joint_matched_retry1",
+      "id": "6b2fb8331ba84414f296a031",
+      "device": "a10g-small",
+      "timeout_minutes": 21,
+      "status": "COMPLETED",
+      "seconds": 209.86419940000087,
+      "transformers": "4.57.6"
+    },
+    {
+      "run": "confirm_read",
+      "id": "6b2fb84ab24e6835cb6c52b8",
+      "device": "a10g-small",
+      "timeout_minutes": 24,
+      "status": "COMPLETED",
+      "seconds": 399.755734601,
+      "transformers": "5.3.0"
+    },
+    {
+      "run": "joint_fixed",
+      "id": "6b2fba1ab24e6835cb6c5859",
+      "device": "a10g-small",
+      "timeout_minutes": 15,
+      "status": "COMPLETED",
+      "seconds": 200.24721659399984,
+      "transformers": "4.57.6"
+    },
+    {
+      "run": "pair_holdout",
+      "id": "6b2fba3db24e6835cb6c58b3",
+      "device": "a10g-small",
+      "timeout_minutes": 12,
+      "status": "COMPLETED",
+      "seconds": 59.82379208400016,
+      "transformers": "5.3.0"
+    }
+  ],
+  "rate_usd_per_hour": 1.0,
+  "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+  "notes": "Application time excludes setup and downloads. Jobs overlapped. The failed attempt has no application timing."
+}

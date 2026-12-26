@@ -6,15 +6,15 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
-\title{Certifying Next-Token Decisions\\under Low-Rank Transformer Updates}
+\title{Certifying Decisions and Memory Read Effects\\under Low-Rank Transformer Updates}
 \author{Anonymous research draft}
 \date{}
+\urlstyle{same}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study which changes to a learned weight matrix preserve a model's next-token decision. We give a fixed-trace verifier for low-rank updates to the final MLP down projection, including an exact sign test through Gemma's post-MLP normalization and a vocabulary-wide clearance test for Qwen. A second family constrains the effective update in a learned row space, making the comparison independent of the chosen factorization. \input{abstract_results.tex}
-On 80 fresh requests across five Qwen seeds, template protection raised the share of standard prompts with a certified winner from 18.0\% to 96.25\% at a common effective update budget. Held-out sentiment accuracy was 75.3\% and 75.4\%, respectively. With updates trained jointly in two Qwen blocks, 512 natural prefixes elicited 289 different winners. A numerical cubic enclosure covered 96.9\% of prompt--seed--method cases across all pairs of update scales, compared with 55.4\% using a scalar readout bound. The advantage of template protection was uncertain on these texts. The guarantees concern encoded activations at specified prefixes. Response-level behavior requires independent evaluation.
+A low-rank update can preserve the next token while changing how a model uses a memory read. We study both properties on fixed transformer traces. On Gemma, a directional test through the nonlinear suffix certifies 964 of 966 initially positive margins. On Qwen3-1.7B, protecting template activations during fitting raises vocabulary-wide coverage from 18.0\% to 96.25\% on formatted prompts at a common effective matrix budget. The advantage is uncertain on natural text with two edited blocks. For Qwen3.5-0.8B we compare the intact and ablated executions under a shared final projection update. On 3,840 comparisons we prove sign preservation throughout the allowed family in 2,018 and give strict reversing matrices in 1,822. In a separate experiment with 24 new query fits, 22 correct answers retained their winner while the effect reversed after rescaling. None met the reversal threshold at the selected sizes. The guarantees start at encoded activations and concern specific prefixes.
 \end{abstract}
 
 \section{Introduction}
@@ -23,7 +23,11 @@ A weight update may leave selected neurons unchanged while altering the computat
 We distinguish three levels. Structural preservation controls affine action. Internal functional preservation controls the effect on a trace through the nonlinear suffix. A decision certificate proves a strict inequality for a named pair of outputs. The experiment follows these three quantities on the same adaptation runs rather than using benchmark refusal as a proxy for all three.
 
 Our main comparison uses two equally sized sets of possible weight changes. We learn their input row spaces by fitting ordinary and template-protected adapters. We ask how often every matrix in each set preserves the original next token at a fixed prompt. The distinction matters even when both fitted adapters preserve every observed decision. We then move the first update upstream through attention, permit a second independent update at the output of the last MLP, and ask whether the earlier training effect extends to unformatted continuations.
+We also compare two executions of a single model under a shared weight update. A fixed contribution can help an answer in one context and hurt it in another. This comparison requires controlling the normalization of both executions, even when only their logit order is of interest.
+
 \section{Related work}
+Shang et al.~\cite{shang} verify membership in a declared class of parameter changes. Our question concerns the output property that follows from such membership. Anani et al.~\cite{anani} study whether component selection is stable to edits of the discovery dataset. We hold the selected coordinate fixed and vary the weights. Our ratio test uses quadratic completion and interval subdivision to verify the sign of an intervention under a shared update.
+
 Weight-perturbation verification already bounds classifier margins under parameter changes \cite{weng,tsai}. Transformer verification and automatic linear-relaxation propagation address attention or general computational graphs \cite{shi,xu}. Differential verification keeps correlation between two networks through their intermediate computations \cite{reludiff,neurodiff}. Incremental verification transfers proof search across weight updates, while shared certificates reuse abstractions across inputs \cite{ivan,shared}. Our frozen-prefix trace similarly amortizes work. We also exploit an exact, architecture-specific readout and characterize the perturbation set of a fixed-input-factor LoRA family.
 
 LoRA factors parameter updates \cite{lora}; Gradient Projection Memory projects updates using important previous-task activations \cite{gpm}; Safe LoRA uses a projector derived from base-to-aligned weight differences \cite{safelora}. Our input-basis training comparison addresses the importance of the fitting population, while our verifier can accept factors produced by any of these training procedures. Causal work isolates refusal directions in activations \cite{arditi}, and shallow-alignment experiments motivate testing context and response length \cite{qi}. We use a small binary refusal-judgment readout as a diagnostic and retain the distinction from harmful compliance in generated responses. The producer/checker separation follows proof-carrying code and neural verification proof production \cite{necula,isac}.
@@ -111,10 +115,12 @@ A relocation study places one actually trained adapter at different depths with 
 \caption{Exploratory Gemma results. Circles in the adaptation panel are seed-level outcomes. Certificate coverage uses originally positive context-specific preferences. Numerical depth bounds and exact fixed-suffix certificates have different scopes.}
 \end{figure}
 
+\input{validation.tex}
+
 \section{Limitations}
 The Qwen integer check starts from a captured residual and projection input. It trusts the capture, correspondence to the checkpoint, preprocessing and integer producer. The Gemma and two-site Qwen block extensions test real-arithmetic bounds numerically. The latter crosses one complete attention block and assumes two specified sites and a frozen incoming trace. Full floating-point certification from input bytes, arbitrary distributed updates and complete rollout verification remain open.
 
-The row-space guarantee is local to the selected prompts. The initial binary prompts end with repeated formatting tokens. Our natural continuations omit that formatting and supply a distinct comparison. Changes in position, role, literal tokens and semantics remain confounded. The main comparison shares a training set across seeds. The exploratory news studies do not establish a task-independent effect. The second panel was designed after examining the first. The intervals quantify variation within these panels with only five seeds per study. Similar task point estimates leave room for material differences. Independent, blinded review of generated responses and further replications would strengthen the behavioral evidence.
+The row-space guarantee is local to the selected prompts. The initial binary prompts end with repeated formatting tokens. Our natural continuations omit that formatting and supply a distinct comparison. Changes in position, role, literal tokens and semantics remain confounded. The main comparison shares a training set across seeds. The exploratory news studies do not establish a task-independent effect. The second panel was designed after examining the first. Several training comparisons have only five independent seeds. Similar task point estimates leave room for material differences. Independent, blinded review of generated responses and further replications would strengthen the behavioral evidence.
 
 \section*{Reproducibility}
 The accompanying code includes the capture and fitting routines, pinned inputs, numerical and integer verification, per-item outcomes, Lean checks, timing records and procedures for reproducing each analysis. Raw generated answers are excluded from public artifacts.
@@ -122,6 +128,9 @@ The accompanying code includes the capture and fitting routines, pinned inputs, 
 \section{Sufficient block bounds}
 RMS normalization $v/\sqrt{\epsilon+\norm{v}^2/n}$ has local Jacobian operator norm at most the reciprocal of the minimum denominator on the segment. A fixed RoPE transformation preserves Euclidean norm. Repeating a key or value across $g$ groups multiplies a Frobenius bound by $\sqrt g$. Expand the attention score and value products by differencing one argument at a time. On fixed non-empty masks the row softmax Jacobian has spectral norm at most $1/2$, since the absolute row sum is $2p(1-p)$. The difference of two probability rows has Euclidean norm at most $\sqrt2$. For gated products use the reference infinity norm and an error bound for each argument. For the tanh approximation of GELU, the derivative magnitude is at most $7/4$: writing $t=c(x+dx^3)$, the additional term above one in absolute size is bounded by $\tfrac32 |t|\operatorname{sech}^2t\leq\tfrac34$. A residual adds the errors from its two branches. These inequalities concern real-valued operators. The depth experiment substitutes numerical reference activations and matrix norm estimates to diagnose slack.
 
+\input{proof_appendix.tex}
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

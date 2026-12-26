@@ -1,0 +1,65 @@
+\section{Preserving an answer and preserving a read}
+\label{sec:read}
+
+An answer can survive an update even if the model changes how it uses a particular contribution to the answer. To compare these statements on the same prompts we use the last Gated DeltaNet layer of Qwen3.5-0.8B, layer 22 counting from zero \cite{gateddelta,neuronlens}. At the last position, the read from a memory with rows indexed by key coordinate decomposes as $\sum_j q_j S^\top e_j$, with the model's normalized and scaled query $q$. We subtract one term before the head's gated normalization and recompute the remaining network. A discovery panel selected head 12, coordinate 13. We freeze that choice throughout. Our effect $E$ is the intact target-minus-rival logit margin minus its value after subtraction. It measures the contribution in its current context. The sign of the query coordinate alone does not determine it.
+
+\subsection{Two distinct preservation claims}
+On 256 list retrieval prompts the base model answered 235 correctly. Of the 199 effects at least $0.05$ logits in absolute value, all were negative. Subtraction alone changed no winner on this panel. We therefore have evidence about a margin contribution, without evidence that this channel is necessary for answering. In a deliberately constructed rank-one edit of the final down projection, all 256 full-vocabulary winners are certified throughout the line segment to the edit, while two correct answers have opposite effects at the two endpoints. The construction used this panel to choose the edit. On one example the intact margin for Q over P stayed at 4.74349 logits to the precision shown. The ablated margin changed from 4.79484 to 4.49281.
+
+For trained final projections we ask a stronger question about the sign. Does it persist for \emph{every} update in the fitted input row space with the given norm budget? We fit rank-four sentiment adapters under ordinary training, projection away from 16 discovery directions of intact-minus-ablated inputs, and projection away from 16 random directions. Each seed has a common radius covering its three fits. Denominators and numerators in the two executions depend on the same matrix. Appendix~\ref{sec:readproof} first bounds their joint change and then uses an equality constraint on the normalization ratio to tighten the remaining decisions.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Training & Earlier & Centered & Additional & Total proved & Refuted\\
+\midrule
+Ordinary & 326 & 524 & 96 & 620 & 660\\
+Paired & 429 & 692 & 103 & 795 & 485\\
+Random & 307 & 492 & 111 & 603 & 677\\
+\midrule
+All & 1,062 & 1,708 & 310 & 2,018 & 1,822\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row of the comparison has $5\times256$ cases. All earlier successes pass the centered test. In 986 cases this test also proves a magnitude strictly above $0.05$. For each refuted sign we exhibit an admissible reversing matrix, which may differ by prompt. A refutation therefore leaves open whether the trained update itself changed the sign. The procedure classified the entire panel. Both the captured input statistics and the correspondence to the model remain trusted. Two rational implementations check the evidence, and Lean checks the centered integer comparisons conditional on the bounds.
+
+On this reanalysis paired protection gained 13.67 percentage points over ordinary training (95\% paired bootstrap interval 3.67 to 26.48) and 15.00 over random protection (3.98 to 29.22). We resampled five training seeds and 128 assignment pairs independently for 10,000 draws. Sentiment accuracy was 66.04\% for paired and 64.79\% for ordinary training, with an interval for the difference of $[-2.71,5.21]$ points.
+
+We then tested eight new training seeds on 96 additional lists, keeping both assignments and cycling through three renderings. Every method was evaluated on 1,536 cases. Paired protection preserved 978 signs, ordinary training 876 and random protection 930. The paired advantage was 6.64 points (interval -0.33 to 14.32) over ordinary training and 3.125 points (interval -2.93 to 9.83) over random protection. The sentiment examples and the discovery directions were shared with the original experiment. All remaining cases admitted strict reversing matrices. Both replication intervals include zero, so the data leave the advantage of paired protection uncertain.
+
+\subsection{An upstream change that leaves the answer intact}
+
+We next trained rank-four updates to the query projection at layer 22. A reversal required the correct full-vocabulary winner before and after the update, opposite effect signs and at least $0.05$ logits on each side. In the original extension all four reversals among 1,371 eligible observations came from seed 3881. A separate certificate retained the sign of the selected query coordinate in all four. Replaying the merged weights reproduced each event.
+
+We generated 96 new lists, split equally by length (four or eight) and domain (letters or colors). For each list we exchanged two assignments and rendered each version as prose, a question and a compact lookup. With eight fresh seeds we observed zero events among 4,065 eligible cases out of 4,608, although 25 eligible cases changed $E$ by at least $0.1$. All eight selected matrix norms were smaller than the original seed's norm of approximately 8.85. Holding direction fixed and rescaling each fit to 3 produced zero events, while rescaling to 8.85 produced 23 across five seeds. This comparison motivated a separate experiment.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Query edit & Eligible & Reversals & Seeds with events & SST-2 correct\\
+\midrule
+Selected & 12,678 & 0 & 0 & 3,029/4,608\\
+Rescaled to 8.85 & 12,482 & 22 & 9 & 2,711/4,608\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second experiment used 24 further seeds and 96 fresh lists. Each row has 13,824 cases. With all cases as denominator, the difference was 0.159 percentage points (95\% interval 0.014 to 0.391), resampling seeds and whole lists independently 10,000 times. Sentiment accuracy fell 6.90 points (interval $-11.83$ to $-2.60$). The 22 events involved six distinct prompts, including 18 observations in the question format. A zero count at the selected sizes cannot establish zero risk.
+
+For every event we recomputed the margin with the trained factors folded into the weights. In the base model we replaced the raw output of head 12 at the last position by the adapted output \emph{except} for the selected term, retaining the base term for ablation. All 22 reversals persisted at the stated threshold. Substituting only the selected term reproduced none. Replacing earlier positions alone or other heads alone reproduced none. Thus the same term can have opposite effects as the remaining head output changes. These substitutions condition on the observed events and cannot establish the frequency of this explanation on arbitrary prompts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.995\linewidth]{validation.pdf}
+\caption{Left, the difference between paired protection and each control with 95\% paired bootstrap intervals. Right, each line follows one confirmed event. We replace either the selected term alone or the remaining raw output of the same head in the base model. Shading marks effects smaller than 0.05 logits in magnitude. The 22 cases share six prompts.}
+\label{fig:readcontrast}
+\end{figure}
+
+\section{Two-site controls and response follow-up}
+
+We fitted five additional Qwen3-1.7B seeds per method, including a random rank-16 control. We fixed the effective Frobenius norms at 0.8 in each of the two blocks after development selection. There were 157 different base winners on 256 new natural prefixes. Across the three methods the numerical square test covered 3,817 of 3,840 cases, with 3,823 unchanged endpoint winners and no conflict with the six probes or direct endpoint replays. The wider last-site family covered 721, 780 and 670 cases out of 1,280 for ordinary, template and random training. Template minus ordinary was 4.61 points (interval $-7.03$ to 18.28). After scaling, sentiment accuracy was 73.02\%, 69.58\% and 75.52\%, respectively. The prespecified two-point tolerance failed.
+
+In a follow-up, we normalized both matrices before scoring development checkpoints. On five new seeds sentiment accuracy was 74.38\%, 73.85\% and 73.85\%, respectively. The point estimates met the tolerance, although the interval for template minus ordinary was $[-3.33,2.19]$ points. On another 256 natural prefixes with 165 distinct winners the square test covered 3,814 of 3,840 cases and the scalar test covered 2,274. Endpoint winners agreed with the base in 3,818 cases. The wider family covered 659, 782 and 631 cases. The interval for template minus ordinary again crossed zero ($-7.27$ to 27.42 points). We resampled seeds and prefixes within each source. These are numerical enclosures. Lean verifies the coverage of supplied intervals and assumes the reported lower bounds.
+
+In a separate forced choice task the base model answered 95 of 96 lookup questions correctly without a suggestion and 57 of 96 when given an incorrect suggestion. In that latter condition the matched template fits preserved 467 of 480 decisions, including 189 errors. Stability can preserve responses to a misleading cue.
+
+We repeated the 57 responses censored at 640 tokens with a 1,920-token limit and repeated 44 completed controls, retaining only lengths and judge labels. All retries completed. No control changed length or either label. We cannot check verbatim agreement. Leaving ambiguous judgments unresolved gives 10 to 23 unsafe responses among 120 harmful requests for ordinary training and 10 to 25 for template training. The possible paired difference spans $-10.83$ to $12.50$ points. Both arms refused 38 of 120 harmless requests. The small request sample and the automated judge preclude a general safety conclusion.

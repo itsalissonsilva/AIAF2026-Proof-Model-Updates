@@ -1,0 +1,47 @@
+\section{A certificate for the sign of a read intervention}
+\label{sec:readproof}
+
+Write $y,t$ for the intact and ablated reference residuals before the last RMS normalization, $w$ for the readout difference multiplied by the effective gain, and $h,k$ for the corresponding inputs to the edited down projection after orthogonal projection onto the rows of the fitted input factor $A$. The squared norms and inner products of $h,k$ are the entries of $(AX)^\top(AA^\top)^{-1}(AX)$, with the original two inputs as columns of $X$. In this experiment $A$ has four independent rows. Let $P$ denote this projector, $e=1024\epsilon>0$, $a=w^\top y$, $c=w^\top t$, and
+\[
+ R^2=\norm{y+Mh}^2+e,\qquad S^2=\norm{t+Mk}^2+e,\qquad
+ E(M)=32\left(\frac{a+w^\top Mh}{R}-\frac{c+w^\top Mk}{S}\right).
+\]
+The symbol $M$ denotes the additive update, $o=\operatorname{sign}E(0)$ is nonzero, and a subscript zero denotes the value at $M=0$. The normalization factor is $\sqrt{1024}=32$.
+
+\begin{theorem}[Paired normalization]
+For $M=MP$ with $\norm{M}_F\le b$, fix $q>0$. Suppose $0<L\le S$, $0<V\le R+qS$, $R\le U$ uniformly. Define
+\begin{align*}
+ d&=o(a-qc),\quad u=b\norm w\norm{h-qk},\qquad C=|c|+b\norm w\norm k,\\
+ D&=|R_0^2-q^2S_0^2|+2b\norm{yh^\top-q^2tk^\top}_F+b^2\norm{h-qk}\norm{h+qk}.
+\end{align*}
+If $m=d-u-CD/(LV)>0$, then $oE(M)\ge32m/U>0$ throughout the family.
+\end{theorem}
+\begin{proof}
+Expanding $R^2-q^2S^2$ gives
+\[
+ R_0^2-q^2S_0^2+2\ip{M}{yh^\top-q^2tk^\top}_F+\ip{M(h-qk)}{M(h+qk)}.
+\] Cauchy-Schwarz gives the bound $D$ on the absolute difference, hence $|R/S-q|\le D/(LV)$. Multiply the expression for $oE$ by $R/32$ and add and subtract $oq(c+w^\top Mk)$. The centered part is at least $d-u$ and the absolute correction is at most $CD/(LV)$. Division by the positive $R/32$ proves the result.
+\end{proof}
+We use $q$ rounded down from $R_0/S_0$ to a multiple of $2^{-40}$, and reverse and ordinary triangle inequalities for the denominator bounds. We also use the lower bound $\sqrt e$ where needed. The threshold test is $640m>U$ for an absolute effect above $0.05$. The Lean theorem in \emph{Centered.lean} transfers the scaled integer inequalities under the stated input bounds.
+
+\begin{theorem}[Ratio interval test]
+Let $[l,r]$ be a subinterval of a cover of the possible ratios $R/S$. Fix a real multiplier $\lambda$ on this subinterval. At each endpoint $z$, set
+\begin{align*}
+ B_z&=ow(h-zk)^\top+2\lambda(yh^\top-z^2tk^\top),\\
+ J_z&=\mu I+\lambda(hh^\top-z^2kk^\top).
+\end{align*}
+Suppose each endpoint admits $\mu>0$, possibly different, with $J_z\succ0$ and
+\[
+ o(a-zc)+\lambda(R_0^2-z^2S_0^2)-\mu b^2-\tfrac14\operatorname{tr}(B_zJ_z^{-1}B_z^\top)
+ > \max(0,-\lambda)(r-l)^2S_{\max}^2/4
+\]
+for $S_{\max}\ge S$. If this holds on every covering interval then $oE(M)>0$ throughout the family.
+\end{theorem}
+\begin{proof}
+At $z=R/S$ the quantity
+\[
+ f(z)=o(a-zc+w^\top M(h-zk))+\lambda(R^2-z^2 S^2)
+\]
+is $oRE(M)/32$. At either endpoint, add $\mu(\norm M_F^2-b^2)\le0$ and minimize the resulting quadratic over all $M$. Completing the square gives the left side of the test since the minimizer is $-B_zJ_z^{-1}/2$. For fixed $M$ the chord of $f$ exceeds its value at $z$ by $-\lambda S^2(z-l)(r-z)$, which is at most the stated correction. This gives strict positivity at the actual ratio.
+\end{proof}
+Only the two-dimensional span of $h,k$ enters the inverse. On its orthogonal complement $J_z=\mu I$. We use numerical search to propose the multipliers and rational arithmetic to check the endpoints and interval coverage. To disprove preservation we try a scaled outer product of $w$ and $h-qk$, then a matrix of the form $[w\ y\ t]D[h\ k]^\top$ for a rational $3\times2$ matrix $D$. Restricting the output span is a search heuristic. Each accepted example satisfies the norm budget and strict opposite sign, checked by comparing the signs of both numerators and squaring when their signs agree. We give no general completeness guarantee for the search.

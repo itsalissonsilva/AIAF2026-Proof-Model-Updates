@@ -1,4 +1,14 @@
-# Publication-phase research log · 2026-12-17
+# Publication-phase research log · 2026-12-26
+
+## Validation on 26 December 2026
+
+I replayed the older results in scratch space, including 20 regenerated outputs, the original residual and suffix tests and the Lean inputs. The first test runner collected no tests in two files. I reran them with pytest and checked that all nine tests passed.
+
+I recovered the original four reversals. Eight fresh fits gave none, which led me to rescale the updates while keeping their directions. A further 24 fits on fresh lists reproduced the difference between selected and rescaled sizes. I used the original 15 final-projection fits to derive the centered inequality and the ratio test, then tested eight new fits per method on 192 fresh prompts. The replication intervals for the training advantage span zero.
+
+The first matched two-site attempt stopped because the helper rejected the token with a leading space. I checked decoding and prefix tokenization explicitly before repeating it. Matching both norms after selection missed the accuracy tolerance. I then moved normalization into checkpoint selection and tested five new seeds on another 256 prefixes. I also reran all 57 censored generations with a longer limit and retained only measurements. The [run ledger](results/program_runs.json) includes the failed attempt.
+
+[Validation results](VALIDATION.md) · [Proof](PAIR_PROOF.md) · [Reproduction](REPRODUCE_VALIDATION.md) · [Paper](paper/manuscript.pdf)
 
 ## Qwen3.5 memory reads · 17 December 2026
 

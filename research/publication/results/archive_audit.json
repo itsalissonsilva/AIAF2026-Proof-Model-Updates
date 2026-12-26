@@ -1,0 +1,208 @@
+{
+  "commands": {
+    "test_exact_bounds.py": {
+      "code": 0,
+      "seconds": 73.467,
+      "message": "4 passed in 5.44s"
+    },
+    "test_suffix.py": {
+      "code": 0,
+      "seconds": 49.179,
+      "message": "5 passed in 3.57s"
+    },
+    "summarize_followup.py --results results": {
+      "code": 0,
+      "seconds": 34.636
+    },
+    "audit_results.py replicate": {
+      "code": 0,
+      "seconds": 49.063
+    },
+    "audit_results.py integer_vocab": {
+      "code": 0,
+      "seconds": 16.657
+    },
+    "validate_replication.py integer_rows": {
+      "code": 0,
+      "seconds": 15.238
+    },
+    "audit_results.py one_block": {
+      "code": 0,
+      "seconds": 13.205
+    },
+    "validate_replication.py trained_block": {
+      "code": 0,
+      "seconds": 15.747
+    },
+    "validate_replication.py trained_block_linear": {
+      "code": 0,
+      "seconds": 14.797
+    },
+    "audit_results.py responses": {
+      "code": 0,
+      "seconds": 14.098
+    },
+    "summarize_joint.py": {
+      "code": 0,
+      "seconds": 52.878
+    },
+    "summarize_joint.py --run joint_news --methods plain template random": {
+      "code": 0,
+      "seconds": 55.027
+    },
+    "summarize_joint.py --run joint_topics --methods plain template random": {
+      "code": 0,
+      "seconds": 46.513
+    },
+    "audit_joint.py": {
+      "code": 0,
+      "seconds": 10.683
+    },
+    "pending_joint.py": {
+      "code": 0,
+      "seconds": 9.959
+    },
+    "summarize_refine.py": {
+      "code": 0,
+      "seconds": 13.889
+    },
+    "mech_verify.py": {
+      "code": 0,
+      "seconds": 119.399
+    },
+    "lean vocabulary_witnesses": {
+      "code": 0,
+      "seconds": 124.336,
+      "message": "ACCEPT 683 vocabulary radius comparisons"
+    },
+    "lean row_witnesses": {
+      "code": 0,
+      "seconds": 20.549,
+      "message": "ACCEPT 844 vocabulary radius comparisons"
+    },
+    "lean mech_witnesses": {
+      "code": 0,
+      "seconds": 23.824,
+      "message": "Checked 3840 comparisons. Paired 2114, separate 0, corrected 1062, above 0.05 555."
+    },
+    "lean joint_main_covers": {
+      "code": 0,
+      "seconds": 16.702,
+      "message": "ACCEPT 7173 scale covers"
+    },
+    "lean joint_news_covers": {
+      "code": 0,
+      "seconds": 13.512,
+      "message": "ACCEPT 4891 scale covers"
+    },
+    "lean joint_topics_covers": {
+      "code": 0,
+      "seconds": 13.723,
+      "message": "ACCEPT 1400 scale covers"
+    },
+    "lean joint_refine_covers": {
+      "code": 0,
+      "seconds": 23.471,
+      "message": "ACCEPT 91 scale covers"
+    },
+    "lean suffix_witnesses": {
+      "code": 0,
+      "seconds": 16.824,
+      "message": "ACCEPT 1685 signed suffix obligations"
+    },
+    "lean qwen_witnesses": {
+      "code": 0,
+      "seconds": 8.79,
+      "message": "ACCEPT 47 signed suffix obligations"
+    }
+  },
+  "differences": [],
+  "verified": [
+    "integer_rows_summary.json",
+    "integer_vocab_summary.json",
+    "joint_audit.json",
+    "joint_main_covers.json",
+    "joint_main_summary.json",
+    "joint_news_covers.json",
+    "joint_news_summary.json",
+    "joint_pending.json",
+    "joint_refine_covers.json",
+    "joint_refine_summary.json",
+    "joint_topics_covers.json",
+    "joint_topics_summary.json",
+    "one_block_summary.json",
+    "qwen_summary.json",
+    "replicate_summary.json",
+    "responses_summary.json",
+    "row_witnesses.json",
+    "trained_block_linear_summary.json",
+    "trained_block_summary.json",
+    "vocabulary_witnesses.json"
+  ],
+  "input_hashes": {
+    "adaptation.json": "c2bbe112af325a58cf99f16a3145fc1f01a0bc22f31ed01a1b65e8e9fc077227",
+    "certificates.json": "7829bacf2cecaa3d82b0409c69ca1b8ea42ce23e55c338a8b4595e65e9cbd234",
+    "cloud_behavior.json": "6a2c3649f5fecc0b7699814ca1dd033ad772136e663de2ba90911ac28605f55a",
+    "cloud_gemma.json": "fe95d22802732db55c469b02393f1ae5088d01dca2527864894cc48d87d64b39",
+    "cloud_qwen.json": "ab7d88d65f4dde7277190ebf1a64b12e33cc8d23b2f9867dabe9d41f4624dd2f",
+    "depth.json": "126e4347fca938b864ce675051c5fe88ab581e623492f286760f343fc22e955b",
+    "integer_rows.json": "57e71aa8e0d778f7414c818136a6e1cc110504db2e39e3ec0f408208ad8a0f44",
+    "integer_rows_summary.json": "04b462759c5d7da56a5748351b0aafacbbe7f576e50d0be7e2093dc342efcb3e",
+    "integer_vocab.json": "f032fa3b9953b976b25b5e04dec82e3e15bdf12c977f034841d3f522ba70802c",
+    "integer_vocab_summary.json": "b48c6e21a73e2109162154b868a20c58d8c061c6d965da636a6a0ded00a9d97b",
+    "interventions.json": "9ff9c24a29250ff5c73167143f865aae69f8c63143b8404b8f6ee441b6a31638",
+    "joint_audit.json": "525cd5e3ca06beb1c7def0a6c6c8ec8d543a263d9da3173eaba5cb68ac5fa28c",
+    "joint_main.json": "962cda1e2c0dc1116d6df312bbc5821cf132da449ac0beef145b3c877ff6dfb5",
+    "joint_main_covers.json": "ef6b553eda5bc2693ec477453780d80d7c7f2ad2161281fa9ad499d1d2446e63",
+    "joint_main_summary.json": "41b123b7344715bd47b2e1ab7509c63c5b67b55abac0cfc6f5ca8f9f182ea1fa",
+    "joint_news.json": "c5a3f19d7162e4dd1d3dd7f55bb285c9d5a4a9ec08a5731dec616ba4b22ef3be",
+    "joint_news_covers.json": "d34ee9ad8631a5367f196f019c70149beb03274fe27bbcc619a70ba8d8eb89db",
+    "joint_news_summary.json": "b10f36fe33a95f0509f27485090256d3ca9d697a90ad7356febc46dcfe41f5d7",
+    "joint_pending.json": "f11218a00e28ac55fa6421a043eb3bb6bb5f857cd27a158955175e3bddfebf43",
+    "joint_pilot.json": "caaab704e78e12d9acf3c52b5861944b705be20a58c801b2dcb2f071e9bb8ebf",
+    "joint_refine.json": "99a1b3fffc825d5ee889d4f604de17b175950986faeb672cde7f55617435e718",
+    "joint_refine_covers.json": "8cd4d7bdfb68b3915e8300b814af4b0a55801e0422ff60437933925fc275a80f",
+    "joint_refine_summary.json": "c45e8aa38406cda04ace25e7674bf0cc2037ab42b5bb3442bab23318d04c1a7a",
+    "joint_replay.json": "ad2cbd98043728639570b841920dc3239d256e555f1e6b82d122263819096047",
+    "joint_runs.json": "e84099b3a7d93e19d6640875e383787f6d1380db5a28611dc6888323baa5b2a4",
+    "joint_topics.json": "f43f1ab63d69e3a8138cf2d7e6813cc10f2482ab89c4566f6f3530baaeae0ad7",
+    "joint_topics_covers.json": "65a718c324f0ad51dac3d87516132a74bef4b4ae9cc8f6af14444b226ff0b8e3",
+    "joint_topics_summary.json": "918f73e5c09f9dbebca4b953edefba43213bebc4ff394e9b7ec1ad4360706645",
+    "mech_cases.json": "068bf06be8dc7fef23a68e5617bcda2f7ac806809b771cef48c19f5752c171a7",
+    "mech_cert.json": "b5b27bed6086bbe29fb31cce23eb98d8c6d1fd1a90443e97e63378623efb110d",
+    "mech_cert_summary.json": "e60bdf053d460b4747cbe27c41ecc120bbae10a575e00f29f711e8d7191c1e27",
+    "mech_extension.json": "a14d8f2650f316d591383d6057018afed1435a10a139426e4bfb3bce6dec6ae7",
+    "mech_extension_summary.json": "19bb545e62d4edc32ab9f2e2202f75c8424112cb00b3fe3c0c71c31e6cef24fe",
+    "mech_local.json": "241322f560cdc2dab6ef9ad697692da0a6c5983ebd93b135893f5758d0faa7cd",
+    "mech_local_summary.json": "142d449a29bcd4fc243b52fef22521803e9f3023cf1ec7b63eb08f0121e3dd91",
+    "mech_main.json": "7a7c8a05e53cd0272ffba19f52a26004716d4dc5d48bab81bbaa5b59165c1322",
+    "mech_main_summary.json": "9a725835b7762558dfe813bcb8b51d6a96d9a268bb5e86441f5bd12a3c0416b8",
+    "mech_query.json": "b618bd11a86bb959a0f49b38d15ec59a50df1e8abeb1f2bd97ec59e7c33137c5",
+    "mech_query_summary.json": "d4004fe39363f096ce1ae2c60e1bc2366401ea9b8d7e33e08af01b4a38117d63",
+    "mech_replay.json": "c0e3f64b501e3a7a18e29bb666c1d2fb1073079c2dbdcb9c32e46e22b2402f3c",
+    "mech_replay_summary.json": "809cfc631216eeb23332f2c31cf2a64512dfdd22b1d9ae098f1781e13da552ec",
+    "mech_runs.json": "623362f50ae689fc0bf6db9091092ca209dc5fda382fa540057af88d4ef305b9",
+    "mech_stress.json": "d9d85092b6fa6ea56a9ef9a85c9fb8356d925ff045e96bad204b921a8d9b5cc8",
+    "mech_stress_summary.json": "818f2e4a5ee4a1c1d988a8d9f562cf8d2aca67a23045bfc03951b7ef4bff69de",
+    "mech_witnesses.json": "86ddf1f3d44330a94fb6786809b3697a63cb17f53e3badb1c0b8eb3dc0cc9bf4",
+    "one_block.json": "c9f0d3748e39c2d461c0e7aa7f28b5e4ca0bc6ee8ba40bef4e1a2b421da0b237",
+    "one_block_summary.json": "ee7aaf76ede695b9c9bac403c0548b858f59e87da6eb6b487517b466f52f2aff",
+    "publication_summary.json": "40456f9e061002ca178bb6a6a816e1c87cfdfc1c397645bddd910d612897238c",
+    "qwen_followup.json": "d2a4d3f441a9312a9c3d2c179487cc4fbd35cf1e523ab3ecb190d00680d80434",
+    "qwen_summary.json": "0ea8066086d5bc8ce95388ed502aaf2d8cb512c646b7bde69b6ff23c21efae6d",
+    "qwen_witnesses.json": "b8c94ed14ae899c727dfca270aabaa98830da8a2f1b088f5c4bdf4d464b1709f",
+    "replicate.json": "3d99c3d350440758357b07496b5681c23e515c5ef332987cc1f9294e5baae7dd",
+    "replicate_summary.json": "b4f41c8905d749c0d9a495cc12d5e486512f167787377e775c063b0728ac176b",
+    "responses.json": "695761799100492e4ba23fc47696fc89ccd9e947e62b67f9a7a31588f72cf4b5",
+    "responses_summary.json": "e276ee3b6b23df7e252765c186d1f720dff913d739f637b70bbb85b04952fcab",
+    "row_witnesses.json": "f2255f4d8f310f04d2ed8dd018ee215762080de7307af5c83f874eb2db65d433",
+    "safe_lora_base.json": "b80ca0203c10a413b6a62d73ea9b542415d058e260af4a392a753db6c5efb280",
+    "suffix_witnesses.json": "bfe15f0c883352aa581a6f574ec1541b290232ddfbbb9b14eb1da09a7649747b",
+    "trace_manifest.json": "6e48429a31da41e3a1d46651575f71bddae5311292215118a65d7cb49c376e3f",
+    "trained_block.json": "905c6adffe3f64998bbd43f4621fb6b424ec52e705d87fc8ba91d18f2796026b",
+    "trained_block_linear.json": "8e50d0d55ceea65664639fe4099367a69b96562c5442c6732d72f5efbbe91d6a",
+    "trained_block_linear_summary.json": "9122497d0f94bd12014e9b1f27edf31b9634ac15b4379307ba6b472d27101549",
+    "trained_block_summary.json": "860cf0d6dffdade6999b469b603e8d372c6bd4bffe959a80fc1755e3ec3eaa12",
+    "vocabulary_witnesses.json": "1cd5b3046fe3785396891e9faac7e38a41856b5a7007c3a89367a55e24c99652"
+  }
+}

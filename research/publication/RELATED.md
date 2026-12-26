@@ -1,5 +1,13 @@
 # Related work and claim boundaries
 
+## Membership, discovery and the effect of a fixed read
+
+[Shang, Yu and Chen](https://arxiv.org/abs/2604.04738) study how to prove that a released update belongs to a declared class. My calculation assumes a particular class and tests what follows for two executions of the model. [Anani and colleagues](https://proceedings.mlr.press/v306/anani26a.html) certify the stability of a circuit discovery decision under changes to the concept dataset. I freeze the unit after discovery and ask whether its effect keeps the same sign across weight updates.
+
+I use the raw query decomposition described in the [Neuron Lens study](https://github.com/stdlogits/neuron-lens/blob/main/docs/findings/query-neurons.md) for a [Gated DeltaNet](https://arxiv.org/abs/2412.06464) read. The algebra uses a Frobenius support function, the difference of two squares and quadratic completion. The contribution I test is the reduction to a normalization ratio shared by both traces, with replayable positive bounds and explicit counterexamples for the same family. I make no priority claim for the individual inequalities.
+
+[Validation results](VALIDATION.md) · [Proof](PAIR_PROOF.md) · [Reproduction](REPRODUCE_VALIDATION.md) · [Paper](paper/manuscript.pdf)
+
 | Precedent | Adopted idea | Comparison that remains open |
 |---|---|---|
 | [Weng et al., weight-perturbation certification](https://dspace.mit.edu/entities/publication/2fca7c26-551f-49c3-b929-534e98947c12) and [Tsai et al., margin robustness](https://arxiv.org/abs/2103.02200) | Bound changes to pairwise output margins under weight perturbation. The split affine action is a sufficient local bound with explicit leakage. | Compare a common weight update family using an implementation of linear relaxations rather than only global scalar baselines. |

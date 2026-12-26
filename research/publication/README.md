@@ -1,5 +1,13 @@
 # Publication research phase
 
+## Decisions and memory reads
+
+I tested whether a read from memory keeps helping or hurting an answer under every allowed update to the final projection. I could decide all 8,448 cases on two Qwen3.5 panels. The sign was preserved throughout the family in 4,802 and an explicit update reversed it in the other 3,646.
+
+In a separate experiment with 24 query fits, 22 answers stayed correct while the effect changed sign after rescaling the updates. Substituting the rest of the selected head while keeping the read fixed reproduced every one of these reversals. None reached the threshold at the sizes selected during training.
+
+[Validation results](VALIDATION.md) · [Proof](PAIR_PROOF.md) · [Reproduction](REPRODUCE_VALIDATION.md) · [Paper](paper/manuscript.pdf)
+
 ## Qwen3.5 memory reads · 17 December 2026
 
 I found four prompts where a trained query adapter kept the correct next token and reversed the effect of one memory read. All four came from one seed on the additional panel. I also constructed a rank-one edit that keeps every winner on the original 256 prompts while reversing the effect on two correct answers. That guarantee begins at the captured final-layer inputs.
