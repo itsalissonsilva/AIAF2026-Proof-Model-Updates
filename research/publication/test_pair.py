@@ -27,7 +27,7 @@ def test_quadratic_bound_against_direct_matrix():
     for j in (-1,2,4):
         p,(y,t,w,h,k,eps)=problem(j)
         b,o=p[-2:]
-        rec=screen(*p)
+        rec=screen(p[0],p[1],p[4],p[2],p[3],*p[5:])
         for values in product((-1,0,1),repeat=4):
             M=np.array(values,dtype=object).reshape(2,2)*F(1,8)
             yn,tn=y+M@h,t+M@k
@@ -54,7 +54,7 @@ def test_invalid_evidence():
 
 def test_border_and_no_change():
     p,_=problem(2)
-    zero=screen(*p[:-2],F(0),p[-1])
+    zero=screen(p[0],p[1],p[4],p[2],p[3],*p[5:-2],F(0),p[-1])
     assert zero["accepted"] and zero["strong"]
     tie=screen(*map(F,[1,1,0,0,0,0,0,1,1,1,0,0]),0)
     assert not tie["accepted"] and not tie["refuted"]
