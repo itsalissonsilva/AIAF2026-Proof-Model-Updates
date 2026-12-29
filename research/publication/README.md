@@ -1,5 +1,15 @@
 # Publication research phase
 
+## Unscaled query updates · 29 December 2026
+
+I found reversals of individual memory read effects on Qwen3.5-0.8B and 2B at the update sizes selected on development reviews. In these cases the answer stayed correct, the fit matched or exceeded the frozen and step-32 sentiment scores on each of three panels, and retrieval accuracy matched or exceeded the frozen model.
+
+I then fixed one read per model and tested 16 further fits each. One 0.8B fit reproduced the result on three lists. The 2B read never reached the required effect size on a correct frozen answer in the new panel, so the experiment gave no estimate of how often that read reverses when the initial effect is large enough.
+
+In a separate check on 384 new lists with the same 16 fits I found 12 qualifying frozen prompts on 11 lists. Nine fits met all accuracy controls including retrieval on the new lists. Eight reversed the contribution on all 12 prompts, while the remaining fit reversed none. The correct answer survived ablation throughout.
+
+[Unscaled results](NATIVE.md) · [Reproduction](NATIVE_REPRODUCE.md) · [Runs](results/native_runs.json) · [Paper](paper/manuscript.pdf)
+
 ## Decisions and memory reads
 
 I tested whether a read from memory keeps helping or hurting an answer under every allowed update to the final projection. I could decide all 8,448 cases on two Qwen3.5 panels. The sign was preserved throughout the family in 4,802 and an explicit update reversed it in the other 3,646.

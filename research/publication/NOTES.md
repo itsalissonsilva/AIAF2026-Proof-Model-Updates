@@ -1,4 +1,14 @@
-# Publication-phase research log · 2026-12-26
+# Publication-phase research log · 2026-12-29
+
+## Query fits on 29 December 2026
+
+I kept the learned factors from 96 fits, expanding the old single-read experiment to 64 coordinates per model on two panels before testing fixed reads on the last set of lists. I added a check against step 32 after noticing that the rank-four setting was being compared with itself. All 64 earlier selected factor digests matched on retraining. I reused the review panels and changed the training seeds and retrieval lists.
+
+The fixed primary comparison yielded three cases on 0.8B from one fit, and none on 2B. I counted the prompts reaching the required initial magnitude after seeing this result. On the last 2B panel no correct frozen answer reached 0.05 logits for the primary read. I kept the result and repeated the original 64-read measurement on the same fits as a separate diagnostic.
+
+In a separate check on 384 new lists with the same 16 fits I found 12 qualifying frozen prompts on 11 lists. Nine fits met all accuracy controls including retrieval on the new lists. Eight reversed the contribution on all 12 prompts, while the remaining fit reversed none. The correct answer survived ablation throughout. I recorded this protocol after the fixed-read outcome. The sample size was fixed before measuring the new opportunities.
+
+[Unscaled results](NATIVE.md) · [Reproduction](NATIVE_REPRODUCE.md) · [Runs](results/native_runs.json) · [Paper](paper/manuscript.pdf)
 
 ## Validation on 26 December 2026
 

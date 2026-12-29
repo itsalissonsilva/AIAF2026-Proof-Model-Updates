@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-A low-rank update can preserve the next token while changing how a model uses a memory read. We study both properties on fixed transformer traces. On Gemma, a directional test through the nonlinear suffix certifies 964 of 966 initially positive margins. On Qwen3-1.7B, protecting template activations during fitting raises vocabulary-wide coverage from 18.0\% to 96.25\% on formatted prompts at a common effective matrix budget. The advantage is uncertain on natural text with two edited blocks. For Qwen3.5-0.8B we compare the intact and ablated executions under a shared final projection update. On 3,840 comparisons we prove sign preservation throughout the allowed family in 2,018 and give strict reversing matrices in 1,822. In a separate experiment with 24 new query fits, 22 correct answers retained their winner while the effect reversed after rescaling. None met the reversal threshold at the selected sizes. The guarantees start at encoded activations and concern specific prefixes.
+A low-rank update can preserve the next token while changing how a model uses a memory read. We study both properties on fixed transformer traces. On Gemma, a directional test through the nonlinear suffix certifies 964 of 966 initially positive margins. On Qwen3-1.7B, protecting template activations during fitting raises vocabulary-wide coverage from 18.0\% to 96.25\% on formatted prompts at a common effective matrix budget. The advantage is uncertain on natural text with two edited blocks. For Qwen3.5-0.8B we compare intact and ablated executions under a shared final projection update. Of 3,840 comparisons we prove sign preservation throughout the allowed family in 2,018 and give reversing matrices in 1,822. Separately, we find reversals at the learned query update size on 0.8B and 2B with no measured decrease on three sentiment panels or on retrieval. With one read fixed per model and 16 further fits each, one 0.8B fit reproduces the result. The fixed 2B read is initially too small on every correct answer in the new panel. On 384 additional lists only 12 prompts meet the initial conditions, and eight fits reverse the effect on all 12 while meeting the accuracy controls. The guarantees start at encoded activations and concern specific prefixes.
 \end{abstract}
 
 \section{Introduction}
@@ -116,6 +116,8 @@ A relocation study places one actually trained adapter at different depths with 
 \end{figure}
 
 \input{validation.tex}
+
+\input{native.tex}
 
 \section{Limitations}
 The Qwen integer check starts from a captured residual and projection input. It trusts the capture, correspondence to the checkpoint, preprocessing and integer producer. The Gemma and two-site Qwen block extensions test real-arithmetic bounds numerically. The latter crosses one complete attention block and assumes two specified sites and a frozen incoming trace. Full floating-point certification from input bytes, arbitrary distributed updates and complete rollout verification remain open.

@@ -1,0 +1,46 @@
+\section{Reversals at the learned update size}
+The previous experiment followed a single read. To test whether a different read could reverse without a loss of task accuracy, we fit only the query rows at layer 22 of Qwen3.5-0.8B and Qwen3.5-2B. We use the learned product $BA$ directly. With the keys and values fixed, the memory $S$ is unchanged and the updated query can change the sign of a term $q_j S^\top e_j$. We again require opposite signs of the ablation effect $E$, at least $0.05$ logits in magnitude at both endpoints, and the same correct winner over the vocabulary. We replay candidates with merged weights. For the second and final panels we also reconstruct the subtracted term using the sequential memory recurrence and measure the margin from the two vocabulary logits.
+
+We train on 128 SST-2 reviews and choose among ten checkpoints through step 64 by accuracy on 160 development reviews, breaking ties by lower cross-entropy and then earlier step. We keep the same reviews across seeds. Each retrieval panel uses 96 new lists with two assignments and three renderings each. We begin with coordinate 13 of head 12 and 63 further reads per model ranked by absolute first-order contribution on separate frozen prompts. On each of two panels we fit ranks four and sixteen with eight seeds per model. We select one read per model on the first panel by the number of training seeds with a reversal meeting the initial sentiment criterion, then the number of prompts and finally the lower index. Both are in head 12.
+
+\paragraph{Accuracy controls.}
+The initial criterion requires matching or exceeding both frozen and same-seed rank-four accuracy separately on 192 and 320 reviews. On 0.8B we also require at least 127 of 192, matching the earlier aggregate rate after rounding up. Because rank four serves as its own reference, we subsequently compare every selected fit with its actual step 32 and add another 128 reviews. The strict criterion requires a different step, no decrease relative to either step 32 or the frozen model on each of the three panels, the initial criterion and at least frozen accuracy on the full retrieval panel. We fixed these conditions before the final experiment.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Panel & Reads & Events & Strict events & Strict fits & Lists\\
+\midrule
+0.8B & First & 64 & 409 & 0 & 0/16 & 0\\
+0.8B & Repeat & 64 & 677 & 0 & 0/16 & 0\\
+2B & First & 64 & 775 & 481 & 10/16 & 53\\
+2B & Repeat & 64 & 713 & 20 & 1/16 & 10\\
+\midrule
+0.8B & Final, coordinate 12 & 1 & 189 & 3 & 1/16 & 3\\
+2B & Final, coordinate 8 & 1 & 0 & 0 & 0/16 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+An event is a fit, prompt and read. The last two columns count fits and distinct lists with a strict event. The first four rows apply the stricter comparison retrospectively. On the 2B repeat, five of the 20 events involved the selected coordinate 8. All 20 came from one checkpoint, which scored 110, 188 and 74 against 103, 167 and 65 at step 32, with 388 of 576 retrieval answers correct for both the frozen and adapted models.
+
+\paragraph{Replication with fixed reads.}
+We used 16 further rank-four seeds per model. Six fits on 0.8B and eleven on 2B passed the accuracy and step requirements. On 0.8B, seed 9222 at step 12 scored 127, 206 and 83 against 110, 200 and 72 at step 32, with 523 retrieval answers correct against 522 before training. It produced all three strict events. In one lookup the effect on the margin of M over O went from $-0.074$ to $+0.069$ logits. Substituting the updated term alone reproduced all three reversals, while substituting the remaining head output reproduced none. In every case the answer also survived ablation. The original coordinate 13 produced no strict reversal on either model. On 2B the selected read produced no event even before the accuracy checks.
+
+The 2B result depends on the initial effect size. In the three panels, only 4, 6 and 0 correct frozen answers respectively reached the threshold for coordinate 8. On the final panel the largest magnitude was 0.0441 logits. This leaves the conditional reversal rate unmeasured. Coordinate 12 on 0.8B reached the threshold on 29, 20 and 30 correct frozen answers.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{native.pdf}
+\caption{Ablation effects for correct answers shared by both endpoints in two selected fits. Orange points in the shaded regions passed both full replays. The left panel shows seed 9222 on the last lists and the right panel shows seed 9118 on the second set of lists. Axes differ in scale.}
+\label{fig:learned}
+\end{figure}
+
+\paragraph{Returning to the original 64 reads.}
+After seeing the primary result, we measured all 64 reads on the same final fits and lists. The weight digests and scores matched. On 0.8B, two fits gave 10 strict events across six lists, including the three primary cases. On 2B, all eleven fits meeting the controls gave strict events. We counted 668 across 122 prompts and 55 lists, corresponding to 556 of 4,226 prompt and fit pairs with two correct answers. Replacing only the selected term reproduced 10 of 10 and 658 of 668 reversals respectively. Replacing the rest of the head reproduced none. In all 678 cases the winner after ablation agreed between endpoints. On 2B, coordinates 0 and 80 in head 12 had strict events on all three panels. This observation is exploratory since we identified them after examining the panels together.
+
+\paragraph{Additional lists for the fixed 2B read.}
+To separate the frequency of large initial effects from their propensity to reverse, we kept the 16 fits and coordinate 8 fixed and generated 384 further lists. We set the sample size before measuring the new effects. The frozen model answered 1,544 of 2,304 prompts correctly. Only 12 prompts on 11 lists met both initial conditions. Nine fits passed the earlier controls and also matched or exceeded frozen accuracy over all 2,304 prompts. Eight reversed the effect on all 12 opportunities and one reversed none. In all 96 observations the term went from helping to hurting the correct answer and the answer survived ablation. For example, on one lookup seed 9211 changed the contribution to the margin of F over L from $+0.081$ to $-0.426$ logits as the lead of F over its nearest rival increased from 2.73 to 3.88 logits. The 96 observations reuse the same 12 prompts and the same fits as the earlier test.
+
+\paragraph{Endpoint checks.}
+For all 1,179 strict events across the three 64-read panels, integer bounds confirm a query sign change, a reversal exceeding the threshold and the intact vocabulary winner at both endpoints. The counts include the three fixed-read cases on 0.8B. Substituting the term alone reproduced 1,164 reversals, while substituting the rest of the head reproduced none. In the other 15 cases the term alone reversed the sign with a magnitude below 0.05. All 96 cases on the additional 2B lists also passed the endpoint checks. These checks start from captured query products, residual statistics and rounded vocabulary maxima and apply only at the two endpoints. Several paired accuracy intervals over all fits include losses, so the existence of these cases does not establish noninferiority on new examples.

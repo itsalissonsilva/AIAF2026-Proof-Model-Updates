@@ -1,4 +1,16 @@
-# Collaborator brief · 26 December 2026
+# Collaborator brief · 29 December 2026
+
+## Replicating a read effect at the learned size
+
+I would start with seed 9222 on Qwen3.5-0.8B. The selected rank-four fit at step 12 reversed the effect of head 12 coordinate 12 on three lists while matching or improving every measured score. Substituting that term alone reproduced all three reversals. Substituting the remaining terms of the same head reproduced none. The vocabulary winner survived ablation, so these cases establish a change in contribution.
+
+On Qwen3.5-2B, seed 9118 at step 64 gave five qualifying cases on coordinate 8 in the second panel. On the final panel no correct frozen answer reached the required initial magnitude for that read. In a separate check on 384 new lists with the same 16 fits I found 12 qualifying frozen prompts on 11 lists. Nine fits met all accuracy controls including retrieval on the new lists. Eight reversed the contribution on all 12 prompts, while the remaining fit reversed none. The correct answer survived ablation throughout.
+
+An independent replication could draw new training reviews and seeds while retaining the coordinate and the sampling rule. I would report how often the frozen contribution is large enough separately from how often it reverses, since 11 lists account for the entire additional result.
+
+[Unscaled results](NATIVE.md) · [Reproduction](NATIVE_REPRODUCE.md) · [Runs](results/native_runs.json) · [Paper](paper/manuscript.pdf)
+
+## Earlier results from 26 December 2026
 
 ## What I would like to check independently
 
