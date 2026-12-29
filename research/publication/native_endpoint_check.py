@@ -28,21 +28,39 @@ def winner(h,d,scale,top,target):
     return left,F(left,2)*F(2)**(-shift-scale)
 
 
-def main(size,final=False):
-    name_cert=("native_witness_" if final else "native_cert_")+size
+def main(size,final=False,strict=False,extra=False):
+    assert sum((final,strict,extra))<=1
+    prefix="native_extra_" if extra else "native_strict_" if strict else "native_witness_" if final else "native_cert_"
+    name_cert=prefix+size
     obj=load(name_cert)
     assert obj["meta"]["mode"]==name_cert
     m=obj["meta"]
     n,z=m["width"],m["grid"]
     assert z==1<<80 and n in (1024,2048) and m["rev"]==REVS[size] and m["vocab"]==248320
     studies={}
-    for panel in (("native_final_",) if final else ("native_","native_again_")):
+    panels=["native_final_"] if final else ["native_","native_again_"]
+    if strict:panels.append("native_wide_")
+    if extra:
+        assert size=="large"
+        panels=["native_opportunity_"]
+    for panel in panels:
         name=panel+size
         data=load(name)
         summary=json.loads((D/(name+"_summary.json")).read_bytes())
-        studies[data["meta"]["list_seed"]]=(data,summary)
+        if extra:
+            parent=load("native_final_large")
+            assert data["fits"]==parent["fits"]
+            studies[tuple(data["meta"]["list_seeds"])]=(parent,summary)
+        else:
+            studies[data["meta"]["list_seed"]]=(data,summary)
     proof=[]
-    if final:
+    if extra:
+        from native_extra import cases
+        rows=cases()
+    elif strict:
+        from native_strict import cases
+        rows=cases(size)
+    elif final:
         from native_witness import cases
         rows=cases(size)
     else:
@@ -50,7 +68,7 @@ def main(size,final=False):
     assert len(rows)==len(obj["fits"])
     for (panel,seed,rank,step,queries),fit in zip(rows,obj["fits"],strict=True):
         key=f"{seed}/{rank}"
-        source,summary=studies[panel]
+        source,summary=studies[tuple(panel) if extra else panel]
         original,=[f for f in source["fits"] if f["seed"]==seed and f["rank"]==rank]
         assert fit==dict(key=key,step=step,sha=original["choice"][-1],listseed=panel)
         assert step==original["choice"][0]
@@ -65,7 +83,7 @@ def main(size,final=False):
             assert sum(x*y for x,y in zip(w["input_products"],w["output_row"],strict=True))==delta
             assert p*q!=0 and p*w["amplitude"][0]>0 and q*w["amplitude"][1]>0
             exact=p*z+delta
-            assert exact*q>0 and (exact*p<0)==event["changed_query"]
+            assert exact*q>0 and (exact*p<0)==(event["query"][0]*event["query"][1]<0)
             vv=[bounds(x,s,n,m["eps"],z) for x,s in w["moments"]]
             effects=[]
             for j,k in [(0,"base"),(2,"post")]:
@@ -89,4 +107,5 @@ if __name__=="__main__":
     assert __debug__
     for path in sys.argv[1:]:
         name=collect(path) if path.endswith(".log") else path
-        main(name.split("_")[-1],name.startswith("native_witness_"))
+        main(name.split("_")[-1],name.startswith("native_witness_"),name.startswith("native_strict_"),
+             name.startswith("native_extra_"))

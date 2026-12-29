@@ -1,0 +1,7 @@
+# Conditional test for Qwen3.5-2B
+
+I designed this separate diagnostic after finding that the 2B primary read was below threshold on all correct frozen answers in the last panel. I keep that zero in the main results. Here I hold the 16 final fits, all original accuracy requirements and the selected read fixed. I add no training seeds and choose no new checkpoints.
+
+I draw four sets of 96 lists with seeds 581121, 581122, 581123 and 581124. I keep the entire sample regardless of how many lists qualify. Before evaluating any adapted model I count all prompts on which the frozen model is correct and the magnitude of the effect of head 12 coordinate 8 is at least 0.05 logits. I report independent list counts alongside prompt counts. I use the same numerical screen and both full replays for reversals. I also score full-vocabulary retrieval over all 2,304 prompts for every fit, including the lists without a qualifying effect.
+
+I report all 16 fits, those that passed the original three sentiment comparisons and final retrieval panel with a distinct selected step, and the subset that also matched or improved frozen retrieval over the additional 2,304 prompts. I count events per fit, affected lists and how frequently the read reverses among opportunities in the frozen model. I check the contribution of the term and the remaining head separately. The same fits and reviews appear in the earlier comparison. Only the lists are new.

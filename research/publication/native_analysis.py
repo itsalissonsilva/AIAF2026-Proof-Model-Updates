@@ -61,7 +61,7 @@ def analyze(name):
     units=m["units"]
     assert len(set(units))==len(units) and units[0]==OLD
     final=m["list_seed"]==482319
-    if final:
+    if final and not name.startswith("native_wide_"):
         assert units==[1549,1548,1544] and m["seeds"]==list(range(9211,9227))
         assert m["ranks"]==[[4,.006]]
     else:

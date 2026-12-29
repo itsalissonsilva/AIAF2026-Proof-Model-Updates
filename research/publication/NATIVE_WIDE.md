@@ -1,0 +1,5 @@
+# Checking the original set of reads on the final lists
+
+I added this diagnostic after the 2B model gave zero reversals on all three fixed reads and the smaller model gave three qualifying cases on its primary read. I keep the results of that test separate. There are no new training seeds, data splits or lists. I repeat the evaluation on the original 64 reads per model, including the earlier head 12 coordinate 13. I require identical selected factor digests, prompts and task scores. I reuse the fixed-step decisions from the last panel.
+
+I count events, distinct fits, prompts and lists before and after the strict accuracy checks. I also count how many prompts have both a correct frozen answer and an absolute effect of at least 0.05 before training, since a read that rarely meets this condition leaves few opportunities for reversal. I report the results of substituting the term alone and the remaining contributions of its head separately. A wider search on the same examples cannot change the outcome of the primary replication.

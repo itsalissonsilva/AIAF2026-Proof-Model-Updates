@@ -102,7 +102,10 @@ def main(size,manifest,prefix="native_cert_"):
     emit("META",dict(mode=prefix+size,rev=MODELS[size][1],width=head.shape[1],grid=Z,
                      eps=int(eps)*head.shape[1],qmax=qmax,shift=shift,vocab=len(head)))
     for listseed,seed,rank,step,queries in manifest:
-        rows=prompts(tok,listseed)
+        if isinstance(listseed,list):
+            rows=[p for s in listseed for p in prompts(tok,s)]
+        else:
+            rows=prompts(tok,listseed)
         pair,info=train(body,labels,data,seed,rank,.006 if rank==4 else .003,steps=(step,))
         key=f"{seed}/{rank}"
         proof=prove(body,head,(rounded,shift,qmax),rows,pair,queries)
