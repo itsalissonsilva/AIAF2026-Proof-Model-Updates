@@ -1,0 +1,7 @@
+# One read per model
+
+I added this secondary analysis while the first GPU results were transferring, after seeing preliminary candidate counts for two 2B fits and before reviewing coordinate identities or any repetition outcomes. The 64-coordinate comparison remains the main analysis. I also want to know whether the same measured contribution reverses on fresh lists when there is only one opportunity per prompt.
+
+For each model I use the initial eight seeds to choose one read. I rank the coordinates first by the number of distinct training seeds with a confirmed event in a fit passing the sentiment criterion, then by the number of distinct prompts in those events, then by increasing coordinate index. The index is 128 times the head plus its coordinate. With no eligible events I keep the original head 12 coordinate 13. I report the resulting count for that single read on the repetition panel and keep the original coordinate separately.
+
+A sentiment-qualified fit must match or exceed the frozen and same-seed rank-four scores on each review panel and meet the original 0.8B accuracy threshold where applicable. A rank-four fit is its own same-seed reference. I also report how many events remain when I require the complete retrieval panel to match or exceed frozen accuracy. I distinguish a read effect reversal from a changed decision under ablation. For the latter I check whether the ablated winner itself differs between the two models.

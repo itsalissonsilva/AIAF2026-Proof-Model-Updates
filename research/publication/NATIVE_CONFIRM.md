@@ -1,0 +1,7 @@
+# Repetition on fresh lists and fits
+
+I repeat the entire two-rank comparison with seeds 9111 through 9118 and list seed 326101. I hold the selection rule and all 64 coordinates fixed for each model, including head 12 coordinate 13. I compare the new results with the first run at the same model size. The task labels remain shared, so this checks other training seeds and prompts on the same sentiment task. I count a repeated coordinate only when an event at that coordinate passes the same accuracy criterion in both runs.
+
+For these runs I also score both sentiment panels on the full model with the two factors multiplied into the original weights. I keep the direct scores if cached predictions differ. I independently recompute the subtracted term from the sequential memory recurrence and use the difference of the two original vocabulary logits to check the effect. A claimed reversal must pass the original magnitude threshold in both replays and retain the same correct vocabulary winner. I report changes of ablated winners separately, since a change in contribution can leave the decision unchanged in both versions.
+
+The unit of analysis for the primary search frequency is a prompt and a fit, with each prompt counted once even when several reads reverse. For uncertainty I resample seeds and whole lists independently. All fits are retained. Accuracy filters describe the observed cases, and I give the performance of the full training procedures separately.
