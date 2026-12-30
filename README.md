@@ -1,6 +1,6 @@
 # Proof-Carrying Model Updates
 
-Alisson Matheus Silva, Andrey Lolo Brigida and C N developed Proof-Carrying Model Updates for the AI Alignment Foundation’s December 2026 hackathon in Florianópolis, Brazil. The judges selected the project as **one of 15 finalists** from 122 in-person submissions.
+Proof-Carrying Model Updates began as a project for the AI Alignment Foundation’s December 2026 hackathon in Florianópolis, Brazil, where I worked with Andrey Lolo Brigida and C N. The judges selected our project as **one of 15 finalists** from 122 in-person submissions.
 
 [Official hackathon results](https://aialignmentfoundation.org/hackathons/brazil-alignment-2026) · [Presentation slides (PDF)](docs/proof-carrying-model-updates-presentation.pdf) · [Run records on GitHub Pages](https://itsalissonsilva.github.io/AIAF2026-Proof-Model-Updates/) · [Follow-up experiments](https://github.com/itsalissonsilva/AIAF2026-Proof-Model-Updates/blob/codex/structural-invariants/research/publication/NATIVE.md)
 
